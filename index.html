@@ -2764,10 +2764,12 @@ dentistMoreFreeTitle: "Free registration",
       if (!translations[language]) return;
 
       currentLanguage = language;
+      if (language !== "hy") window.__heroTouched = true;
       document.documentElement.lang = language;
       document.title = translations[language].pageTitle;
 
       document.querySelectorAll("[data-i18n]").forEach((element) => {
+                  if (language === "hy" && !window.__heroTouched && element.closest(".hero")) return;
         const key = element.getAttribute("data-i18n");
         const value = translations[language][key];
 
