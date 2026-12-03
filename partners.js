@@ -16,7 +16,13 @@ window.PARTNERS = [
   bio: { hy: "", ru: "", en: "" },
   photo: "doctors/tigran-hunanyan.webp"
 },
-  { name:{hy:"",ru:"",en:""}, specialty:{hy:"",ru:"",en:""}, city:{hy:"",ru:"",en:""}, bio:{hy:"",ru:"",en:""}, photo:"" },
+ {
+  name: { hy: "Յուլիանա Կարապետյան", ru: "Юлиана Карапетян", en: "Yuliana Karapetyan" },
+  specialty: { hy: "", ru: "", en: "" },
+  city: { hy: "Երևան", ru: "Ереван", en: "Yerevan" },
+  bio: { hy: "", ru: "", en: "" },
+  photo: "doctors/Yuliana_Karapetyan.webp"
+},
   { name:{hy:"",ru:"",en:""}, specialty:{hy:"",ru:"",en:""}, city:{hy:"",ru:"",en:""}, bio:{hy:"",ru:"",en:""}, photo:"" },
   { name:{hy:"",ru:"",en:""}, specialty:{hy:"",ru:"",en:""}, city:{hy:"",ru:"",en:""}, bio:{hy:"",ru:"",en:""}, photo:"" },
   { name:{hy:"",ru:"",en:""}, specialty:{hy:"",ru:"",en:""}, city:{hy:"",ru:"",en:""}, bio:{hy:"",ru:"",en:""}, photo:"" },
