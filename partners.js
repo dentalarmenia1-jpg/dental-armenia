@@ -16,7 +16,7 @@ window.PARTNERS = [
   bio: { hy: "", ru: "", en: "" },
   photo: "doctors/tigran-hunanyan.webp"
 },
- {
+{
   name: { hy: "Յուլիանա Կարապետյան", ru: "Юлиана Карапетян", en: "Yuliana Karapetyan" },
   specialty: { hy: "", ru: "", en: "" },
   city: { hy: "Երևան", ru: "Ереван", en: "Yerevan" },
