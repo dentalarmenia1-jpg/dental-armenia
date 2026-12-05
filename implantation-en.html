@@ -2,6 +2,30 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<!-- Language memory: localStorage "da_language" (hy | ru | en), shared with index.html.
+     Opens the page version that matches the saved language; keeps ?utm_*/gclid/fbclid and #hash. -->
+<script>
+(function () {
+  var URLS = { hy: "/implantation", ru: "/implantation-ru", en: "/implantation-en" };
+  var page = document.documentElement.lang;
+  if (!Object.prototype.hasOwnProperty.call(URLS, page)) return;
+  var saved = "";
+  try { saved = localStorage.getItem("da_language") || ""; } catch (e) {}
+  if (saved && saved !== page && Object.prototype.hasOwnProperty.call(URLS, saved)) {
+    location.replace(URLS[saved] + location.search + location.hash);
+    return;
+  }
+  if (!saved) { try { localStorage.setItem("da_language", page); } catch (e) {} }
+  document.addEventListener("DOMContentLoaded", function () {
+    var links = document.querySelectorAll(".language-switcher a[hreflang]");
+    for (var i = 0; i < links.length; i++) {
+      links[i].addEventListener("click", function () {
+        try { localStorage.setItem("da_language", this.getAttribute("hreflang")); } catch (e) {}
+      });
+    }
+  });
+})();
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RFY0J6SM9Q"></script>
 <script>
