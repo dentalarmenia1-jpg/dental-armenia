@@ -145,9 +145,10 @@
     baseRender();
     var lang = document.documentElement.lang;
     if (LANGS.indexOf(lang) < 0) lang = "hy";
-    prev.setAttribute("aria-label", ui("partnersPrev", lang));
-    next.setAttribute("aria-label", ui("partnersNext", lang));
-    list.setAttribute("aria-label", ui("partnersTitle", lang));
+    var lp = ui("partnersPrev", lang), ln = ui("partnersNext", lang), lt = ui("partnersTitle", lang);
+    if (lp) prev.setAttribute("aria-label", lp);
+    if (ln) next.setAttribute("aria-label", ln);
+    if (lt) list.setAttribute("aria-label", lt);
     dotsBox.textContent = "";
     list.scrollLeft = 0;
     updateSlider();
