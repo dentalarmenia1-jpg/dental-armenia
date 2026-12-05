@@ -1612,46 +1612,63 @@ body.modal-open .sticky-contact { display: none; }
     </section>
       
 
-<!-- PARTNER DOCTORS -->
-<section class="section" id="partners" hidden>
-  <div class="container">
-    <div class="section-heading">
-      <span class="eyebrow" data-i18n="partnersEyebrow">Գործընկերներ</span>
-      <h2 data-i18n="partnersTitle">Մեր գործընկեր բժիշկները</h2>
-      <p data-i18n="partnersText">
-        Ծանոթացեք մեր գործընկեր մասնագետների հետ։ Մենք կօգնենք գտնել ձեր կարիքներին համապատասխան ատամնաբույժ։
-      </p>
-    </div>
-
-    <div class="partners-slider" id="partnersSlider">
-      <button
-        class="partners-arrow partners-prev"
-        id="partnersPrev"
-        type="button"
-        aria-label="Նախորդ բժիշկները"
-      >‹</button>
-
-      <ul class="partners-grid" id="partnersList"></ul>
-
-      <button
-        class="partners-arrow partners-next"
-        id="partnersNext"
-        type="button"
-        aria-label="Հաջորդ բժիշկները"
-      >›</button>
-    </div>
-
-    <div
-      class="partners-dots"
-      id="partnersDots"
-      aria-label="Բժիշկների էջեր"
-    ></div>
-
-    <p class="partners-note" data-i18n="partnersNote">
-      Dental Armenia-ն միջնորդ հարթակ է։ Թողեք հայտ, և մենք կկապվենք ձեզ հետ, կճշտենք ձեր իրավիճակը և կօգնենք ընտրել համապատասխան մասնագետ։ Մասնագետի հասանելիությունը և բուժման մանրամասները ճշտվում են զրույցի ընթացքում։
-    </p>
-  </div>
-</section>
+<!-- PARTNER DENTISTS (data: partners.js, renderer + slider: partners-render.js) -->
+    <style>
+      .partners-section{--navy:#173a5c;background:var(--white)}
+      .partners-section[hidden]{display:none}
+      .partners-section .section-heading h2{color:var(--navy)}
+      .partners-slider{position:relative}
+      .partners-list{display:flex;gap:20px;margin:0;padding:6px 2px 18px;overflow-x:auto;list-style:none;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;outline-offset:4px}
+      .partners-list::-webkit-scrollbar{display:none}
+      .partners-list.is-static{justify-content:center;overflow-x:visible}
+      .partner-card{display:flex;flex:0 0 calc((100% - 40px) / 3);flex-direction:column;overflow:hidden;border:1px solid #dbe9e5;border-radius:20px;background:var(--white);box-shadow:0 8px 24px rgba(23,58,92,.08);scroll-snap-align:start}
+      .partner-photo{position:relative;display:grid;place-items:center;aspect-ratio:1 / 1;overflow:hidden;background:#e6f4f1}
+      .partner-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+      .partner-initials{color:var(--primary-dark);font-size:46px;font-weight:800;letter-spacing:2px}
+      .partner-body{display:flex;flex:1;flex-direction:column;padding:18px 18px 20px}
+      .partner-name{margin:0 0 4px;color:var(--navy);font-size:19px;line-height:1.3}
+      .partner-specialty{margin:0 0 4px;color:var(--primary);font-size:14px;font-weight:700}
+      .partner-city{margin:0 0 10px;color:var(--muted);font-size:13px}
+      .partner-bio{display:-webkit-box;margin:0 0 16px;overflow:hidden;color:var(--muted);font-size:14px;line-height:1.55;-webkit-line-clamp:4;-webkit-box-orient:vertical}
+      .partner-btn{width:100%;margin-top:auto}
+      .partners-arrow{position:absolute;top:calc(50% - 30px);z-index:2;display:grid;width:44px;height:44px;place-items:center;border:1px solid #dbe9e5;border-radius:50%;color:var(--navy);background:var(--white);box-shadow:0 6px 18px rgba(23,58,92,.16);font-size:26px;line-height:1;cursor:pointer;transition:opacity .2s,transform .2s}
+      .partners-arrow:hover{transform:scale(1.07)}
+      .partners-arrow:disabled{opacity:.35;cursor:default;transform:none}
+      .partners-arrow.prev{left:-18px}
+      .partners-arrow.next{right:-18px}
+      .partners-dots{display:flex;justify-content:center;gap:8px;margin-top:6px}
+      .partners-dot{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#c3dcd6;cursor:pointer;transition:background .2s,width .2s}
+      .partners-dot[aria-current="true"]{width:24px;border-radius:9px;background:var(--primary)}
+      .partners-slider.is-static .partners-arrow,.partners-slider.is-static + .partners-dots{display:none}
+      .partners-note{max-width:720px;margin:22px auto 0;color:var(--muted);font-size:14px;text-align:center}
+      @media (max-width:980px){
+        .partner-card{flex-basis:calc((100% - 20px) / 2)}
+        .partners-arrow.prev{left:-8px}
+        .partners-arrow.next{right:-8px}
+      }
+      @media (max-width:680px){
+        .partner-card{flex-basis:100%}
+        .partner-photo{aspect-ratio:6 / 5}
+        .partners-arrow{display:none}
+      }
+      @media (prefers-reduced-motion:reduce){.partners-list{scroll-behavior:auto}}
+    </style>
+    <section class="section partners-section" id="partners" hidden aria-labelledby="partnersTitle">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow" data-i18n="partnersEyebrow">Գործընկերներ</span>
+          <h2 id="partnersTitle" data-i18n="partnersTitle">Մեր գործընկեր բժիշկները</h2>
+          <p data-i18n="partnersText">Ծանոթացեք մեր գործընկեր մասնագետների հետ։ Մենք կօգնենք գտնել ձեր կարիքներին համապատասխան ատամնաբույժ։</p>
+        </div>
+        <div class="partners-slider" id="partnersSlider">
+          <button class="partners-arrow prev" id="partnersPrev" type="button" aria-label="Previous">‹</button>
+          <ul class="partners-list" id="partnersList" tabindex="0"></ul>
+          <button class="partners-arrow next" id="partnersNext" type="button" aria-label="Next">›</button>
+        </div>
+        <div class="partners-dots" id="partnersDots" aria-hidden="true"></div>
+        <p class="partners-note" data-i18n="partnersNote">Dental Armenia-ն միջնորդ հարթակ է։ Թողեք հայտ, և մենք կկապվենք ձեզ հետ, կճշտենք ձեր իրավիճակը և կօգնենք ընտրել համապատասխան մասնագետ։ Մասնագետի հասանելիությունը և բուժման մանրամասները ճշտվում են զրույցի ընթացքում։</p>
+      </div>
+    </section>
 
     <!-- REVIEWS -->
     <section class="section" id="reviews">
@@ -2248,6 +2265,8 @@ partnersTitle: "Մեր գործընկեր բժիշկները",
 partnersText: "Ծանոթացեք մեր գործընկեր մասնագետների հետ։ Մենք կօգնենք գտնել ձեր կարիքներին համապատասխան ատամնաբույժ։",
 partnersCta: "Դիմել մասնագետին",
 partnersNote: "Dental Armenia-ն միջնորդ հարթակ է։ Թողեք հայտ, և մենք կկապվենք ձեզ հետ, կճշտենք ձեր իրավիճակը և կօգնենք ընտրել համապատասխան մասնագետ։ Մասնագետի հասանելիությունը և բուժման մանրամասները ճշտվում են զրույցի ընթացքում.",
+partnersPrev: "Նախորդը",
+partnersNext: "Հաջորդը",
 
         heroLabel: "🦷 Ձեր ժպիտը կարևոր է",
         heroTitle: 'Գտեք ձեզ համապատասխան <span>ատամնաբույժ Հայաստանում</span>',
@@ -2437,6 +2456,8 @@ partnersTitle: "Наши врачи-партнёры",
 partnersText: "Познакомьтесь с нашими партнёрами-специалистами. Мы поможем найти стоматолога, который соответствует вашим потребностям.",
 partnersCta: "Оставить заявку специалисту",
 partnersNote: "Dental Armenia — посредническая платформа. Оставьте заявку, и мы свяжемся с вами, уточним вашу ситуацию и поможем выбрать подходящего специалиста. Доступность специалиста и детали лечения уточняются во время общения.",
+partnersPrev: "Назад",
+partnersNext: "Вперёд",
 
         heroLabel: "🦷 Ваша улыбка важна",
         heroTitle: 'Найдите подходящего <span>стоматолога в Армении</span>',
@@ -2628,6 +2649,8 @@ partnersTitle: "Our Partner Dentists",
 partnersText: "Meet our partner specialists. We will help you find a dentist who fits your needs.",
 partnersCta: "Request this specialist",
 partnersNote: "Dental Armenia is an intermediary platform. Send a request and we will contact you, learn about your situation and help you choose a suitable specialist. The doctor's availability and treatment details are confirmed during the conversation.",
+partnersPrev: "Previous",
+partnersNext: "Next",
 
         heroLabel: "🦷 Your smile matters",
         heroTitle: 'Find a suitable <span>dentist in Armenia</span>',
