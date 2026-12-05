@@ -2630,7 +2630,7 @@ dentistMoreFreeTitle: "Бесплатная регистрация",
         menuOpen: "Открыть меню",
         menuClose: "Закрыть меню",
         stickyCall: "📞 Позвонить",
-        phoneInvalid: "Введите корректный номер, например: ++37455123456"
+        phoneInvalid: "Введите корректный номер, например: +37455123456"
       }, 
     
 
@@ -2837,7 +2837,7 @@ dentistMoreFreeTitle: "Free registration",
       if (!translations[language]) return;
 
       currentLanguage = language;
-        localStorage.setItem("da_language", language);
+        try { localStorage.setItem("da_language", language); } catch (e) {}
       if (language !== "hy") window.__heroTouched = true;
       document.documentElement.lang = language;
       document.title = translations[language].pageTitle;
@@ -2902,8 +2902,9 @@ dentistMoreFreeTitle: "Free registration",
       menuToggle.setAttribute("aria-expanded", String(isOpen));
     }
       
-          const savedLanguage = localStorage.getItem("da_language") || "hy";
-    setLanguage(savedLanguage);
+    let savedLanguage = "hy";
+    try { savedLanguage = localStorage.getItem("da_language") || "hy"; } catch (e) {}
+    setLanguage(["hy", "ru", "en"].indexOf(savedLanguage) > -1 ? savedLanguage : "hy");
 
     menuToggle.addEventListener("click", () => {
       mainNav.classList.toggle("open");
@@ -3014,7 +3015,8 @@ function toggleAboutCard(cardId) {
       }
     });
 
-    setLanguage("hy");
+    /* Re-apply the language chosen/saved above (previously forced "hy" here, which erased the saved choice). */
+    setLanguage(currentLanguage);
   </script>
 
    <!-- GOOGLE SHEETS FORM SUBMISSION -->
