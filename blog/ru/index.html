@@ -4,6 +4,51 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Стоматологические советы | Dental Armenia"><meta property="og:url" content="https://dentalarmenia.com/blog/ru/"><meta property="og:locale" content="ru_RU">
 <link rel="icon" type="image/png" href="/logo.png"><meta property="og:image" content="https://dentalarmenia.com/og-image.jpg">
 <meta name="theme-color" content="#eaf5f2">
+  
+<script>
+(function () {
+  const paths = {
+    hy: "/blog/",
+    ru: "/blog/ru/",
+    en: "/blog/en/"
+  };
+
+  let savedLanguage = null;
+
+  try {
+    savedLanguage = localStorage.getItem("da_language");
+  } catch (e) {}
+
+  const currentPath = location.pathname;
+  const currentLanguage = currentPath.startsWith("/blog/ru/")
+    ? "ru"
+    : currentPath.startsWith("/blog/en/")
+      ? "en"
+      : "hy";
+
+  if (paths[savedLanguage] && savedLanguage !== currentLanguage) {
+    location.replace(
+      paths[savedLanguage] + location.search + location.hash
+    );
+    return;
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".lang a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        const language = this.getAttribute("hreflang");
+
+        if (paths[language]) {
+          try {
+            localStorage.setItem("da_language", language);
+          } catch (e) {}
+        }
+      });
+    });
+  });
+})();
+</script>
+
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RFY0J6SM9Q"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RFY0J6SM9Q');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
