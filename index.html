@@ -36,10 +36,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400..800&family=Roboto:wght@400;700&display=swap" media="print" onload="this.media='all'">
-<noscript>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400..800&family=Roboto:wght@400;700&display=swap">
-</noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400..800&family=Roboto:wght@400;700&display=optional">
   <style>
     :root {
       --primary: #27796e;
@@ -405,9 +402,8 @@
       display: flex;
       align-items: center;
       gap: 13px;
-     min-height: 88px;
-box-sizing: border-box;
-padding: 18px;
+      min-height: 88px;
+      padding: 18px;
       border: 1px solid var(--border);
       border-radius: 16px;
       background: var(--surface);
@@ -1148,6 +1144,14 @@ padding: 18px;
 
           .service-image-wrap {
         height: 100px;
+      }
+    }
+
+    /* CLS: on phones the hero height depended on the headline wrapping, which changed when the
+       web font loaded and pushed the trust strip down. A stable minimum height prevents that jump. */
+    @media (max-width: 480px) {
+      .hero {
+        min-height: 640px;
       }
     }
 
@@ -2634,7 +2638,7 @@ dentistMoreFreeTitle: "Бесплатная регистрация",
         menuOpen: "Открыть меню",
         menuClose: "Закрыть меню",
         stickyCall: "📞 Позвонить",
-        phoneInvalid: "Введите корректный номер, например: +37455123456"
+        phoneInvalid: "Введите корректный номер, например: ++37455123456"
       }, 
     
 
