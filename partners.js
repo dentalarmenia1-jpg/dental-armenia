@@ -28,7 +28,13 @@ window.PARTNERS = [
     bio: { hy: "", ru: "", en: "" },
     photo: "doctors/Yuliana_Karapetyan.webp"
   },
-  { name:{hy:"",ru:"",en:""}, specialty:{hy:"",ru:"",en:""}, city:{hy:"",ru:"",en:""}, bio:{hy:"",ru:"",en:""}, photo:"" },
+{
+  name: { hy: "Վերա Չատալյան", ru: "Вера Чаталян", en: "Vera Chatalyan" },
+  specialty: { hy: "", ru: "", en: "" },
+  city: { hy: "Երևան", ru: "Ереван", en: "Yerevan" },
+  bio: { hy: "", ru: "", en: "" },
+  photo: "doctors/vera-chatalyan.webp"
+},
   { name:{hy:"",ru:"",en:""}, specialty:{hy:"",ru:"",en:""}, city:{hy:"",ru:"",en:""}, bio:{hy:"",ru:"",en:""}, photo:"" },
   { name:{hy:"",ru:"",en:""}, specialty:{hy:"",ru:"",en:""}, city:{hy:"",ru:"",en:""}, bio:{hy:"",ru:"",en:""}, photo:"" }
 ];
