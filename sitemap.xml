@@ -1,3 +1,4 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
@@ -12,6 +13,7 @@
   <url>
     <loc>https://dentalarmenia.com/implantation-en</loc>
   </url>
+
   <url>
     <loc>https://dentalarmenia.com/blog/</loc>
   </url>
@@ -39,6 +41,20 @@
   <url>
     <loc>https://dentalarmenia.com/blog/after-extraction.html</loc>
   </url>
+
+  <url>
+    <loc>https://dentalarmenia.com/blog/dental-tartar.html</loc>
+  </url>
+  <url>
+    <loc>https://dentalarmenia.com/blog/tooth-ligament-injuries.html</loc>
+  </url>
+  <url>
+    <loc>https://dentalarmenia.com/blog/tooth-sensitivity.html</loc>
+  </url>
+  <url>
+    <loc>https://dentalarmenia.com/blog/when-to-see-dentist.html</loc>
+  </url>
+
   <url>
     <loc>https://dentalarmenia.com/blog/ru/</loc>
   </url>
@@ -66,6 +82,20 @@
   <url>
     <loc>https://dentalarmenia.com/blog/ru/after-extraction.html</loc>
   </url>
+
+  <url>
+    <loc>https://dentalarmenia.com/blog/ru/dental-tartar.html</loc>
+  </url>
+  <url>
+    <loc>https://dentalarmenia.com/blog/ru/tooth-ligament-injuries.html</loc>
+  </url>
+  <url>
+    <loc>https://dentalarmenia.com/blog/ru/tooth-sensitivity.html</loc>
+  </url>
+  <url>
+    <loc>https://dentalarmenia.com/blog/ru/when-to-see-dentist.html</loc>
+  </url>
+
   <url>
     <loc>https://dentalarmenia.com/blog/en/</loc>
   </url>
@@ -92,5 +122,18 @@
   </url>
   <url>
     <loc>https://dentalarmenia.com/blog/en/after-extraction.html</loc>
+  </url>
+
+  <url>
+    <loc>https://dentalarmenia.com/blog/en/dental-tartar.html</loc>
+  </url>
+  <url>
+    <loc>https://dentalarmenia.com/blog/en/tooth-ligament-injuries.html</loc>
+  </url>
+  <url>
+    <loc>https://dentalarmenia.com/blog/en/tooth-sensitivity.html</loc>
+  </url>
+  <url>
+    <loc>https://dentalarmenia.com/blog/en/when-to-see-dentist.html</loc>
   </url>
 </urlset>
