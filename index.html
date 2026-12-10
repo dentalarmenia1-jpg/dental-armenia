@@ -1327,7 +1327,7 @@ body.modal-open .sticky-contact { display: none; }
   <a href="#about" data-i18n="navAbout">Մեր մասին</a>
   <a href="#contact" data-i18n="navContact">Կապ</a>
   <a href="#partners" id="navPartners" data-i18n="navPartners" hidden>Բժիշկներ</a>
-  <a href="/blog/" data-i18n="navBlog">Խորհուրդներ</a>
+ <a href="/blog/" id="navBlog" data-i18n="navBlog">Խորհուրդներ</a>
 </nav>
 
       <div class="language-switcher" aria-label="Choose language">
@@ -2859,6 +2859,17 @@ dentistMoreFreeTitle: "Free registration",
       if (language !== "hy") window.__heroTouched = true;
       document.documentElement.lang = language;
       document.title = translations[language].pageTitle;
+        const blogLinks = {
+  hy: "/blog/",
+  ru: "/blog/ru/",
+  en: "/blog/en/"
+};
+
+const blogLink = document.getElementById("navBlog");
+
+if (blogLink) {
+  blogLink.href = blogLinks[language];
+}
 
       document.querySelectorAll("[data-i18n]").forEach((element) => {
                   if (language === "hy" && !window.__heroTouched && element.closest(".hero")) return;
