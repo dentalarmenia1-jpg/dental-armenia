@@ -35,6 +35,18 @@ window.PARTNERS = [
   bio: { hy: "", ru: "", en: "" },
   photo: "doctors/vera-chatalyan.webp"
 },
-  { name:{hy:"",ru:"",en:""}, specialty:{hy:"",ru:"",en:""}, city:{hy:"",ru:"",en:""}, bio:{hy:"",ru:"",en:""}, photo:"" },
-  { name:{hy:"",ru:"",en:""}, specialty:{hy:"",ru:"",en:""}, city:{hy:"",ru:"",en:""}, bio:{hy:"",ru:"",en:""}, photo:"" }
+    {
+    name: { hy: "Արթուր Սիմոնյան", ru: "Артур Симонян", en: "Artur Simonyan" },
+    specialty: { hy: "", ru: "", en: "" },
+    city: { hy: "Երևան", ru: "Ереван", en: "Yerevan" },
+    bio: { hy: "", ru: "", en: "" },
+    photo: "doctors/artur-simonyan.webp"
+  },
+  {
+    name: { hy: "Համլետ Նահապետյան", ru: "Гамлет Нахапетян", en: "Hamlet Nahapetyan" },
+    specialty: { hy: "", ru: "", en: "" },
+    city: { hy: "Երևան", ru: "Ереван", en: "Yerevan" },
+    bio: { hy: "", ru: "", en: "" },
+    photo: "doctors/hamlet-nahapetyan.webp"
+  }
 ];
