@@ -3064,214 +3064,255 @@ function toggleAboutCard(cardId) {
     setLanguage(currentLanguage);
   </script>
 
-   <!-- GOOGLE SHEETS FORM SUBMISSION -->
-  <script>
-     const SCRIPT_URL =
-  "https://script.google.com/macros/s/AKfycbxm08n62-4OvnldmgUjQY_3Z8wxcGe2Fq8wG0Fl5GcIYAF83X1A9RRK4O-n_F5MY5NF/exec";
+   
+<!-- GOOGLE SHEETS FORM SUBMISSION -->
+<script>
+  const SCRIPT_URL =
+    "https://script.google.com/macros/s/AKfycbxm08n62-4OvnldmgUjQY_3Z8wxcGe2Fq8wG0Fl5GcIYAF83X1A9RRK4O-n_F5MY5NF/exec";
 
-    // ===== Գովազդի աղբյուրի հիշողություն (UTM) =====
-    const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "fbclid", "gclid"];
+  // ===== Գովազդի աղբյուրի հիշողություն (UTM) =====
+  const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "fbclid", "gclid"];
 
-    function captureUtm() {
-      try {
-        const params = new URLSearchParams(window.location.search);
-        const found = {};
-        UTM_KEYS.forEach((key) => {
-          const value = params.get(key);
-          if (value) found[key] = value.slice(0, 100);
-        });
-        if (Object.keys(found).length) {
-          localStorage.setItem("da_utm", JSON.stringify(found));
-        }
-      } catch (error) {}
-    }
+  function captureUtm() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const found = {};
 
-    function getUtm() {
-      try {
-        return JSON.parse(localStorage.getItem("da_utm") || "{}");
-      } catch (error) {
-        return {};
-      }
-    }
-
-    captureUtm();
-
-    async function submitToSheet(form, statusElement, submitButton, successKey = "formRequestSent") {
-      const originalButtonText = submitButton.textContent;
-      const formData = new FormData(form);
-      const data = new URLSearchParams();
-          
-
-      for (const [key, value] of formData.entries()) {
-        data.append(key, String(value).trim());
-      }
-              const utm = getUtm();
-      data.append("utm_source", utm.utm_source || "");
-      data.append("utm_medium", utm.utm_medium || "");
-      data.append("utm_campaign", utm.utm_campaign || "");
-      data.append("utm_content", utm.utm_content || "");
-      data.append("click_id", utm.fbclid || utm.gclid || "");
-      data.append("referrer", (document.referrer || "").slice(0, 200));
-      const phoneInput = form.querySelector('input[name="phone"]');
-      if (phoneInput) {
-        const digits = phoneInput.value.replace(/\D/g, "");
-        if (digits.length < 8 || digits.length > 15 || !/^[+\d\s()\-]+$/.test(phoneInput.value)) {
-          statusElement.textContent = translations[currentLanguage].phoneInvalid;
-          statusElement.classList.add("visible", "error");
-          statusElement.scrollIntoView({ behavior: "smooth", block: "center" });
-          return;
-        }
-      }
-      statusElement.classList.remove("visible", "error");
-      statusElement.textContent = "";
-      submitButton.disabled = true;
-      submitButton.textContent = translations[currentLanguage].sending;
-
-      try {
-        /*
-          This uses no-cors to preserve the existing Apps Script
-          submission approach. The browser cannot read the response
-          in no-cors mode, so this does not prove the row was saved.
-          Verify the test entry in Google Sheets after submission.
-        */
-        await fetch(SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          body: data
-        });
-
-        statusElement.textContent =
-          translations[currentLanguage][successKey];
-        statusElement.classList.add("visible");
-                  statusElement.scrollIntoView({ behavior: "smooth", block: "center" });
-                  if (typeof gtag === "function") {
-          gtag("event", "generate_lead", { form_type: form.id });
-        }
-
-        form.reset();
-      } catch (error) {
-        console.error("Form submission error:", error);
-
-        statusElement.textContent =
-          translations[currentLanguage].formError;
-        statusElement.classList.add("visible", "error");
-      } finally {
-        submitButton.disabled = false;
-
-        const buttonKey = {
-          patientForm: "patientSubmit",
-          doctorForm: "doctorSubmit",
-          reviewForm: "reviewSubmit"
-        }[form.id];
-
-        submitButton.textContent =
-          translations[currentLanguage][buttonKey] || originalButtonText;
-      }
-    }
-
-    document.getElementById("patientForm").addEventListener("submit", (event) => {
-      event.preventDefault();
-
-      submitToSheet(
-        event.currentTarget,
-        document.getElementById("patientFormStatus"),
-        document.getElementById("patientSubmitButton")
-      );
-    });
-
-    document.getElementById("doctorForm").addEventListener("submit", (event) => {
-      event.preventDefault();
-
-      submitToSheet(
-        event.currentTarget,
-        document.getElementById("doctorFormStatus"),
-        document.getElementById("doctorSubmitButton")
-      );
-    });
-
-    document.getElementById("reviewForm").addEventListener("submit", (event) => {
-      event.preventDefault();
-
-      submitToSheet(
-        event.currentTarget,
-        document.getElementById("reviewFormStatus"),
-        document.getElementById("reviewSubmitButton"),
-        "reviewThanks"
-      );
-    });
-
-    function buildReviewCard(item) {
-      const rating = Math.min(5, Math.max(1, parseInt(item.rating, 10) || 5));
-      const name = String(item.name || "").trim();
-
-      const card = document.createElement("article");
-      card.className = "review-card";
-
-      const stars = document.createElement("div");
-      stars.className = "review-stars";
-      stars.setAttribute("role", "img");
-      stars.setAttribute("aria-label", rating + " / 5");
-      stars.textContent = "★".repeat(rating) + "☆".repeat(5 - rating);
-
-      const text = document.createElement("p");
-      text.className = "review-text";
-      text.textContent = String(item.text || "");
-
-      const author = document.createElement("div");
-      author.className = "review-author";
-
-      const avatar = document.createElement("div");
-      avatar.className = "review-avatar";
-      avatar.textContent = (name.charAt(0) || "•").toUpperCase();
-
-      const info = document.createElement("div");
-      const strong = document.createElement("strong");
-      strong.textContent = name;
-      info.appendChild(strong);
-
-      const city = String(item.city || "").trim();
-      if (city) {
-        const small = document.createElement("small");
-        small.textContent = city;
-        info.appendChild(small);
-      }
-
-      author.append(avatar, info);
-      card.append(stars, text, author);
-      return card;
-    }
-
-    async function loadReviews() {
-      const grid = document.getElementById("reviewsGrid");
-      const empty = document.getElementById("reviewsEmpty");
-
-      try {
-        const response = await fetch(SCRIPT_URL + "?action=reviews");
-        const list = await response.json();
-
-        grid.textContent = "";
-        list.forEach((item) => grid.appendChild(buildReviewCard(item)));
-        empty.hidden = list.length > 0;
-      } catch (error) {
-        console.error("Could not load reviews:", error);
-        empty.hidden = false;
-      }
-    }
-
-    loadReviews();
-             document.querySelectorAll('a[href^="tel:"], a[href*="wa.me"], a[href*="t.me"]').forEach((link) => {
-      link.addEventListener("click", () => {
-        if (typeof gtag === "function") {
-          gtag("event", "contact_click", {
-            method: link.href.startsWith("tel:")
-              ? "phone"
-              : link.href.includes("t.me") ? "telegram" : "whatsapp"
-          });
-        }
+      UTM_KEYS.forEach((key) => {
+        const value = params.get(key);
+        if (value) found[key] = value.slice(0, 100);
       });
+
+      if (Object.keys(found).length) {
+        localStorage.setItem("da_utm", JSON.stringify(found));
+      }
+    } catch (error) {}
+  }
+
+  function getUtm() {
+    try {
+      return JSON.parse(localStorage.getItem("da_utm") || "{}");
+    } catch (error) {
+      return {};
+    }
+  }
+
+  captureUtm();
+
+  async function submitToSheet(form, statusElement, submitButton, successKey = "formRequestSent") {
+    const originalButtonText = submitButton.textContent;
+    const formData = new FormData(form);
+    const data = new URLSearchParams();
+
+    for (const [key, value] of formData.entries()) {
+      data.append(key, String(value).trim());
+    }
+
+    const utm = getUtm();
+
+    data.append("utm_source", utm.utm_source || "");
+    data.append("utm_medium", utm.utm_medium || "");
+    data.append("utm_campaign", utm.utm_campaign || "");
+    data.append("utm_content", utm.utm_content || "");
+    data.append("click_id", utm.fbclid || utm.gclid || "");
+    data.append("referrer", (document.referrer || "").slice(0, 200));
+
+    const phoneInput = form.querySelector('input[name="phone"]');
+
+    if (phoneInput) {
+      const digits = phoneInput.value.replace(/\D/g, "");
+
+      if (
+        digits.length < 8 ||
+        digits.length > 15 ||
+        !/^[+\d\s()\-]+$/.test(phoneInput.value)
+      ) {
+        statusElement.textContent =
+          translations[currentLanguage].phoneInvalid;
+        statusElement.classList.add("visible", "error");
+        statusElement.scrollIntoView({
+          behavior: "smooth",
+          block: "center"
+        });
+        return;
+      }
+    }
+
+    statusElement.classList.remove("visible", "error");
+    statusElement.textContent = "";
+    submitButton.disabled = true;
+    submitButton.textContent = translations[currentLanguage].sending;
+
+    try {
+      /*
+        no-cors-ը պահպանում ենք գործող Apps Script ուղարկման եղանակը։
+        Այս ռեժիմում զննարկիչը չի կարող կարդալ սերվերի պատասխանը։
+      */
+      await fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: data
+      });
+
+      statusElement.textContent =
+        translations[currentLanguage][successKey];
+
+      statusElement.classList.add("visible");
+
+      statusElement.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+
+      // GA4 lead event-ը գրանցվում է միայն պացիենտի հայտի համար։
+      if (form.id === "patientForm" && typeof gtag === "function") {
+        gtag("event", "generate_lead", {
+          form_type: "patient"
+        });
+      }
+
+      form.reset();
+
+    } catch (error) {
+      console.error("Form submission error:", error);
+
+      statusElement.textContent =
+        translations[currentLanguage].formError;
+
+      statusElement.classList.add("visible", "error");
+
+      statusElement.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+
+    } finally {
+      submitButton.disabled = false;
+
+      const buttonKey = {
+        patientForm: "patientSubmit",
+        doctorForm: "doctorSubmit",
+        reviewForm: "reviewSubmit"
+      }[form.id];
+
+      submitButton.textContent =
+        translations[currentLanguage][buttonKey] || originalButtonText;
+    }
+  }
+
+  document.getElementById("patientForm").addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    submitToSheet(
+      event.currentTarget,
+      document.getElementById("patientFormStatus"),
+      document.getElementById("patientSubmitButton")
+    );
+  });
+
+  document.getElementById("doctorForm").addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    submitToSheet(
+      event.currentTarget,
+      document.getElementById("doctorFormStatus"),
+      document.getElementById("doctorSubmitButton")
+    );
+  });
+
+  document.getElementById("reviewForm").addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    submitToSheet(
+      event.currentTarget,
+      document.getElementById("reviewFormStatus"),
+      document.getElementById("reviewSubmitButton"),
+      "reviewThanks"
+    );
+  });
+
+  function buildReviewCard(item) {
+    const rating = Math.min(5, Math.max(1, parseInt(item.rating, 10) || 5));
+    const name = String(item.name || "").trim();
+
+    const card = document.createElement("article");
+    card.className = "review-card";
+
+    const stars = document.createElement("div");
+    stars.className = "review-stars";
+    stars.setAttribute("role", "img");
+    stars.setAttribute("aria-label", rating + " / 5");
+    stars.textContent = "★".repeat(rating) + "☆".repeat(5 - rating);
+
+    const text = document.createElement("p");
+    text.className = "review-text";
+    text.textContent = String(item.text || "");
+
+    const author = document.createElement("div");
+    author.className = "review-author";
+
+    const avatar = document.createElement("div");
+    avatar.className = "review-avatar";
+    avatar.textContent = (name.charAt(0) || "•").toUpperCase();
+
+    const info = document.createElement("div");
+
+    const strong = document.createElement("strong");
+    strong.textContent = name;
+    info.appendChild(strong);
+
+    const city = String(item.city || "").trim();
+
+    if (city) {
+      const small = document.createElement("small");
+      small.textContent = city;
+      info.appendChild(small);
+    }
+
+    author.append(avatar, info);
+    card.append(stars, text, author);
+
+    return card;
+  }
+
+  async function loadReviews() {
+    const grid = document.getElementById("reviewsGrid");
+    const empty = document.getElementById("reviewsEmpty");
+
+    try {
+      const response = await fetch(SCRIPT_URL + "?action=reviews");
+      const list = await response.json();
+
+      grid.textContent = "";
+
+      list.forEach((item) => {
+        grid.appendChild(buildReviewCard(item));
+      });
+
+      empty.hidden = list.length > 0;
+
+    } catch (error) {
+      console.error("Could not load reviews:", error);
+      empty.hidden = false;
+    }
+  }
+
+  loadReviews();
+
+  document.querySelectorAll('a[href^="tel:"], a[href*="wa.me"], a[href*="t.me"]').forEach((link) => {
+    link.addEventListener("click", () => {
+      if (typeof gtag === "function") {
+        gtag("event", "contact_click", {
+          method: link.href.startsWith("tel:")
+            ? "phone"
+            : link.href.includes("t.me") ? "telegram" : "whatsapp"
+        });
+      }
     });
-  </script>
-    <script src="partners.js" defer></script>
+  });
+</script>
+
+<script src="partners.js" defer></script>
 <script src="partners-render.js" defer></script>
 
 </body>
