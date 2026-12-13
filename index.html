@@ -394,6 +394,38 @@ window.addEventListener('load', function () {
       gap: 12px;
     }
 
+    .hero-free {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-size: clamp(16px, 2.2vw, 19px);
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .free-note {
+      margin: 16px 0 0;
+      color: var(--primary-dark);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .modal-free-note {
+      margin: 0 0 16px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
     /* TRUST STRIP */
 
     .trust-strip {
@@ -1372,9 +1404,15 @@ body.modal-open .sticky-contact { display: none; }
             <span>ատամնաբույժ Հայաստանում</span>
           </h1>
 
+          <div class="hero-free" data-i18n="heroFree">✓ Ատամնաբույժ գտնել Հայաստանում՝ անվճար</div>
+
           <p data-i18n="heroText">
             Dental Armenia-ն օգնում է գտնել ձեր կարիքներին համապատասխան
             ատամնաբույժ և կապ հաստատել մասնագետի հետ։
+          </p>
+
+          <p data-i18n="heroFreeText">
+            Ուղարկեք հայտը, և Dental Armenia-ն կկապվի Ձեզ հետ՝ համապատասխան ատամնաբույժ կամ կլինիկա գտնելու հարցում օգնելու համար։
           </p>
 
           <div class="hero-actions">
@@ -1395,6 +1433,7 @@ body.modal-open .sticky-contact { display: none; }
               Տեսնել ծառայությունները
             </a>
           </div>
+          <p class="free-note" data-i18n="freeNote">Անվճար է միայն Dental Armenia-ի միջոցով ատամնաբույժ կամ կլինիկա գտնելու ծառայությունը։ Բուժման արժեքը որոշում է բժիշկը կամ կլինիկան։</p>
 
         </div>
       </div>
@@ -1905,6 +1944,7 @@ document.addEventListener("DOMContentLoaded", function () {
             >
               Ուղարկել հայտ
             </button>
+            <p class="free-note" data-i18n="freeNote">Անվճար է միայն Dental Armenia-ի միջոցով ատամնաբույժ կամ կլինիկա գտնելու ծառայությունը։ Բուժման արժեքը որոշում է բժիշկը կամ կլինիկան։</p>
           </div>
 
           <div class="contact-links">
@@ -1979,6 +2019,7 @@ document.addEventListener("DOMContentLoaded", function () {
       <p class="modal-intro" data-i18n="patientModalIntro">
         Լրացրեք տվյալները, և մենք կկապվենք ձեզ հետ։
       </p>
+      <p class="modal-free-note" data-i18n="modalFreeNote">Dental Armenia-ի միջոցով մասնագետ գտնելու ծառայությունն անվճար է։ Բուժման արժեքը որոշում է ընտրված կլինիկան կամ բժիշկը։</p>
 
       <form id="patientForm">
         <input type="hidden" name="formType" value="patient">
@@ -2401,6 +2442,10 @@ dentistMoreFreeTitle: "Անվճար գրանցում",
 
         patientModalTitle: "Պացիենտի հայտ",
         patientModalIntro: "Լրացրեք տվյալները, և մենք կկապվենք ձեզ հետ։",
+        heroFree: "✓ Ատամնաբույժ գտնել Հայաստանում՝ անվճար",
+        heroFreeText: "Ուղարկեք հայտը, և Dental Armenia-ն կկապվի Ձեզ հետ՝ համապատասխան ատամնաբույժ կամ կլինիկա գտնելու հարցում օգնելու համար։",
+        freeNote: "Անվճար է միայն Dental Armenia-ի միջոցով ատամնաբույժ կամ կլինիկա գտնելու ծառայությունը։ Բուժման արժեքը որոշում է բժիշկը կամ կլինիկան։",
+        modalFreeNote: "Dental Armenia-ի միջոցով մասնագետ գտնելու ծառայությունն անվճար է։ Բուժման արժեքը որոշում է ընտրված կլինիկան կամ բժիշկը։",
         doctorModalTitle: "Բժշկի գրանցում",
         doctorModalIntro: "Լրացրեք տվյալները՝ համագործակցությունը քննարկելու համար։",
 
@@ -2593,6 +2638,10 @@ dentistMoreFreeTitle: "Бесплатная регистрация",
 
         patientModalTitle: "Заявка пациента",
         patientModalIntro: "Заполните данные, и мы свяжемся с вами.",
+        heroFree: "✓ Найти стоматолога в Армении — бесплатно",
+        heroFreeText: "Отправьте заявку, и Dental Armenia свяжется с вами, чтобы помочь найти подходящего стоматолога или клинику.",
+        freeNote: "Бесплатна только услуга поиска стоматолога или клиники через Dental Armenia. Стоимость лечения определяет врач или клиника.",
+        modalFreeNote: "Услуга Dental Armenia по подбору специалиста бесплатна. Стоимость лечения определяет выбранная клиника или врач.",
         doctorModalTitle: "Регистрация врача",
         doctorModalIntro: "Заполните данные, чтобы обсудить сотрудничество.",
 
@@ -2790,6 +2839,10 @@ dentistMoreFreeTitle: "Free registration",
 
         patientModalTitle: "Patient request",
         patientModalIntro: "Fill in your details and we will contact you.",
+        heroFree: "✓ Dentist search in Armenia is free",
+        heroFreeText: "Send a request and Dental Armenia will contact you to help you find a suitable dentist or clinic.",
+        freeNote: "Only the service of finding a dentist or clinic through Dental Armenia is free. The cost of treatment is set by the doctor or clinic.",
+        modalFreeNote: "Dental Armenia’s service of finding a specialist is free of charge. The cost of treatment is set by the chosen clinic or dentist.",
         doctorModalTitle: "Dentist registration",
         doctorModalIntro: "Fill in your details to discuss cooperation.",
 
