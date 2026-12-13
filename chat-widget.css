@@ -1,0 +1,41 @@
+/* Dental Armenia — chat assistant styles (uses the site's own colour variables) */
+.dac-root{--dac-bottom:16px;--dac-green:var(--primary,#27796e);--dac-green-d:var(--primary-dark,#1b5c53);--dac-light:var(--primary-light,#dcefe9);--dac-bg:var(--background,#f3f8f6);--dac-text:var(--text,#203b37);--dac-muted:var(--muted,#49635d);--dac-border:var(--border,#cddfd8);font-family:inherit;color:var(--dac-text)}
+.dac-launcher{position:fixed;right:16px;bottom:var(--dac-bottom);z-index:91;display:grid;place-items:center;width:58px;height:58px;padding:0;border:0;border-radius:50%;color:#fff;background:linear-gradient(135deg,var(--dac-green),var(--dac-green-d));box-shadow:0 10px 26px rgba(27,92,83,.38);cursor:pointer;transition:transform .2s ease}
+.dac-launcher:hover{transform:translateY(-2px)}
+.dac-launcher:focus-visible,.dac-close:focus-visible,.dac-chip:focus-visible,.dac-btn:focus-visible,.dac-send:focus-visible,.dac-link:focus-visible{outline:3px solid #f2b84b;outline-offset:2px}
+.dac-open .dac-launcher{display:none}
+body.modal-open .dac-root{display:none}
+.dac-panel{position:fixed;right:16px;bottom:16px;z-index:95;display:flex;flex-direction:column;width:min(390px,calc(100vw - 32px));height:min(620px,calc(100vh - 32px));height:min(620px,calc(100dvh - 32px));overflow:hidden;border:1px solid var(--dac-border);border-radius:20px;background:#fff;box-shadow:0 18px 50px rgba(20,60,52,.28)}
+.dac-panel[hidden]{display:none}
+.dac-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 14px 14px 18px;color:#fff;background:linear-gradient(135deg,var(--dac-green),var(--dac-green-d))}
+.dac-head-text{display:flex;flex-direction:column;gap:3px;min-width:0}
+.dac-title{font-size:16px;line-height:1.25}
+.dac-badge{align-self:flex-start;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.2);font-size:12px;font-weight:700}
+.dac-close{flex:0 0 auto;width:36px;height:36px;border:0;border-radius:50%;color:#fff;background:rgba(255,255,255,.16);font-size:24px;line-height:1;cursor:pointer}
+.dac-notice{margin:0;padding:8px 16px;border-bottom:1px solid var(--dac-border);color:var(--dac-green-d);background:var(--dac-light);font-size:12px;line-height:1.4}
+.dac-log{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:10px;padding:14px;overflow-y:auto;overscroll-behavior:contain;background:var(--dac-bg)}
+.dac-row{display:flex}
+.dac-user{justify-content:flex-end}
+.dac-bubble{max-width:88%;padding:10px 13px;border-radius:16px;font-size:14.5px;line-height:1.5;overflow-wrap:anywhere}
+.dac-bot .dac-bubble{border:1px solid var(--dac-border);border-bottom-left-radius:5px;background:#fff}
+.dac-user .dac-bubble{border-bottom-right-radius:5px;color:#fff;background:var(--dac-green)}
+.dac-links,.dac-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.dac-link{padding:6px 11px;border:1px solid var(--dac-border);border-radius:999px;color:var(--dac-green-d);background:var(--dac-light);font-size:13px;font-weight:700;text-decoration:none}
+.dac-btn{padding:7px 12px;border:1px solid var(--dac-green);border-radius:999px;color:var(--dac-green-d);background:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.dac-btn-main{color:#fff;background:var(--dac-green)}
+.dac-chips{flex:0 0 auto;display:flex;gap:6px;padding:8px 12px;overflow-x:auto;border-top:1px solid var(--dac-border);background:#fff;scrollbar-width:thin}
+.dac-chip{flex:0 0 auto;padding:7px 12px;border:1px solid var(--dac-border);border-radius:999px;color:var(--dac-green-d);background:var(--dac-light);font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.dac-form{flex:0 0 auto;display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--dac-border);background:#fff}
+.dac-input{flex:1 1 auto;min-width:0;padding:11px 14px;border:1px solid var(--dac-border);border-radius:999px;color:var(--dac-text);background:var(--dac-bg);font:inherit;font-size:16px}
+.dac-input:focus{outline:2px solid var(--dac-green);outline-offset:0}
+.dac-send{flex:0 0 auto;padding:0 16px;border:0;border-radius:999px;color:#fff;background:var(--dac-green);font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.dac-typing .dac-bubble{display:flex;gap:5px;padding:13px 15px}
+.dac-dot{width:7px;height:7px;border-radius:50%;background:var(--dac-green);opacity:.4;animation:dac-b 1s infinite ease-in-out}
+.dac-dot:nth-child(2){animation-delay:.15s}.dac-dot:nth-child(3){animation-delay:.3s}
+@keyframes dac-b{0%,80%,100%{opacity:.35;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.dac-dot{animation:none}.dac-launcher{transition:none}}
+@media (max-width:760px){
+  .dac-launcher{right:12px;width:54px;height:54px}
+  .dac-panel{right:8px;left:8px;bottom:8px;width:auto;height:min(640px,calc(100vh - 16px));height:min(640px,calc(100dvh - 16px));border-radius:18px}
+  .dac-bubble{max-width:92%}
+}
