@@ -1,6 +1,10 @@
-/* Dental Armenia — chat assistant (rule-based, runs fully in the browser)
-   - No server, no external API, no cost. Works on GitHub Pages.
-   - Nothing typed in the chat is stored or sent anywhere.
+/* Dental Armenia — chat assistant (AI via Cloudflare Worker + local quick buttons)
+   - Free-text questions are sent to the Cloudflare Worker AI:
+     POST https://dental-armenia-ai.dentalarmenia1.workers.dev/chat
+     JSON body: { "message": "..." }
+   - Quick-question buttons and partner doctors are answered locally (chat-config.js).
+   - Phone numbers and e-mail addresses are NEVER sent to the AI (blocked in the browser).
+   - Nothing typed in the chat is stored by this script.
    - Do not enter personal or medical information in the chat.
    - Does not touch the site's language system: it only READS <html lang>.
    - Opens the existing patient / doctor modals through the site's own
@@ -14,6 +18,26 @@
 
   var LANGS = ["hy", "ru", "en"];
   var SITE = "https://dentalarmenia.com";
+  var AI_URL = "https://dental-armenia-ai.dentalarmenia1.workers.dev/chat";
+  var AI_TIMEOUT = 25000;      /* ms to wait for the AI before showing an error */
+  var AI_MAX_REPLY = 1500;     /* max characters of an AI reply shown in the chat */
+
+  /* Error texts used only for AI failures (kept here so chat-config.js needs no change) */
+  var AI_TEXT = {
+    hy: {
+      error: "Ներողություն, այս պահին չհաջողվեց ստանալ պատասխան։ Խնդրում եմ փորձել կրկին քիչ անց կամ թողնել հայտ, և մենք կկապվենք Ձեզ հետ։",
+      rate: "Հարցումները շատ են։ Խնդրում եմ մի փոքր սպասել և կրկին փորձել։"
+    },
+    ru: {
+      error: "Извините, сейчас не удалось получить ответ. Попробуйте ещё раз чуть позже или оставьте заявку — мы свяжемся с вами.",
+      rate: "Слишком много запросов. Пожалуйста, подождите немного и попробуйте снова."
+    },
+    en: {
+      error: "Sorry, we couldn't get an answer right now. Please try again in a moment or leave a request and we will contact you.",
+      rate: "Too many requests. Please wait a little and try again."
+    }
+  };
+
   var root, launcher, panel, log, chips, form, input, sendBtn, titleEl, badgeEl, noticeEl, closeBtn;
   var opened = false, started = false, busy = false, misses = 0, lastFocus = null;
 
@@ -42,6 +66,13 @@
     if (c > a && c > l) return "ru";
     return null;
   }
+  /* language of the user's own message: Armenian / Cyrillic script, Latin → English, else site language */
+  function msgLang(s) {
+    var sc = scriptOf(s);
+    if (sc) return sc;
+    if (/[A-Za-z]{2,}/.test(s)) return "en";
+    return siteLang();
+  }
   function hasPII(s) {
     var digits = (s.match(/\d/g) || []).length;
     return digits >= 7 || /\S+@\S+\.\S+/.test(s);
@@ -50,7 +81,7 @@
     return s.replace(/\S+@\S+\.\S+/g, "•••@•••").replace(/[+\d][\d\s().-]{5,}\d/g, "••••••");
   }
 
-  /* ---------- intent matching ---------- */
+  /* ---------- intent matching (kept; no longer used for free text) ---------- */
   function match(text) {
     var p = norm(text), best = null, bestScore = 0;
     CFG.intents.forEach(function (it) {
@@ -118,14 +149,21 @@
     log.appendChild(row); scrollDown();
   }
 
-  function typing(done) {
-    if (busy) return;
-    busy = true;
+  /* builds and shows the "typing" bubble, returns its row so the caller can remove it */
+  function typingRow() {
     var row = el("div", "dac-row dac-bot dac-typing");
     var b = el("div", "dac-bubble");
     b.setAttribute("aria-label", T().typing);
     b.appendChild(el("span", "dac-dot")); b.appendChild(el("span", "dac-dot")); b.appendChild(el("span", "dac-dot"));
     row.appendChild(b); log.appendChild(row); scrollDown();
+    return row;
+  }
+
+  /* short fake delay used only for LOCAL answers (quick buttons, privacy notice) */
+  function typing(done) {
+    if (busy) return;
+    busy = true;
+    var row = typingRow();
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setTimeout(function () { row.remove(); busy = false; done(); }, reduce ? 0 : 450);
   }
@@ -135,6 +173,16 @@
     t.quick.forEach(function (id) {
       chips.appendChild(mk(t.chip[id], "dac-chip", function () { userAsk(t.chip[id], id); }));
     });
+    if (busy) setPending(true);
+  }
+
+  /* disable / enable the input controls while an AI request is running */
+  function setPending(on) {
+    input.disabled = on;
+    sendBtn.disabled = on;
+    panel.setAttribute("aria-busy", on ? "true" : "false");
+    var btns = chips.querySelectorAll("button");
+    for (var i = 0; i < btns.length; i++) btns[i].disabled = on;
   }
 
   /* ---------- answers ---------- */
@@ -162,7 +210,9 @@
     return intent.a[lang] || intent.a.hy;
   }
 
+  /* quick-question buttons: answered locally, never sent to the AI */
   function userAsk(label, intentId) {
+    if (busy) return;
     addUser(label);
     var it = null;
     CFG.intents.forEach(function (i) { if (i.id === intentId) it = i; });
@@ -182,20 +232,101 @@
     });
   }
 
+  /* ---------- Cloudflare Worker AI ---------- */
+  function aiError(lang, kind) {
+    var txt = (AI_TEXT[lang] || AI_TEXT.hy)[kind] || AI_TEXT.hy.error;
+    return { t: txt, b: [["intent", "contact"], ["req"]] };
+  }
+
+  /* the Worker's reply field name is not fixed here: accept the common shapes */
+  function extractReply(payload) {
+    if (payload == null) return "";
+    if (typeof payload === "string") return payload;
+    if (typeof payload !== "object") return "";
+    var keys = ["reply", "response", "answer", "message", "text", "result", "output", "content"];
+    for (var i = 0; i < keys.length; i++) {
+      var v = payload[keys[i]];
+      if (typeof v === "string" && v.trim()) return v;
+      if (v && typeof v === "object") {
+        var inner = extractReply(v);
+        if (inner) return inner;
+      }
+    }
+    if (payload.choices && payload.choices[0]) return extractReply(payload.choices[0]);
+    return "";
+  }
+
+  /* plain-text only: chat bubbles are built with text nodes, so no HTML can run */
+  function cleanReply(s) {
+    s = String(s || "").replace(/\*\*|__/g, "").replace(/^#{1,6}\s+/gm, "").replace(/`/g, "").trim();
+    if (s.length > AI_MAX_REPLY) s = s.slice(0, AI_MAX_REPLY).replace(/\s+\S*$/, "") + "…";
+    return s;
+  }
+
+  function askAI(message, lang) {
+    if (busy) return;
+    busy = true;
+    setPending(true);
+    var row = typingRow();
+    var ctrl = (typeof AbortController === "function") ? new AbortController() : null;
+    var finished = false, timer = null;
+
+    function finish(a, intentId) {
+      if (finished) return;
+      finished = true;
+      if (timer) clearTimeout(timer);
+      row.remove();
+      busy = false;
+      setPending(false);
+      addBot(a, lang, intentId);
+      if (opened) { try { input.focus({ preventScroll: true }); } catch (e) {} }
+    }
+
+    timer = setTimeout(function () {
+      if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+      finish(aiError(lang, "error"), "ai-error");
+    }, AI_TIMEOUT);
+
+    try {
+      fetch(AI_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: message }),
+        credentials: "omit",
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (res) {
+        return res.text().then(function (txt) { return { ok: res.ok, status: res.status, text: txt }; });
+      }).then(function (r) {
+        if (r.status === 429) { finish(aiError(lang, "rate"), "ai-error"); return; }
+        if (!r.ok) throw new Error("http " + r.status);
+        var payload;
+        try { payload = JSON.parse(r.text); } catch (e) { payload = r.text; }
+        var out = cleanReply(extractReply(payload));
+        if (!out) throw new Error("empty reply");
+        finish({ t: out, b: [["req"]] }, "ai");
+      }).catch(function () {
+        finish(aiError(lang, "error"), "ai-error");
+      });
+    } catch (e) {
+      finish(aiError(lang, "error"), "ai-error");
+    }
+  }
+
   function onSubmit(e) {
     e.preventDefault();
     if (busy) return;
     var raw = input.value.replace(/\s+/g, " ").trim().slice(0, 300);
     if (!raw) return;
     input.value = "";
-    var lang = scriptOf(raw) || siteLang();
+    var lang = msgLang(raw);
+    /* phone numbers / e-mails never leave the browser */
     if (hasPII(raw)) {
       addUser(mask(raw));
       typing(function () { addBot({ t: CFG.ui[lang].pii, b: [["req"]] }, lang, "pii"); });
       return;
     }
     addUser(raw);
-    reply(match(raw), lang);
+    askAI(raw, lang);
   }
 
   /* ---------- opening the site's own forms ---------- */
@@ -237,19 +368,20 @@
   function applyLang() {
     var t = T();
     titleEl.textContent = t.title;
-badgeEl.textContent = t.badge;
-noticeEl.replaceChildren(document.createTextNode(t.notice + " "));
+    badgeEl.textContent = t.badge;
+    noticeEl.replaceChildren(document.createTextNode(t.notice + " "));
 
-var privacyLink = document.createElement("a");
-privacyLink.href = siteLang() === "ru"
-  ? "https://dentalarmenia.com/privacy-policy-ru.html"
-  : siteLang() === "en"
-    ? "https://dentalarmenia.com/privacy-policy-en.html"
-    : "https://dentalarmenia.com/privacy-policy.html";
-privacyLink.textContent = t.chip.privacy;
-privacyLink.target = "_blank";
-privacyLink.rel = "noopener noreferrer";
-noticeEl.appendChild(privacyLink);
+    var privacyLink = document.createElement("a");
+    privacyLink.href = siteLang() === "ru"
+      ? "https://dentalarmenia.com/privacy-policy-ru.html"
+      : siteLang() === "en"
+        ? "https://dentalarmenia.com/privacy-policy-en.html"
+        : "https://dentalarmenia.com/privacy-policy.html";
+    privacyLink.textContent = t.chip.privacy;
+    privacyLink.target = "_blank";
+    privacyLink.rel = "noopener noreferrer";
+    noticeEl.appendChild(privacyLink);
+
     input.placeholder = t.placeholder; input.setAttribute("aria-label", t.input);
     sendBtn.textContent = t.send; sendBtn.setAttribute("aria-label", t.send);
     closeBtn.setAttribute("aria-label", t.close); closeBtn.title = t.close;
