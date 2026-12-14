@@ -197,7 +197,7 @@
   var ui = {
     hy: {
       title: "Dental Armenia օգնական", badge: "Ավտոմատ օգնական",
-      notice: "Մի գրեք անձնական կամ առողջական տվյալներ։ Հայտի համար օգտագործեք ձևը։ Հաղորդագրությունները չեն պահպանվում։",
+      notice: "Մի՛ ուղարկեք անձնական կամ առողջական տվյալներ։ Հաղորդագրություններն ուղարկվում են Cloudflare AI-ին՝ պատասխան ստեղծելու համար։ Մանրամասները՝ Գաղտնիության քաղաքականությունում։",
       placeholder: "Գրեք Ձեր հարցը…", send: "Ուղարկել", open: "Բացել չաթը՝ Dental Armenia օգնական", close: "Փակել չաթը", input: "Ձեր հարցը", typing: "Օգնականը գրում է…",
       welcome: "Բարև Ձեզ։ Ես Dental Armenia-ի ավտոմատ օգնականն եմ։ Կարող եմ պատմել մեր ծառայությունների ու աշխատանքի մասին և օգնել կողմնորոշվել։ Բժշկական խորհուրդ կամ ախտորոշում չեմ տալիս։ Ընտրեք թեմա կամ գրեք հարցը։",
       fallback: "Չհասկացա հարցը։ Փորձեք այլ կերպ ձևակերպել կամ ընտրեք թեմա։ Կարող եք նաև գրել մեզ՝ կպատասխանենք։",
@@ -214,7 +214,7 @@
     },
     ru: {
       title: "Помощник Dental Armenia", badge: "Автоматический помощник",
-      notice: "Не пишите личные или медицинские данные. Для заявки используйте форму. Сообщения не сохраняются.",
+     notice: "Не отправляйте личные или медицинские данные. Сообщения передаются Cloudflare AI для создания ответа. Подробнее — в Политике конфиденциальности.",
       placeholder: "Напишите ваш вопрос…", send: "Отправить", open: "Открыть чат: помощник Dental Armenia", close: "Закрыть чат", input: "Ваш вопрос", typing: "Помощник печатает…",
       welcome: "Здравствуйте! Я автоматический помощник Dental Armenia. Могу рассказать об услугах и о том, как мы работаем, и помочь сориентироваться. Медицинских советов и диагнозов не даю. Выберите тему или напишите вопрос.",
       fallback: "Не совсем понял вопрос. Попробуйте переформулировать или выберите тему. Вы также можете написать нам — мы ответим.",
@@ -231,7 +231,7 @@
     },
     en: {
       title: "Dental Armenia Assistant", badge: "Automatic assistant",
-      notice: "Do not write personal or health data. Use the form for a request. Messages are not saved.",
+      notice: "Do not send personal or medical information. Messages are sent to Cloudflare AI to generate a response. See our Privacy Policy for details.",
       placeholder: "Type your question…", send: "Send", open: "Open chat: Dental Armenia assistant", close: "Close chat", input: "Your question", typing: "The assistant is typing…",
       welcome: "Hello! I am the automatic assistant of Dental Armenia. I can tell you about our services and how we work, and help you find your way. I do not give medical advice or diagnoses. Choose a topic or type your question.",
       fallback: "I did not quite get that. Try rephrasing it or choose a topic. You can also write to us and we will answer.",
