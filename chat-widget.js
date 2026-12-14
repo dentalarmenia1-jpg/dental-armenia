@@ -1,6 +1,7 @@
 /* Dental Armenia — chat assistant (rule-based, runs fully in the browser)
    - No server, no external API, no cost. Works on GitHub Pages.
-   - Nothing typed in the chat is stored (no localStorage / cookies) or sent anywhere.
+   - Nothing typed in the chat is stored or sent anywhere.
+   - Do not enter personal or medical information in the chat.
    - Does not touch the site's language system: it only READS <html lang>.
    - Opens the existing patient / doctor modals through the site's own
      openPatientRequest() / openDoctorRegistration() functions.
