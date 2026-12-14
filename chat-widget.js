@@ -2,9 +2,10 @@
    - Free-text questions are sent to the Cloudflare Worker AI:
      POST https://dental-armenia-ai.dentalarmenia1.workers.dev/chat
      JSON body: { "message": "..." }
-   - Quick-question buttons and partner doctors are answered locally (chat-config.js).
+   - Quick-question buttons, partner doctors, and two safety routes
+     (dentist registration, privacy questions) are answered locally from chat-config.js.
    - Phone numbers and e-mail addresses are NEVER sent to the AI (blocked in the browser).
-   - Nothing typed in the chat is stored by this script.
+   - This script does not store chat messages (no localStorage / cookies / logging).
    - Do not enter personal or medical information in the chat.
    - Does not touch the site's language system: it only READS <html lang>.
    - Opens the existing patient / doctor modals through the site's own
@@ -37,6 +38,40 @@
       rate: "Too many requests. Please wait a little and try again."
     }
   };
+
+  /* Free text that is answered LOCALLY instead of by the AI (matched on normalised text, see norm()).
+     1) dentist registration → local answer with the doctor button only (never the patient form);
+     2) privacy / personal data → fixed, accurate answer (the AI does not know the data processing details).
+     Set both to /(?!)/ to send everything to the AI. */
+  var DOCTOR_RE = new RegExp([
+    " ես (?:ատամնաբույժ|բժիշկ|ստոմատոլոգ) եմ(?! փնտր| գտն| պետք)",
+    " (?:ատամնաբույժների|բժիշկների) համար ",
+    " գրանցվել որպես (?:ատամնաբույժ|բժիշկ)",
+    " բժշկի (?:գրանցում|հայտ)",
+    " համագործակց",
+    " i (?:am|m) an? (?:dentist|doctor|dental surgeon|orthodontist)",
+    " for (?:dentists|doctors) ",
+    " (?:register|sign up|join) as an? (?:dentist|doctor)",
+    " (?:dentist|doctor) registration",
+    " (?:cooperat|collaborat)",
+    " я (?:врач|стоматолог|зубной врач|ортодонт)(?: |$)",
+    " для (?:врачей|стоматологов) ",
+    " (?:зарегистрироваться|зарегистрировать(?:ся)?) как (?:врач|стоматолог)",
+    " регистрация (?:врача|стоматолога)",
+    " сотрудничеств"
+  ].join("|"), "u");
+  var PRIVACY_RE = new RegExp([
+    "գաղտնի", "անձնական տվյալ", "տվյալներս", "տվյալներիս", "իմ տվյալ", "տվյալների պաշտպան",
+    "privacy", "personal data", "my data", "data protection",
+    "конфиденц", "персональн", "мои данные", "моих данных"
+  ].join("|"), "u");
+
+  /* An AI reply that talks about dentist registration gets the doctor button, never the patient one */
+  var DOCTOR_CTX = /բժշկի (?:հայտ|գրանցում)|գրանցվել որպես|ատամնաբույժների համար|բժիշկների համար|dentists? (?:request|registration|application)|doctors? (?:request|registration|application)|register as an? (?:dentist|doctor)|регистрац\S* (?:врача|стоматолога)|заявк\S* врача|для врачей|для стоматологов/i;
+
+  /* Links the AI is allowed to turn into clickable links */
+  var SAFE_LINKS = ["https://wa.me/37455466266", "https://t.me/dentalarmenia1", "https://m.me/dentalarmenia24", "https://dentalarmenia.com"];
+  var URL_RE = /https?:\/\/[^\s)]+/g;
 
   var root, launcher, panel, log, chips, form, input, sendBtn, titleEl, badgeEl, noticeEl, closeBtn;
   var opened = false, started = false, busy = false, misses = 0, lastFocus = null;
@@ -80,6 +115,11 @@
   function mask(s) {
     return s.replace(/\S+@\S+\.\S+/g, "•••@•••").replace(/[+\d][\d\s().-]{5,}\d/g, "••••••");
   }
+  function isSafeLink(u) {
+    return SAFE_LINKS.some(function (p) {
+      return u === p || u.indexOf(p + "/") === 0 || u.indexOf(p + "?") === 0 || u.indexOf(p + "#") === 0;
+    });
+  }
 
   /* ---------- intent matching (kept; no longer used for free text) ---------- */
   function match(text) {
@@ -96,6 +136,17 @@
       }
     });
     return best;
+  }
+
+  /* the only two free-text routes answered locally (see DOCTOR_RE / PRIVACY_RE) */
+  function localRoute(text) {
+    var p = norm(text), id = null;
+    if (DOCTOR_RE.test(p)) id = "dentistjoin";
+    else if (PRIVACY_RE.test(p)) id = "privacy";
+    if (!id) return null;
+    var found = null;
+    CFG.intents.forEach(function (i) { if (i.id === id) found = i; });
+    return found;
   }
 
   /* ---------- DOM building ---------- */
@@ -135,13 +186,31 @@
     var b = el("button", cls, label); b.type = "button"; b.addEventListener("click", fn); return b;
   }
 
+  /* text line → text nodes; for AI replies, allow-listed URLs become real links */
+  function appendLine(box, line, linkify) {
+    if (!linkify) { box.appendChild(document.createTextNode(line)); return; }
+    var last = 0, m;
+    URL_RE.lastIndex = 0;
+    while ((m = URL_RE.exec(line))) {
+      var url = m[0].replace(/[.,;:!?։]+$/, "");
+      if (!isSafeLink(url)) continue;
+      if (m.index > last) box.appendChild(document.createTextNode(line.slice(last, m.index)));
+      var a = el("a", "dac-link-inline", url);
+      a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
+      box.appendChild(a);
+      last = m.index + url.length;
+    }
+    if (last < line.length) box.appendChild(document.createTextNode(line.slice(last)));
+  }
+
   function addBot(a, lang, intentId) {
     var row = el("div", "dac-row dac-bot");
     var bubble = el("div", "dac-bubble");
+    var linkify = intentId === "ai";
     if (intentId) row.setAttribute("data-intent", intentId);
     String(a.t || "").split("\n").forEach(function (line, i) {
       if (i) bubble.appendChild(document.createElement("br"));
-      bubble.appendChild(document.createTextNode(line));
+      appendLine(bubble, line, linkify);
     });
     addLinks(bubble, a.l);
     addButtons(bubble, a.b, lang);
@@ -238,7 +307,7 @@
     return { t: txt, b: [["intent", "contact"], ["req"]] };
   }
 
-  /* the Worker's reply field name is not fixed here: accept the common shapes */
+  /* the Worker answers { "reply": "..." }; other common shapes are accepted too */
   function extractReply(payload) {
     if (payload == null) return "";
     if (typeof payload === "string") return payload;
@@ -258,9 +327,17 @@
 
   /* plain-text only: chat bubbles are built with text nodes, so no HTML can run */
   function cleanReply(s) {
-    s = String(s || "").replace(/\*\*|__/g, "").replace(/^#{1,6}\s+/gm, "").replace(/`/g, "").trim();
+    s = String(s || "")
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, "$1: $2")
+      .replace(/\*\*|__/g, "").replace(/^#{1,6}\s+/gm, "").replace(/`/g, "")
+      .replace(/^\s*[-*]\s+/gm, "• ").trim();
     if (s.length > AI_MAX_REPLY) s = s.slice(0, AI_MAX_REPLY).replace(/\s+\S*$/, "") + "…";
     return s;
+  }
+
+  /* patient request button by default; doctor button when the reply is about dentist registration */
+  function aiButtons(text) {
+    return DOCTOR_CTX.test(text) ? [["doctor"]] : [["req"]];
   }
 
   function askAI(message, lang) {
@@ -298,12 +375,14 @@
         return res.text().then(function (txt) { return { ok: res.ok, status: res.status, text: txt }; });
       }).then(function (r) {
         if (r.status === 429) { finish(aiError(lang, "rate"), "ai-error"); return; }
+        /* the Worker answers 400 when it detects a phone number / e-mail */
+        if (r.status === 400) { finish({ t: CFG.ui[lang].pii, b: [["req"]] }, "pii"); return; }
         if (!r.ok) throw new Error("http " + r.status);
         var payload;
         try { payload = JSON.parse(r.text); } catch (e) { payload = r.text; }
         var out = cleanReply(extractReply(payload));
         if (!out) throw new Error("empty reply");
-        finish({ t: out, b: [["req"]] }, "ai");
+        finish({ t: out, b: aiButtons(out) }, "ai");
       }).catch(function () {
         finish(aiError(lang, "error"), "ai-error");
       });
@@ -324,15 +403,11 @@
       addUser(mask(raw));
       typing(function () { addBot({ t: CFG.ui[lang].pii, b: [["req"]] }, lang, "pii"); });
       return;
-   }
-    addUser(raw);
-
-    var local = match(raw);
-    if (local && local.id === "dentistjoin") {
-      reply(local, lang);
-      return;
     }
-
+    addUser(raw);
+    /* dentist registration and privacy questions: fixed local answers */
+    var local = localRoute(raw);
+    if (local) { reply(local, lang); return; }
     askAI(raw, lang);
   }
 
