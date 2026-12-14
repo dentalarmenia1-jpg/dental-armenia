@@ -206,7 +206,7 @@ en: { t: "If you are a dentist, open the “Dentist request” section of the si
       partnersTitle: "Մեր գործընկեր բժիշկները՝",
       partnersNone: "Գործընկեր բժիշկների ցանկը դեռ պատրաստվում է։ Հայտ թողնելու դեպքում մենք կօգնենք գտնել համապատասխան ատամնաբույժ։",
       partnersLink: "Տեսնել բժիշկներին կայքում",
-      btn: { req: "Թողնել հայտ", doctor: "Բժշկի գրանցում" },
+      btn: { req: "Թողնել հայտ", doctor: "Գրանցվել որպես բժիշկ" },
       chip: { how: "Ինչպես է աշխատում", services: "Ծառայություններ", free: "Անվճար է՞", which: "Ո՞ր մասնագետին դիմել", partners: "Գործընկեր բժիշկներ", request: "Թողնել հայտ", contact: "Կապ", price: "Գները", urgent: "Շտապ դեպք", dentistjoin: "Ես բժիշկ եմ", privacy: "Գաղտնիություն", blog: "Խորհուրդներ",
         therapy: "Թերապիա", orthopedics: "Օրթոպեդիա", surgery: "Վիրաբուժություն", implant: "Իմպլանտացիա", pediatric: "Մանկական", orthodontics: "Օրթոդոնտիա", cleaning: "Մաքրում", whitening: "Սպիտակեցում",
         pain: "Ատամս ցավում է", gums: "Լինդերի խնդիր", missing: "Ատամ է բացակայում" },
