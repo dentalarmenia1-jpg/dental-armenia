@@ -30,13 +30,16 @@ body.modal-open .dac-root{display:none}
 .dac-user .dac-bubble{border-bottom-right-radius:5px;color:#fff;background:var(--dac-green)}
 .dac-links,.dac-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
 .dac-link{padding:6px 11px;border:1px solid var(--dac-border);border-radius:999px;color:var(--dac-green-d);background:var(--dac-light);font-size:13px;font-weight:700;text-decoration:none}
+.dac-bubble a.dac-link-inline{color:var(--dac-green-d);font-weight:700;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
 .dac-btn{padding:7px 12px;border:1px solid var(--dac-green);border-radius:999px;color:var(--dac-green-d);background:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .dac-btn-main{color:#fff;background:var(--dac-green)}
 .dac-chips{flex:0 0 auto;display:flex;gap:6px;padding:8px 12px;overflow-x:auto;border-top:1px solid var(--dac-border);background:#fff;scrollbar-width:thin}
 .dac-chip{flex:0 0 auto;padding:7px 12px;border:1px solid var(--dac-border);border-radius:999px;color:var(--dac-green-d);background:var(--dac-light);font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.dac-chip:disabled,.dac-send:disabled{opacity:.55;cursor:default}
 .dac-form{flex:0 0 auto;display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--dac-border);background:#fff}
 .dac-input{flex:1 1 auto;min-width:0;padding:11px 14px;border:1px solid var(--dac-border);border-radius:999px;color:var(--dac-text);background:var(--dac-bg);font:inherit;font-size:16px}
 .dac-input:focus{outline:2px solid var(--dac-green);outline-offset:0}
+.dac-input:disabled{opacity:.7}
 .dac-send{flex:0 0 auto;padding:0 16px;border:0;border-radius:999px;color:#fff;background:var(--dac-green);font:inherit;font-size:14px;font-weight:800;cursor:pointer}
 .dac-typing .dac-bubble{display:flex;gap:5px;padding:13px 15px}
 .dac-dot{width:7px;height:7px;border-radius:50%;background:var(--dac-green);opacity:.4;animation:dac-b 1s infinite ease-in-out}
