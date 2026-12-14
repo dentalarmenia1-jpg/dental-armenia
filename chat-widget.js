@@ -324,8 +324,15 @@
       addUser(mask(raw));
       typing(function () { addBot({ t: CFG.ui[lang].pii, b: [["req"]] }, lang, "pii"); });
       return;
-    }
+   }
     addUser(raw);
+
+    var local = match(raw);
+    if (local && local.id === "dentistjoin") {
+      reply(local, lang);
+      return;
+    }
+
     askAI(raw, lang);
   }
 
