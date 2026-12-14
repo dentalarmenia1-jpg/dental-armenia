@@ -236,7 +236,20 @@
 
   function applyLang() {
     var t = T();
-    titleEl.textContent = t.title; badgeEl.textContent = t.badge; noticeEl.textContent = t.notice;
+    titleEl.textContent = t.title;
+badgeEl.textContent = t.badge;
+noticeEl.replaceChildren(document.createTextNode(t.notice + " "));
+
+var privacyLink = document.createElement("a");
+privacyLink.href = siteLang() === "ru"
+  ? "https://dentalarmenia.com/privacy-policy-ru.html"
+  : siteLang() === "en"
+    ? "https://dentalarmenia.com/privacy-policy-en.html"
+    : "https://dentalarmenia.com/privacy-policy.html";
+privacyLink.textContent = t.chip.privacy;
+privacyLink.target = "_blank";
+privacyLink.rel = "noopener noreferrer";
+noticeEl.appendChild(privacyLink);
     input.placeholder = t.placeholder; input.setAttribute("aria-label", t.input);
     sendBtn.textContent = t.send; sendBtn.setAttribute("aria-label", t.send);
     closeBtn.setAttribute("aria-label", t.close); closeBtn.title = t.close;
