@@ -13,6 +13,15 @@ body.modal-open .dac-root{display:none}
 .dac-badge{align-self:flex-start;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.2);font-size:12px;font-weight:700}
 .dac-close{flex:0 0 auto;width:36px;height:36px;border:0;border-radius:50%;color:#fff;background:rgba(255,255,255,.16);font-size:24px;line-height:1;cursor:pointer}
 .dac-notice{margin:0;padding:8px 16px;border-bottom:1px solid var(--dac-border);color:var(--dac-green-d);background:var(--dac-light);font-size:12px;line-height:1.4}
+.dac-notice a{
+  color:var(--dac-green);
+  font-weight:700;
+  text-decoration:underline;
+  text-underline-offset:2px;
+}
+.dac-notice a:hover{
+  color:var(--dac-green-d);
+}
 .dac-log{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:10px;padding:14px;overflow-y:auto;overscroll-behavior:contain;background:var(--dac-bg)}
 .dac-row{display:flex}
 .dac-user{justify-content:flex-end}
