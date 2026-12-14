@@ -173,9 +173,9 @@
     en: { t: "Dental Armenia helps you find a dentist in Armenia. To clarify a specific city or address, leave a request with your city and we will contact you.", b: [["req"], ["intent", "contact"]] }
   });
   I("dentistjoin", 8, ["ես բժիշկ եմ", "ես ատամնաբույժ եմ", "բժիշկ եմ", "ատամնաբույժ եմ", "բժիշկների համար", "գրանցվել որպես", "համագործակց", "i am a dentist", "i'm a dentist", "i am a doctor", "i'm a doctor", "for dentists", "for doctors", "join as", "cooperat", "я врач", "я стоматолог", "для врачей", "для стоматологов", "сотрудничеств", "зарегистрироваться как"], {
-    hy: { t: "Եթե ատամնաբույժ եք, կարող եք գրանցվել Dental Armenia-ում։ Բժշկի գրանցումն անվճար է. կարող եք ներկայացնել Ձեր մասնագիտացումն ու ծառայությունները։", b: [["doctor"]] },
-    ru: { t: "Если вы стоматолог, вы можете зарегистрироваться в Dental Armenia. Регистрация стоматолога бесплатна: можно указать вашу специализацию и услуги.", b: [["doctor"]] },
-    en: { t: "If you are a dentist, you can register on Dental Armenia. Registration for dentists is free: you can list your specialty and services.", b: [["doctor"]] }
+    hy: { t: "Եթե ատամնաբույժ եք, բացեք կայքի «Բժշկի հայտ» բաժինը ստորև կոճակով և լրացրեք հայտը։ Բժշկի գրանցումն անվճար է։", b: [["doctor"]] },
+ru: { t: "Если вы стоматолог, откройте раздел «Заявка врача» на сайте кнопкой ниже и заполните заявку. Регистрация стоматолога бесплатна.", b: [["doctor"]] },
+en: { t: "If you are a dentist, open the “Dentist request” section of the site with the button below and fill in the request. Registration for dentists is free.", b: [["doctor"]] }
   });
   I("privacy", 6, ["գաղտնի", "անձնական տվյալ", "տվյալները պահ", "privacy", "personal data", "my data", "data protection", "конфиденц", "персональн", "мои данные", "данные хран"], {
     hy: { t: "Այս չաթում մի գրեք անձնական կամ առողջական տվյալներ։ Չաթի հաղորդագրությունները չեն պահպանվում և չեն ուղարկվում որևէ տեղ. դրանք մնում են միայն Ձեր բրաուզերում, մինչև փակեք էջը։ Հայտի ձևով ուղարկվող տվյալների մասին՝ տե՛ս գաղտնիության քաղաքականությունը։", l: [["Գաղտնիության քաղաքականություն", SITE + "/privacy-policy.html"]] },
