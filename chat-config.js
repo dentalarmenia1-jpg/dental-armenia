@@ -1,18 +1,22 @@
 /* Dental Armenia — chat assistant content (hy / ru / en)
    ------------------------------------------------------------------
-   All texts, keywords and buttons live here. Edit this file to change
-   answers; chat-widget.js does not need to be touched.
+   Quick-question buttons, partner doctors, the dentist-registration answer and the privacy
+   answer use the texts below. All other free-text questions are answered by the Cloudflare
+   Worker AI (see chat-widget.js). Edit this file to change the local answers.
 
    Intent format:
      I(id, priority, keywords, { hy:{...}, ru:{...}, en:{...} })
    Keywords: lower-case stems, matched as substrings of the visitor's text.
      A leading "^" means "word starts with" (e.g. "^дет").
+     (Keywords are kept for reference; chat-widget.js no longer matches free text with them.)
    Answer object:
      t  — text ("\n" = new line)
      l  — links: [[label, url], ...]
-     b  — buttons: ["req", serviceKey] | ["intent", id] | ["doctor"] | ["partners"]
+     b  — buttons: ["req", serviceKey] | ["intent", id] | ["doctor"]
    Only facts that are on the site are used. No diagnoses, no prices,
-   no invented data. Nothing typed in the chat is stored or sent anywhere.
+   no invented data. Questions typed in the chat are sent to Cloudflare AI to generate
+   an answer (phone numbers and e-mails are blocked in the browser); the chat widget
+   itself does not store messages.
 */
 (function () {
   "use strict";
@@ -172,15 +176,17 @@
     ru: { t: "Dental Armenia помогает найти стоматолога в Армении. Чтобы уточнить конкретный город или адрес, оставьте заявку с указанием вашего города, и мы свяжемся с вами.", b: [["req"], ["intent", "contact"]] },
     en: { t: "Dental Armenia helps you find a dentist in Armenia. To clarify a specific city or address, leave a request with your city and we will contact you.", b: [["req"], ["intent", "contact"]] }
   });
+  /* dentist registration: opens the site's own doctor form («Բժշկի գրանցում» / «Регистрация врача» / "Dentist registration") */
   I("dentistjoin", 8, ["ես բժիշկ եմ", "ես ատամնաբույժ եմ", "բժիշկ եմ", "ատամնաբույժ եմ", "բժիշկների համար", "գրանցվել որպես", "համագործակց", "i am a dentist", "i'm a dentist", "i am a doctor", "i'm a doctor", "for dentists", "for doctors", "join as", "cooperat", "я врач", "я стоматолог", "для врачей", "для стоматологов", "сотрудничеств", "зарегистрироваться как"], {
-    hy: { t: "Եթե ատամնաբույժ եք, բացեք կայքի «Բժշկի հայտ» բաժինը ստորև կոճակով և լրացրեք հայտը։ Բժշկի գրանցումն անվճար է։", b: [["doctor"]] },
-ru: { t: "Если вы стоматолог, откройте раздел «Заявка врача» на сайте кнопкой ниже и заполните заявку. Регистрация стоматолога бесплатна.", b: [["doctor"]] },
-en: { t: "If you are a dentist, open the “Dentist request” section of the site with the button below and fill in the request. Registration for dentists is free.", b: [["doctor"]] }
+    hy: { t: "Եթե ատամնաբույժ եք, սեղմեք ստորև կոճակը. կբացվի «Բժշկի գրանցում» ձևը։ Բժշկի գրանցումն անվճար է։", b: [["doctor"]] },
+    ru: { t: "Если вы стоматолог, нажмите кнопку ниже — откроется форма «Регистрация врача». Регистрация стоматолога бесплатна.", b: [["doctor"]] },
+    en: { t: "If you are a dentist, press the button below to open the “Dentist registration” form. Registration for dentists is free.", b: [["doctor"]] }
   });
+  /* privacy: must match the real data flow (questions → Cloudflare AI; no phone / e-mail; forms → Google Sheets) */
   I("privacy", 6, ["գաղտնի", "անձնական տվյալ", "տվյալները պահ", "privacy", "personal data", "my data", "data protection", "конфиденц", "персональн", "мои данные", "данные хран"], {
-    hy: { t: "Այս չաթում մի գրեք անձնական կամ առողջական տվյալներ։ Չաթի հաղորդագրությունները չեն պահպանվում և չեն ուղարկվում որևէ տեղ. դրանք մնում են միայն Ձեր բրաուզերում, մինչև փակեք էջը։ Հայտի ձևով ուղարկվող տվյալների մասին՝ տե՛ս գաղտնիության քաղաքականությունը։", l: [["Գաղտնիության քաղաքականություն", SITE + "/privacy-policy.html"]] },
-    ru: { t: "Не пишите в этом чате личные или медицинские данные. Сообщения чата не сохраняются и никуда не отправляются: они остаются только в вашем браузере, пока вы не закроете страницу. О данных, отправляемых через форму заявки, — в политике конфиденциальности.", l: [["Политика конфиденциальности", SITE + "/privacy-policy-ru.html"]] },
-    en: { t: "Please do not write personal or health data in this chat. Chat messages are not saved or sent anywhere: they stay only in your browser until you close the page. For data sent through the request form, see the privacy policy.", l: [["Privacy policy", SITE + "/privacy-policy-en.html"]] }
+    hy: { t: "Այս չաթում մի գրեք անձնական կամ առողջական տվյալներ։ Հեռախոսահամարներն ու էլ. փոստի հասցեները չաթը չի ուղարկում։ Ձեր հարցերն ուղարկվում են Cloudflare AI-ին՝ պատասխան ստեղծելու համար, իսկ կայքի չաթը հաղորդագրությունները չի պահպանում։ Անունը, հեռախոսահամարը և մյուս տվյալները լրացրեք միայն հայտի ձևում։ Մանրամասները՝ գաղտնիության քաղաքականությունում։", l: [["Գաղտնիության քաղաքականություն", SITE + "/privacy-policy.html"]] },
+    ru: { t: "Не пишите в этом чате личные или медицинские данные. Номера телефонов и адреса e-mail чат не отправляет. Ваши вопросы передаются Cloudflare AI для создания ответа, а сам чат на сайте сообщения не сохраняет. Имя, телефон и другие данные указывайте только в форме заявки. Подробнее — в политике конфиденциальности.", l: [["Политика конфиденциальности", SITE + "/privacy-policy-ru.html"]] },
+    en: { t: "Please do not write personal or health data in this chat. The chat does not send phone numbers or e-mail addresses. Your questions are sent to Cloudflare AI to generate an answer, and the chat on the site does not save messages. Enter your name, phone and other details only in the request form. See the privacy policy for details.", l: [["Privacy policy", SITE + "/privacy-policy-en.html"]] }
   });
   I("diagnose", 8, ["ախտորոշ", "ինչ հիվանդ", "ինչ է ինձ", "դեղ", "հակաբիոտ", "ինչ խմեմ", "ինչ անեմ", "diagnos", "what do i have", "what is wrong", "medicine", "medication", "antibiotic", "prescribe", "what should i take", "диагноз", "что со мной", "лекарств", "антибиот", "что принять", "что делать", "назнач"], {
     hy: { t: "Ես ավտոմատ օգնական եմ. ախտորոշում չեմ դնում և դեղեր կամ բուժում չեմ նշանակում։ Դա անում է միայն բժիշկը զննումից հետո։ Կարող եմ օգնել կողմնորոշվել՝ ինչ մասնագետի դիմել, և թողնել հայտ։", b: [["intent", "which"], ["req"], ["intent", "urgent"]] },
@@ -214,7 +220,7 @@ en: { t: "If you are a dentist, open the “Dentist request” section of the si
     },
     ru: {
       title: "Помощник Dental Armenia", badge: "Автоматический помощник",
-     notice: "Не отправляйте личные или медицинские данные. Сообщения передаются Cloudflare AI для создания ответа. Подробнее — в Политике конфиденциальности.",
+      notice: "Не отправляйте личные или медицинские данные. Сообщения передаются Cloudflare AI для создания ответа. Подробнее — в Политике конфиденциальности.",
       placeholder: "Напишите ваш вопрос…", send: "Отправить", open: "Открыть чат: помощник Dental Armenia", close: "Закрыть чат", input: "Ваш вопрос", typing: "Помощник печатает…",
       welcome: "Здравствуйте! Я автоматический помощник Dental Armenia. Могу рассказать об услугах и о том, как мы работаем, и помочь сориентироваться. Медицинских советов и диагнозов не даю. Выберите тему или напишите вопрос.",
       fallback: "Не совсем понял вопрос. Попробуйте переформулировать или выберите тему. Вы также можете написать нам — мы ответим.",
