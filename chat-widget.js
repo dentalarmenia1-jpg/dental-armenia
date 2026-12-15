@@ -112,6 +112,17 @@
     var digits = (s.match(/\d/g) || []).length;
     return digits >= 7 || /\S+@\S+\.\S+/.test(s);
   }
+
+  /* Block personal health disclosures before they reach the external AI service.
+     General dental questions remain allowed; this targets first-person / family
+     statements combined with symptoms, diagnoses, medication, allergies, etc. */
+  function hasPersonalHealthInfo(s) {
+    var p = String(s || "").toLowerCase();
+    var personal = /\b(?:i|i'm|ive|i've|my|me|my child|my son|my daughter)\b|\b(?:я|мне|у меня|мой|моя|мои|моего|моей|у ребенка|у ребёнка|мой ребенок|мой ребёнок)\b|(?:^|\s)(?:ես|իմ|ինձ|մոտս|երեխաս|որդիս|աղջիկս)(?=\s|$)/u;
+    var health = /(?:pain|ache|hurts?|swollen|swelling|bleed(?:ing)?|fever|infection|toothache|sensitive|allerg(?:y|ic)|pregnan|diagnos|prescri|medicat|tablet|antibiotic|disease|condition|symptom|операц|болит|боль|опух|отек|отёк|кров|температур|инфекц|аллерг|беремен|диагноз|лекарств|таблет|антибиот|заболев|симптом|ցավ|ուռել|այտուց|արյուն|ջերմություն|վարակ|ալերգ|հղի|ախտորոշ|դեղ|հակաբիոտ|հիվանդություն|նշան|զննում|ռենտգեն)/iu;
+    return personal.test(p) && health.test(p);
+  }
+
   function mask(s) {
     return s.replace(/\S+@\S+\.\S+/g, "•••@•••").replace(/[+\d][\d\s().-]{5,}\d/g, "••••••");
   }
@@ -368,7 +379,7 @@
       fetch(AI_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: message }),
+        body: JSON.stringify({ message: message, language: lang }),
         credentials: "omit",
         signal: ctrl ? ctrl.signal : undefined
       }).then(function (res) {
@@ -399,7 +410,7 @@
     input.value = "";
     var lang = msgLang(raw);
     /* phone numbers / e-mails never leave the browser */
-    if (hasPII(raw)) {
+    if (hasPII(raw) || hasPersonalHealthInfo(raw)) {
       addUser(mask(raw));
       typing(function () { addBot({ t: CFG.ui[lang].pii, b: [["req"]] }, lang, "pii"); });
       return;
