@@ -541,6 +541,8 @@ window.addEventListener('load', function () {
       font-size: 14px;
     }
 
+    .service-more{display:block;margin-top:10px;color:var(--primary-dark);font-size:14px;font-weight:800;text-align:center;text-decoration:underline;text-underline-offset:3px}
+
     .service-card .btn {
       width: 100%;
       min-height: 44px;
@@ -1505,6 +1507,7 @@ body.modal-open .sticky-contact { display: none; }
                 onclick="openPatientRequest('therapy')"
                 data-i18n="serviceButton"
               >Ընտրել ծառայությունը</button>
+              <a class="service-more" href="/therapeutic-dentistry" data-i18n="serviceDetails">Մանրամասն</a>
             </div>
           </article>
 
@@ -1528,6 +1531,7 @@ body.modal-open .sticky-contact { display: none; }
                 onclick="openPatientRequest('orthopedics')"
                 data-i18n="serviceButton"
               >Ընտրել ծառայությունը</button>
+              <a class="service-more" href="/orthopedics" data-i18n="serviceDetails">Մանրամասն</a>
             </div>
           </article>
 
@@ -1551,6 +1555,7 @@ body.modal-open .sticky-contact { display: none; }
                 onclick="openPatientRequest('surgery')"
                 data-i18n="serviceButton"
               >Ընտրել ծառայությունը</button>
+              <a class="service-more" href="/dental-surgery" data-i18n="serviceDetails">Մանրամասն</a>
             </div>
           </article>
 
@@ -1574,6 +1579,7 @@ body.modal-open .sticky-contact { display: none; }
                 onclick="openPatientRequest('implant')"
                 data-i18n="serviceButton"
               >Ընտրել ծառայությունը</button>
+              <a class="service-more" href="/implantation" data-i18n="serviceDetails">Մանրամասն</a>
             </div>
           </article>
 
@@ -1597,6 +1603,7 @@ body.modal-open .sticky-contact { display: none; }
                 onclick="openPatientRequest('pediatric')"
                 data-i18n="serviceButton"
               >Ընտրել ծառայությունը</button>
+              <a class="service-more" href="/pediatric-dentistry" data-i18n="serviceDetails">Մանրամասն</a>
             </div>
           </article>
 
@@ -1620,6 +1627,7 @@ body.modal-open .sticky-contact { display: none; }
                 onclick="openPatientRequest('orthodontics')"
                 data-i18n="serviceButton"
               >Ընտրել ծառայությունը</button>
+              <a class="service-more" href="/orthodontics" data-i18n="serviceDetails">Մանրամասն</a>
             </div>
           </article>
 
@@ -2357,6 +2365,7 @@ partnersNext: "Հաջորդը",
         orthodonticsTitle: "Օրթոդոնտիա",
         orthodonticsText: "Ատամների ուղղում և կծվածքի շտկում։",
         serviceButton: "Ընտրել ծառայությունը",
+        serviceDetails: "Մանրամասն",
 
         howEyebrow: "Ինչպես է աշխատում",
         howTitle: "Երեք պարզ քայլ",
@@ -2552,6 +2561,7 @@ partnersNext: "Вперёд",
         orthodonticsTitle: "Ортодонтия",
         orthodonticsText: "Выравнивание зубов и исправление прикуса.",
         serviceButton: "Выбрать услугу",
+        serviceDetails: "Подробнее",
 
         howEyebrow: "Как это работает",
         howTitle: "Три простых шага",
@@ -2749,6 +2759,7 @@ partnersNext: "Next",
         orthodonticsTitle: "Orthodontics",
         orthodonticsText: "Teeth alignment and bite correction.",
         serviceButton: "Choose this service",
+        serviceDetails: "Learn more",
 
         howEyebrow: "How it works",
         howTitle: "Three simple steps",
