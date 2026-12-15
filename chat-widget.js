@@ -118,7 +118,7 @@
      statements combined with symptoms, diagnoses, medication, allergies, etc. */
   function hasPersonalHealthInfo(s) {
     var p = String(s || "").toLowerCase();
-    var personal = /\b(?:i|i'm|ive|i've|my|me|my child|my son|my daughter)\b|\b(?:я|мне|у меня|мой|моя|мои|моего|моей|у ребенка|у ребёнка|мой ребенок|мой ребёнок)\b|(?:^|\s)(?:ես|իմ|ինձ|մոտս|երեխաս|որդիս|աղջիկս)(?=\s|$)/u;
+    var personal = /\b(?:i|i'm|ive|i've|my|me|my child|my son|my daughter)\b|(?:^|[^\p{L}])(?:я|мне|у\s+меня|мой|моя|мои|моего|моей|у\s+ребенка|у\s+ребёнка|мой\s+ребенок|мой\s+ребёнок)(?=$|[^\p{L}])/u|(?:^|\s)(?:ես|իմ|ինձ|մոտս|երեխաս|որդիս|աղջիկս)(?=\s|$)/u;
     var health = /(?:pain|ache|hurts?|swollen|swelling|bleed(?:ing)?|fever|infection|toothache|sensitive|allerg(?:y|ic)|pregnan|diagnos|prescri|medicat|tablet|antibiotic|disease|condition|symptom|операц|болит|боль|опух|отек|отёк|кров|температур|инфекц|аллерг|беремен|диагноз|лекарств|таблет|антибиот|заболев|симптом|ցավ|ուռել|այտուց|արյուն|ջերմություն|վարակ|ալերգ|հղի|ախտորոշ|դեղ|հակաբիոտ|հիվանդություն|նշան|զննում|ռենտգեն)/iu;
     return personal.test(p) && health.test(p);
   }
