@@ -2936,6 +2936,20 @@ if (blogLink) {
   blogLink.href = blogLinks[language];
 }
 
+const serviceDetailPages = {
+  "/therapeutic-dentistry": { hy: "/therapeutic-dentistry", ru: "/therapeutic-dentistry-ru", en: "/therapeutic-dentistry-en" },
+  "/orthopedics": { hy: "/orthopedics", ru: "/orthopedics-ru", en: "/orthopedics-en" },
+  "/dental-surgery": { hy: "/dental-surgery", ru: "/dental-surgery-ru", en: "/dental-surgery-en" },
+  "/implantation": { hy: "/implantation", ru: "/implantation-ru", en: "/implantation-en" },
+  "/pediatric-dentistry": { hy: "/pediatric-dentistry", ru: "/pediatric-dentistry-ru", en: "/pediatric-dentistry-en" },
+  "/orthodontics": { hy: "/orthodontics", ru: "/orthodontics-ru", en: "/orthodontics-en" }
+};
+
+document.querySelectorAll(".service-more").forEach((link) => {
+  const pages = serviceDetailPages[link.getAttribute("href")];
+  if (pages) link.href = pages[language];
+});
+
       document.querySelectorAll("[data-i18n]").forEach((element) => {
                   if (language === "hy" && !window.__heroTouched && element.closest(".hero")) return;
         const key = element.getAttribute("data-i18n");
@@ -3072,6 +3086,8 @@ function toggleAboutCard(cardId) {
 }
 
 
+    let requestReturnUrl = "";
+
     function closeModal(modalId) {
       const modal = document.getElementById(modalId);
       if (!modal) return;
@@ -3082,6 +3098,12 @@ function toggleAboutCard(cardId) {
       const anyModalOpen = document.querySelector(".modal.open");
       if (!anyModalOpen) {
         document.body.classList.remove("modal-open");
+      }
+
+      if (modalId === "patientModal" && requestReturnUrl) {
+        const destination = requestReturnUrl;
+        requestReturnUrl = "";
+        window.location.assign(destination);
       }
     }
 
@@ -3131,6 +3153,10 @@ function toggleAboutCard(cardId) {
     // Open the patient request modal with the requested language and service.
     const requestParams = new URLSearchParams(window.location.search);
     if (requestParams.get("openRequest") === "1") {
+      const returnParam = requestParams.get("return") || "";
+      if (returnParam.startsWith("/") && !returnParam.startsWith("//")) {
+        requestReturnUrl = returnParam;
+      }
       const requestedLanguage = requestParams.get("lang");
       if (requestedLanguage && translations[requestedLanguage]) {
         setLanguage(requestedLanguage);
