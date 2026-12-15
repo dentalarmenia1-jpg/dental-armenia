@@ -3127,6 +3127,13 @@ function toggleAboutCard(cardId) {
 
     /* Re-apply the language chosen/saved above (previously forced "hy" here, which erased the saved choice). */
     setLanguage(currentLanguage);
+
+    // Open the patient request modal when arriving from a service page.
+    const requestParams = new URLSearchParams(window.location.search);
+    if (requestParams.get("openRequest") === "1") {
+      openPatientRequest();
+      window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+    }
   </script>
 
    
