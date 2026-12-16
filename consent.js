@@ -132,6 +132,8 @@
     if (!/^\\d{5,20}$/.test(META_PIXEL_ID)) return;
     metaPixelRequested = true;
     window.__daMetaPixelId = META_PIXEL_ID;
+    // Queue a Lead event if a form is submitted before the Pixel loader finishes.
+    window.daMetaTrackLead = function () { window.__daMetaLeadPending = true; };
     var script = document.createElement("script");
     script.async = true;
     script.src = "/meta-pixel.js";
