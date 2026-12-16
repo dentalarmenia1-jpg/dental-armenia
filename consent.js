@@ -92,6 +92,23 @@
     });
   }
 
+  var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "fbclid", "gclid"];
+
+  function captureUtm() {
+    if (readChoice() !== "granted") return;
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var found = {};
+      UTM_KEYS.forEach(function (key) {
+        var value = params.get(key);
+        if (value) found[key] = value.slice(0, 100);
+      });
+      if (Object.keys(found).length) {
+        localStorage.setItem("da_utm", JSON.stringify(found));
+      }
+    } catch (error) {}
+  }
+
   function startAnalytics() {
     if (analyticsStarted) return;
     analyticsStarted = true;
@@ -133,7 +150,7 @@
       window.__daAnalyticsReady = true;
     };
     document.head.appendChild(script);
-    window.dispatchEvent(new Event("da:analytics-consent-granted"));
+    captureUtm();
   }
 
   function createElement(tag, className, text) {
