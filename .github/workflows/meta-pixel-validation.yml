@@ -1,0 +1,57 @@
+name: Meta Pixel consent validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'consent.js'
+      - 'index.html'
+      - 'privacy-policy*.html'
+      - '.github/workflows/meta-pixel-validation.yml'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check consent script syntax
+        run: node --check consent.js
+      - name: Check privacy and tracking safeguards
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          consent = Path('consent.js').read_text(encoding='utf-8')
+          required = [
+              '1533943865249580',
+              'da_meta_marketing_consent_v1',
+              'function isEligibleMetaPage()',
+              'var allowedParams = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "fbclid"]',
+              'window.location.hash !== ""',
+              'referrer.origin === window.location.origin',
+              'facebook\\.com',
+              'instagram\\.com',
+              'window.fbq("track", "PageView")',
+              'metaAccept',
+              'metaReject',
+          ]
+          for item in required:
+              if item not in consent:
+                  raise SystemExit(f'Missing consent safeguard: {item}')
+          if 'window.fbq("track", "Lead")' in consent or "window.fbq('track', 'Lead')" in consent:
+              raise SystemExit('Meta Lead event must remain disabled until the form endpoint confirms success.')
+          if consent.count('window.fbq("track", "PageView")') != 1:
+              raise SystemExit('Expected exactly one Meta PageView call.')
+
+          for name in ['privacy-policy.html', 'privacy-policy-ru.html', 'privacy-policy-en.html']:
+              page = Path(name).read_text(encoding='utf-8')
+              if 'Meta Pixel' not in page or '1533943865249580' not in page:
+                  raise SystemExit(f'{name}: missing Meta Pixel disclosure.')
+              if 'Meta' not in page:
+                  raise SystemExit(f'{name}: missing Meta disclosure.')
+
+          homepage = Path('index.html').read_text(encoding='utf-8')
+          if homepage.count('privacyP5:') != 3 or 'Meta Pixel' not in homepage:
+              raise SystemExit('Homepage privacy summary must cover all three languages.')
+          print('Passed: syntax, separate Meta consent, homepage-only PageView safeguards, no Lead event, and three-language disclosure.')
+          PY
