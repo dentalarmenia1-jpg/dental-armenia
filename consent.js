@@ -49,12 +49,20 @@
       var raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return null;
       var value = JSON.parse(raw);
-      if (!value || !value.status || !value.updatedAt) return null;
-      if (Date.now() - value.updatedAt > CONSENT_TTL) {
+      if (
+        !value ||
+        (value.status !== "granted" && value.status !== "denied") ||
+        !Number.isFinite(value.updatedAt)
+      ) {
         localStorage.removeItem(STORAGE_KEY);
         return null;
       }
-      return value.status === "granted" || value.status === "denied" ? value.status : null;
+      var age = Date.now() - value.updatedAt;
+      if (age < 0 || age > CONSENT_TTL) {
+        localStorage.removeItem(STORAGE_KEY);
+        return null;
+      }
+      return value.status;
     } catch (error) {
       return null;
     }
