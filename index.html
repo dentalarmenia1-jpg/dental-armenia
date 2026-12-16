@@ -3246,10 +3246,17 @@ function toggleAboutCard(cardId) {
       });
 
       // GA4 lead event-ը գրանցվում է միայն պացիենտի հայտի համար։
-      if (form.id === "patientForm" && typeof gtag === "function") {
-        gtag("event", "generate_lead", {
-          form_type: "patient"
-        });
+      if (form.id === "patientForm") {
+        if (typeof gtag === "function") {
+          gtag("event", "generate_lead", {
+            form_type: "patient"
+          });
+        }
+        // Meta receives only the standard Lead event after an explicit marketing opt-in.
+        // Never pass form values or patient information to Meta.
+        if (typeof window.daMetaTrackLead === "function") {
+          window.daMetaTrackLead();
+        }
       }
 
       form.reset();
