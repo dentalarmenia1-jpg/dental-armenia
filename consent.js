@@ -11,36 +11,33 @@
 
   var copy = {
     hy: {
-      message: "Մենք օգտագործում ենք Google Analytics-ը՝ հասկանալու համար, թե ինչպես են այցելուներն օգտագործում կայքը։ Վերլուծական չափումները միանում են միայն ձեր թույլտվությունից հետո։ Հայտի ձևերն ու կապի հնարավորությունները գործում են նաև մերժելու դեպքում։",
-      accept: "Թույլատրել",
-      reject: "Մերժել վերլուծությունը",
-      settings: "Cookie-ի կարգավորումներ",
-      privacy: "Գաղտնիության քաղաքականություն",
+      message: "Ընտրեք առանձին՝ թույլատրո՞ւմ եք Google Analytics-ի վիճակագրությունը և Meta-ի մարքեթինգային չափումները։ Դրանք միանում են միայն առանձին թույլտվությունից հետո։ Meta Pixel-ը կարող է աշխատել միայն գլխավոր էջի ուղիղ այցելության ժամանակ։ Հայտի ձևերն ու կապի հնարավորությունները գործում են նաև մերժելու դեպքում։",
+      accept: "Թույլատրել Analytics-ը",
+      reject: "Մերժել Analytics-ը",
       metaAccept: "Թույլատրել Meta-ն",
       metaReject: "Մերժել Meta-ն",
-      message: "Մենք օգտագործում ենք Google Analytics-ը վիճակագրության, իսկ Meta Pixel-ը՝ սահմանափակ մարքեթինգային չափման համար։ Դրանք միանում են միայն առանձին թույլտվությունից հետո։ Meta Pixel-ը կարող է աշխատել միայն գլխավոր էջի ուղիղ այցելության ժամանակ։ Հայտի ձևերն ու կապի հնարավորությունները գործում են նաև մերժելու դեպքում։",
-      title: "Վերլուծական cookies"
+      settings: "Cookie-ի կարգավորումներ",
+      privacy: "Գաղտնիության քաղաքականություն",
+      title: "Գաղտնիության և cookie-ի ընտրություն"
     },
     ru: {
-      message: "Мы используем Google Analytics, чтобы понимать, как посетители пользуются сайтом. Аналитика включается только после вашего разрешения. Формы заявок и способы связи работают и без аналитики.",
-      accept: "Разрешить",
-      reject: "Отклонить аналитику",
-      settings: "Настройки cookies",
-      privacy: "Политика конфиденциальности",
+      message: "Выберите отдельно, разрешаете ли вы статистику Google Analytics и маркетинговые измерения Meta. Они включаются только после отдельных разрешений. Meta Pixel может работать только при прямом посещении главной страницы. Формы заявок и способы связи работают и без согласия.",
+      accept: "Разрешить Analytics",
+      reject: "Отклонить Analytics",
       metaAccept: "Разрешить Meta",
       metaReject: "Отклонить Meta",
-      message: "Google Analytics используется для статистики, а Meta Pixel — для ограниченного маркетингового измерения. Они включаются только после отдельных разрешений. Meta Pixel может работать только при прямом посещении главной страницы. Формы заявок и способы связи работают и без согласия.",
+      settings: "Настройки cookies",
+      privacy: "Политика конфиденциальности",
       title: "Настройки конфиденциальности и cookies"
     },
     en: {
-      message: "We use Google Analytics to understand how visitors use this website. Analytics starts only if you allow it. Request forms and contact options work even if you reject analytics.",
-      accept: "Allow",
-      reject: "Reject analytics",
-      settings: "Cookie settings",
-      privacy: "Privacy policy",
+      message: "Choose separately whether to allow Google Analytics statistics and Meta marketing measurement. They are activated only after separate consent. Meta Pixel may run only on a direct visit to the homepage. Request forms and contact options work even if you reject either option.",
+      accept: "Allow Analytics",
+      reject: "Reject Analytics",
       metaAccept: "Allow Meta",
       metaReject: "Reject Meta",
-      message: "Google Analytics is used for statistics and Meta Pixel for limited marketing measurement. They are activated only after separate consent. Meta Pixel may run only on a direct visit to the homepage. Request forms and contact options work even if you reject either option.",
+      settings: "Cookie settings",
+      privacy: "Privacy policy",
       title: "Privacy and cookie choices"
     }
   };
