@@ -3160,30 +3160,11 @@ function toggleAboutCard(cardId) {
     "https://script.google.com/macros/s/AKfycbxm08n62-4OvnldmgUjQY_3Z8wxcGe2Fq8wG0Fl5GcIYAF83X1A9RRK4O-n_F5MY5NF/exec";
 
   // ===== Գովազդի աղբյուրի հիշողություն (UTM) =====
-  const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "fbclid", "gclid"];
-
   function hasAnalyticsConsent() {
     try {
       const choice = JSON.parse(localStorage.getItem("da_analytics_consent_v1") || "null");
       return !!choice && choice.status === "granted" && Number.isFinite(choice.updatedAt) && Date.now() - choice.updatedAt <= 180 * 24 * 60 * 60 * 1000;
     } catch (error) { return false; }
-  }
-
-  function captureUtm() {
-    if (!hasAnalyticsConsent()) return;
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const found = {};
-
-      UTM_KEYS.forEach((key) => {
-        const value = params.get(key);
-        if (value) found[key] = value.slice(0, 100);
-      });
-
-      if (Object.keys(found).length) {
-        localStorage.setItem("da_utm", JSON.stringify(found));
-      }
-    } catch (error) {}
   }
 
   function getUtm() {
@@ -3197,9 +3178,6 @@ function toggleAboutCard(cardId) {
       return {};
     }
   }
-
-  captureUtm();
-  window.addEventListener("da:analytics-consent-granted", captureUtm);
 
   async function submitToSheet(form, statusElement, submitButton, successKey = "formRequestSent") {
     const originalButtonText = submitButton.textContent;
