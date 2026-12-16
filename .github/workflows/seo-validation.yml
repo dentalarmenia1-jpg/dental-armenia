@@ -42,7 +42,7 @@ jobs:
                   if tag == 'h1':
                       self.h1 += 1
 
-          html_files = list(root.rglob('*.html'))
+          html_files = [p for p in root.rglob('*.html') if not p.name.startswith('google') and not p.name.startswith('BingSiteAuth')]
           for file in html_files:
               parser = AuditParser()
               try:
