@@ -3,22 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="google-adsense-account" content="ca-pub-6496389585459502">
-  <!-- Google Analytics 4 -->
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-
-window.addEventListener('load', function () {
-  var script = document.createElement('script');
-  script.src = 'https://www.googletagmanager.com/gtag/js?id=G-RFY0J6SM9Q';
-  script.async = true;
-  document.head.appendChild(script);
-
-  gtag('config', 'G-RFY0J6SM9Q');
-});
-</script>
- <meta name="description" content="Գտեք ատամնաբույժ կամ ատամնաբուժարան Երևանում և Հայաստանում։ Բուժում, իմպլանտացիա, օրթոդոնտիա, պրոթեզավորում և մանկական ստոմատոլոգիա։ Ներկայացրեք հայտ, և մենք կկապվենք ձեզ հետ։">
+  <meta name="description" content="Գտեք ատամնաբույժ կամ ատամնաբուժարան Երևանում և Հայաստանում։ Բուժում, իմպլանտացիա, օրթոդոնտիա, պրոթեզավորում և մանկական ստոմատոլոգիա։ Ներկայացրեք հայտ, և մենք կկապվենք ձեզ հետ։">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Ատամնաբույժ Երևանում և Հայաստանում | Dental Armenia</title>
@@ -1328,6 +1313,7 @@ body.modal-open .sticky-contact { display: none; }
 }
 </script>
     <link rel="stylesheet" href="chat-widget.css" media="print" onload="this.media='all'">
+  <script src="/consent.js" defer></script>
 </head>
 
 <body>
@@ -3174,33 +3160,25 @@ function toggleAboutCard(cardId) {
     "https://script.google.com/macros/s/AKfycbxm08n62-4OvnldmgUjQY_3Z8wxcGe2Fq8wG0Fl5GcIYAF83X1A9RRK4O-n_F5MY5NF/exec";
 
   // ===== Գովազդի աղբյուրի հիշողություն (UTM) =====
-  const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "fbclid", "gclid"];
-
-  function captureUtm() {
+  function hasAnalyticsConsent() {
     try {
-      const params = new URLSearchParams(window.location.search);
-      const found = {};
-
-      UTM_KEYS.forEach((key) => {
-        const value = params.get(key);
-        if (value) found[key] = value.slice(0, 100);
-      });
-
-      if (Object.keys(found).length) {
-        localStorage.setItem("da_utm", JSON.stringify(found));
-      }
-    } catch (error) {}
+      const choice = JSON.parse(localStorage.getItem("da_analytics_consent_v1") || "null");
+      const age = choice ? Date.now() - choice.updatedAt : -1;
+      return !!choice && choice.status === "granted" && Number.isFinite(choice.updatedAt) && age >= 0 && age <= 180 * 24 * 60 * 60 * 1000;
+    } catch (error) { return false; }
   }
 
   function getUtm() {
+    if (!hasAnalyticsConsent()) {
+      try { localStorage.removeItem("da_utm"); } catch (error) {}
+      return {};
+    }
     try {
       return JSON.parse(localStorage.getItem("da_utm") || "{}");
     } catch (error) {
       return {};
     }
   }
-
-  captureUtm();
 
   async function submitToSheet(form, statusElement, submitButton, successKey = "formRequestSent") {
     const originalButtonText = submitButton.textContent;
@@ -3218,7 +3196,7 @@ function toggleAboutCard(cardId) {
     data.append("utm_campaign", utm.utm_campaign || "");
     data.append("utm_content", utm.utm_content || "");
     data.append("click_id", utm.fbclid || utm.gclid || "");
-    data.append("referrer", (document.referrer || "").slice(0, 200));
+    data.append("referrer", hasAnalyticsConsent() ? (document.referrer || "").slice(0, 200) : "");
 
     const phoneInput = form.querySelector('input[name="phone"]');
 

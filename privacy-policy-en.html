@@ -57,6 +57,7 @@
     .bar-right{display:flex;align-items:center;gap:10px}
     @media (max-width:640px){.bar{flex-wrap:wrap}.bar-right{width:100%;justify-content:space-between}}
   </style>
+  <script src="/consent.js" defer></script>
 </head>
 <body>
   <header>
@@ -71,7 +72,7 @@
 
   <main>
     <h1>Privacy Policy</h1>
-    <div class="meta">Dental Armenia · dentalarmenia.com · Last updated: December 14, 2026</div>
+    <div class="meta">Dental Armenia · dentalarmenia.com · Last updated: December 16, 2026</div>
 
     <p>Dental Armenia helps people find a dentist or dental clinic in Armenia. We are an intermediary: you leave a request on our website, we contact you and help you find a suitable specialist. This page explains what personal data we collect, what we use it for, who we may share it with and how you can manage it.</p>
 
@@ -114,8 +115,8 @@
     <h3>Data sent automatically together with the form</h3>
     <p>When you submit a request, the website may also add to our record:</p>
     <ul>
-      <li>advertising and source tags (<code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>, <code>utm_content</code>) and a tracking identifier (<code>fbclid</code> or <code>gclid</code>), if they were in the address you arrived from,</li>
-      <li>the address of the website you came from (referrer, up to 200 characters).</li>
+      <li>advertising and source tags (<code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>, <code>utm_content</code>) and a tracking identifier (<code>fbclid</code> or <code>gclid</code>), if they were in the address you arrived from and you allowed analytics cookies,</li>
+      <li>the address of the website you came from (referrer, up to 200 characters), only if you allowed analytics cookies.</li>
     </ul>
     <p>This data shows which source a request came from and helps us evaluate the performance of our advertising and website. The advertising tags are temporarily stored in your browser (see section 5).</p>
 
@@ -137,7 +138,7 @@
     <ul>
       <li>the data is recorded in our <strong>Google Sheets</strong> spreadsheet,</li>
       <li>a notification is sent to our team through <strong>Telegram</strong>; it includes the details of the request (for example, name, phone number, service, comment and source),</li>
-      <li>the fact that a request was submitted is measured in Google Analytics (see section 5).</li>
+      <li>the fact that a request was submitted is measured in Google Analytics only if the visitor has allowed analytics cookies (see section 5).</li>
     </ul>
     <p>These services are provided by Google and Telegram, and the data may be processed on servers located outside Armenia. We use them only for the purposes described above.</p>
 
@@ -147,9 +148,10 @@
     <p>After receiving your data, the partner processes it independently, in line with their own rules and the law. If you do not want your data to be shared, do not tick the consent checkbox or write to us.</p>
 
     <h2 id="analytics">5. Google Analytics 4, cookies and advertising</h2>
+    <p>Google Analytics runs only after a visitor selects “Allow” in the cookie consent panel. Until then, the Google Analytics script is not loaded and analytics data is not sent. If you select “Reject”, Analytics remains disabled. Your choice is stored in your browser for up to 180 days and can be changed at any time using the “Cookie settings” button. Consent for advertising storage and personalized advertising remains denied.</p>
     <p>The website uses <strong>Google Analytics 4</strong> to count visits, page views and user actions. Google Analytics may use cookies and similar technologies, and may process technical data (for example, device and browser type, approximate region and pages visited). We do not use Analytics to identify you personally.</p>
     <p>We also measure certain actions, for example a successful request submission (<code>generate_lead</code>) and clicks on contact buttons (<code>contact_click</code>).</p>
-    <p>In addition to cookies, the website stores advertising tags (<code>da_utm</code>) in your browser’s local storage (<code>localStorage</code>) so that we can link a request to the source you came from. It also stores the site language you selected (<code>da_lang</code>) so that the site opens in your language on your next visit.</p>
+    <p>If you select “Allow”, the website stores advertising tags (<code>da_utm</code>) in your browser’s local storage (<code>localStorage</code>) and sends the visit source (referrer) with your request. If you select “Reject”, these tags are not stored or sent, and any previously stored <code>da_utm</code> entry is cleared. Your selected site language (<code>da_language</code>) is stored separately so the website can remember your language preference.</p>
     <p>You can block or delete cookies and local storage in your browser settings. Google also offers a browser add-on to opt out of Analytics (<a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google Analytics Opt-out</a>). After that, some features of the website may work differently.</p>
 
     <h3>Google AdSense and advertising cookies</h3>
