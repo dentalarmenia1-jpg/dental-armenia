@@ -1,6 +1,7 @@
 name: SEO content and internal link validation
 
 on:
+  workflow_dispatch:
   push:
     branches: [seo/content-internal-links-query]
     paths:
