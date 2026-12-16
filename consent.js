@@ -64,6 +64,7 @@
       }
       return value.status;
     } catch (error) {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (storageError) {}
       return null;
     }
   }
