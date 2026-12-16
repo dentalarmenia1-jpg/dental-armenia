@@ -5,28 +5,34 @@
   var STORAGE_KEY = "da_analytics_consent_v1";
   var CONSENT_TTL = 180 * 24 * 60 * 60 * 1000;
   var analyticsStarted = false;
+  var metaPixelRequested = false;
+  // Set this only after the Pixel is created in Meta Events Manager.
+  var META_PIXEL_ID = "";
 
   var copy = {
     hy: {
-      message: "Մենք օգտագործում ենք Google Analytics-ը՝ հասկանալու համար, թե ինչպես են այցելուներն օգտագործում կայքը։ Վերլուծական չափումները միանում են միայն ձեր թույլտվությունից հետո։ Հայտի ձևերն ու կապի հնարավորությունները գործում են նաև մերժելու դեպքում։",
-      accept: "Թույլատրել",
-      reject: "Մերժել վերլուծությունը",
+      message: "Մենք օգտագործում ենք Google Analytics-ը՝ կայքի այցելությունները չափելու համար։ Facebook/Instagram գովազդի արդյունավետությունը չափելու Meta Pixel-ը միանում է միայն «Թույլատրել բոլորը» ընտրելու դեպքում։ Կարող եք թույլատրել միայն վերլուծությունը կամ մերժել բոլոր հետևման գործիքները։ Հայտի ձևերն աշխատում են բոլոր դեպքերում։",
+      accept: "Թույլատրել միայն վերլուծությունը",
+      allowAll: "Թույլատրել բոլորը",
+      reject: "Մերժել բոլորը",
       settings: "Cookie-ի կարգավորումներ",
       privacy: "Գաղտնիության քաղաքականություն",
       title: "Վերլուծական cookies"
     },
     ru: {
-      message: "Мы используем Google Analytics, чтобы понимать, как посетители пользуются сайтом. Аналитика включается только после вашего разрешения. Формы заявок и способы связи работают и без аналитики.",
-      accept: "Разрешить",
-      reject: "Отклонить аналитику",
+      message: "Мы используем Google Analytics для измерения посещений сайта. Meta Pixel для оценки эффективности рекламы Facebook/Instagram включается только при выборе «Разрешить всё». Вы можете разрешить только аналитику или отклонить все инструменты отслеживания. Формы заявок работают в любом случае.",
+      accept: "Разрешить только аналитику",
+      allowAll: "Разрешить всё",
+      reject: "Отклонить всё",
       settings: "Настройки cookies",
       privacy: "Политика конфиденциальности",
       title: "Аналитические cookies"
     },
     en: {
-      message: "We use Google Analytics to understand how visitors use this website. Analytics starts only if you allow it. Request forms and contact options work even if you reject analytics.",
-      accept: "Allow",
-      reject: "Reject analytics",
+      message: "We use Google Analytics to measure website visits. Meta Pixel, which measures Facebook/Instagram ad performance, is enabled only if you choose “Allow all”. You can allow analytics only or reject all tracking tools. Request forms work either way.",
+      accept: "Allow analytics only",
+      allowAll: "Allow all",
+      reject: "Reject all",
       settings: "Cookie settings",
       privacy: "Privacy policy",
       title: "Analytics cookies"
@@ -78,6 +84,58 @@
     } catch (error) {
       // Consent remains valid for this page view if storage is unavailable.
     }
+  }
+
+  var MARKETING_STORAGE_KEY = "da_marketing_consent_v1";
+
+  function readMarketingChoice() {
+    try {
+      var raw = localStorage.getItem(MARKETING_STORAGE_KEY);
+      if (!raw) return null;
+      var value = JSON.parse(raw);
+      if (!value || (value.status !== "granted" && value.status !== "denied") ||
+          !Number.isFinite(value.updatedAt)) {
+        localStorage.removeItem(MARKETING_STORAGE_KEY);
+        return null;
+      }
+      var age = Date.now() - value.updatedAt;
+      if (age < 0 || age > CONSENT_TTL) {
+        localStorage.removeItem(MARKETING_STORAGE_KEY);
+        return null;
+      }
+      return value.status;
+    } catch (error) {
+      try { localStorage.removeItem(MARKETING_STORAGE_KEY); } catch (storageError) {}
+      return null;
+    }
+  }
+
+  function saveMarketingChoice(status) {
+    try {
+      localStorage.setItem(MARKETING_STORAGE_KEY, JSON.stringify({
+        status: status,
+        updatedAt: Date.now()
+      }));
+    } catch (error) {}
+  }
+
+  function clearMetaCookies() {
+    ["_fbp", "_fbc"].forEach(function (name) {
+      document.cookie = name + "=; Max-Age=0; path=/; SameSite=Lax";
+      document.cookie = name + "=; Max-Age=0; path=/; domain=" + window.location.hostname + "; SameSite=Lax";
+      document.cookie = name + "=; Max-Age=0; path=/; domain=.dentalarmenia.com; SameSite=Lax";
+    });
+  }
+
+  function startMetaPixel() {
+    if (metaPixelRequested || readMarketingChoice() !== "granted") return;
+    if (!/^\\d{5,20}$/.test(META_PIXEL_ID)) return;
+    metaPixelRequested = true;
+    window.__daMetaPixelId = META_PIXEL_ID;
+    var script = document.createElement("script");
+    script.async = true;
+    script.src = "/meta-pixel.js";
+    document.head.appendChild(script);
   }
 
   function setGoogleConsent(status) {
@@ -165,6 +223,7 @@
     var lang = language();
     var words = copy[lang];
     var choice = readChoice();
+    var marketingChoice = readMarketingChoice();
 
     if (choice !== "granted") {
       try { localStorage.removeItem("da_utm"); } catch (error) {}
@@ -172,6 +231,9 @@
 
     if (choice === "granted") {
       startAnalytics();
+    }
+    if (marketingChoice === "granted") {
+      startMetaPixel();
     }
 
     var style = createElement("style");
@@ -182,11 +244,12 @@
       "#da-consent-panel .da-consent-message{margin:0 0 14px;}",
       "#da-consent-panel .da-consent-actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px;}",
       "#da-consent-panel button,#da-consent-settings{border:1px solid #27796e;border-radius:9px;padding:9px 15px;font:600 14px Arial,sans-serif;cursor:pointer;}",
-      "#da-consent-panel .da-consent-accept{background:#27796e;color:#fff;}",
+      "#da-consent-panel .da-consent-accept{background:#fff;color:#203b37;border-color:#9db9b0;}",
+      "#da-consent-panel .da-consent-all{background:#27796e;color:#fff;}",
       "#da-consent-panel .da-consent-reject{background:#fff;color:#203b37;border-color:#9db9b0;}",
       "#da-consent-panel a{color:#1b5c53;text-decoration:underline;margin-left:auto;}",
       "#da-consent-settings{position:fixed;z-index:2147482999;left:12px;bottom:12px;background:#fff;color:#1b5c53;box-shadow:0 3px 14px rgba(20,50,44,.12);font-size:12px;padding:7px 10px;}",
-      "@media(max-width:600px){#da-consent-panel{left:8px;right:8px;bottom:8px;padding:15px;border-radius:13px;}#da-consent-panel .da-consent-actions{display:grid;grid-template-columns:1fr 1fr;}#da-consent-panel a{grid-column:1/-1;margin:4px 0 0;}}"
+      "@media(max-width:600px){#da-consent-panel{left:8px;right:8px;bottom:8px;padding:15px;border-radius:13px;}#da-consent-panel .da-consent-actions{display:grid;grid-template-columns:1fr 1fr;}#da-consent-panel .da-consent-all{grid-column:1/-1;grid-row:1;}#da-consent-panel a{grid-column:1/-1;margin:4px 0 0;}}"
     ].join("");
     document.head.appendChild(style);
 
@@ -195,7 +258,7 @@
     panel.setAttribute("role", "dialog");
     panel.setAttribute("aria-modal", "false");
     panel.setAttribute("aria-labelledby", "da-consent-heading");
-    panel.hidden = choice !== null;
+    panel.hidden = choice !== null && marketingChoice !== null;
 
     var heading = createElement("h2", "da-consent-title", words.title);
     heading.id = "da-consent-heading";
@@ -203,18 +266,20 @@
     var actions = createElement("div", "da-consent-actions");
     var accept = createElement("button", "da-consent-accept", words.accept);
     accept.type = "button";
+    var allowAll = createElement("button", "da-consent-all", words.allowAll);
+    allowAll.type = "button";
     var reject = createElement("button", "da-consent-reject", words.reject);
     reject.type = "button";
     var privacy = createElement("a", "", words.privacy);
     privacy.href = privacyUrl(lang);
-    actions.append(accept, reject, privacy);
+    actions.append(accept, allowAll, reject, privacy);
     panel.append(heading, message, actions);
 
     var settings = createElement("button", "");
     settings.id = "da-consent-settings";
     settings.type = "button";
     settings.textContent = words.settings;
-    settings.hidden = choice === null;
+    settings.hidden = !panel.hidden;
     document.body.append(panel, settings);
 
     function refreshLanguage() {
@@ -225,6 +290,7 @@
       heading.textContent = words.title;
       message.textContent = words.message;
       accept.textContent = words.accept;
+      allowAll.textContent = words.allowAll;
       reject.textContent = words.reject;
       privacy.textContent = words.privacy;
       privacy.href = privacyUrl(lang);
@@ -240,24 +306,37 @@
       });
     }
 
-    function choose(status) {
+    function choose(status, marketingStatus) {
       var previous = readChoice();
+      var previousMarketing = readMarketingChoice();
       saveChoice(status);
+      saveMarketingChoice(marketingStatus);
+
       if (status === "granted") {
         startAnalytics();
       } else {
         try { localStorage.removeItem("da_utm"); } catch (error) {}
         if (previous === "granted") setGoogleConsent("denied");
       }
+
+      if (marketingStatus === "granted") {
+        startMetaPixel();
+      } else {
+        clearMetaCookies();
+      }
+
       panel.hidden = true;
       settings.hidden = false;
-      if (previous === "granted" && status === "denied") {
+
+      if ((previous === "granted" && status === "denied") ||
+          (previousMarketing === "granted" && marketingStatus === "denied")) {
         window.location.reload();
       }
     }
 
-    accept.addEventListener("click", function () { choose("granted"); });
-    reject.addEventListener("click", function () { choose("denied"); });
+    accept.addEventListener("click", function () { choose("granted", "denied"); });
+    allowAll.addEventListener("click", function () { choose("granted", "granted"); });
+    reject.addEventListener("click", function () { choose("denied", "denied"); });
     settings.addEventListener("click", function () {
       panel.hidden = false;
       settings.hidden = true;
