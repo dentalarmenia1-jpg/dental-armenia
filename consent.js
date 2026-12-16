@@ -17,7 +17,7 @@
       reject: "Մերժել բոլորը",
       settings: "Cookie-ի կարգավորումներ",
       privacy: "Գաղտնիության քաղաքականություն",
-      title: "Վերլուծական cookies"
+      title: "Cookie-ի կարգավորումներ"
     },
     ru: {
       message: "Мы используем Google Analytics для измерения посещений сайта. Meta Pixel для оценки эффективности рекламы Facebook/Instagram включается только при выборе «Разрешить всё». Вы можете разрешить только аналитику или отклонить все инструменты отслеживания. Формы заявок работают в любом случае.",
@@ -26,7 +26,7 @@
       reject: "Отклонить всё",
       settings: "Настройки cookies",
       privacy: "Политика конфиденциальности",
-      title: "Аналитические cookies"
+      title: "Настройки cookies"
     },
     en: {
       message: "We use Google Analytics to measure website visits. Meta Pixel, which measures Facebook/Instagram ad performance, is enabled only if you choose “Allow all”. You can allow analytics only or reject all tracking tools. Request forms work either way.",
@@ -35,7 +35,7 @@
       reject: "Reject all",
       settings: "Cookie settings",
       privacy: "Privacy policy",
-      title: "Analytics cookies"
+      title: "Cookie settings"
     }
   };
 
@@ -129,7 +129,7 @@
 
   function startMetaPixel() {
     if (metaPixelRequested || readMarketingChoice() !== "granted") return;
-    if (!/^\\d{5,20}$/.test(META_PIXEL_ID)) return;
+    if (!/^\d{5,20}$/.test(META_PIXEL_ID)) return;
     metaPixelRequested = true;
     window.__daMetaPixelId = META_PIXEL_ID;
     // Queue a Lead event if a form is submitted before the Pixel loader finishes.
