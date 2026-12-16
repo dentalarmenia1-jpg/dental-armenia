@@ -11,27 +11,27 @@
 
   var copy = {
     hy: {
-      message: "Մենք օգտագործում ենք Google Analytics-ը՝ կայքի այցելությունները չափելու համար։ Facebook/Instagram գովազդի արդյունավետությունը չափելու Meta Pixel-ը միանում է միայն «Թույլատրել բոլորը» ընտրելու դեպքում։ Կարող եք թույլատրել միայն վերլուծությունը կամ մերժել բոլոր հետևման գործիքները։ Հայտի ձևերն աշխատում են բոլոր դեպքերում։",
+      message: "Մենք օգտագործում ենք Google Analytics-ը՝ կայքի այցելությունները չափելու համար։ Facebook/Instagram գովազդի արդյունավետությունը չափելու Meta Pixel-ը միանում է միայն «Թույլատրել վերլուծությունը և Meta Pixel-ը» ընտրելու դեպքում։ Կարող եք թույլատրել միայն վերլուծությունը կամ մերժել բոլոր հետևման գործիքները։ Հայտի ձևերն աշխատում են բոլոր դեպքերում։",
       accept: "Թույլատրել միայն վերլուծությունը",
-      allowAll: "Թույլատրել բոլորը",
+      allowAll: "Թույլատրել վերլուծությունը և Meta Pixel-ը",
       reject: "Մերժել բոլորը",
       settings: "Cookie-ի կարգավորումներ",
       privacy: "Գաղտնիության քաղաքականություն",
       title: "Cookie-ի կարգավորումներ"
     },
     ru: {
-      message: "Мы используем Google Analytics для измерения посещений сайта. Meta Pixel для оценки эффективности рекламы Facebook/Instagram включается только при выборе «Разрешить всё». Вы можете разрешить только аналитику или отклонить все инструменты отслеживания. Формы заявок работают в любом случае.",
+      message: "Мы используем Google Analytics для измерения посещений сайта. Meta Pixel для оценки эффективности рекламы Facebook/Instagram включается только при выборе «Разрешить аналитику и Meta Pixel». Вы можете разрешить только аналитику или отклонить все инструменты отслеживания. Формы заявок работают в любом случае.",
       accept: "Разрешить только аналитику",
-      allowAll: "Разрешить всё",
+      allowAll: "Разрешить аналитику и Meta Pixel",
       reject: "Отклонить всё",
       settings: "Настройки cookies",
       privacy: "Политика конфиденциальности",
       title: "Настройки cookies"
     },
     en: {
-      message: "We use Google Analytics to measure website visits. Meta Pixel, which measures Facebook/Instagram ad performance, is enabled only if you choose “Allow all”. You can allow analytics only or reject all tracking tools. Request forms work either way.",
+      message: "We use Google Analytics to measure website visits. Meta Pixel, which measures Facebook/Instagram ad performance, is enabled only if you choose “Allow analytics and Meta Pixel”. You can allow analytics only or reject all tracking tools. Request forms work either way.",
       accept: "Allow analytics only",
-      allowAll: "Allow all",
+      allowAll: "Allow analytics and Meta Pixel",
       reject: "Reject all",
       settings: "Cookie settings",
       privacy: "Privacy policy",
