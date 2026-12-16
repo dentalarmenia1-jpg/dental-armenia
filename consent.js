@@ -116,15 +116,28 @@
     } catch (error) {}
   }
 
-  // Never send dental-service, article, form, or query-string URLs to Meta.
-  // Meta receives a generic homepage PageView only after separate opt-in,
-  // and only on a clean direct visit (no referrer, query string, or fragment).
+  // Only the generic homepage may be measured. Allow campaign tags and
+  // Facebook/Instagram referrers, but never internal health-page referrers.
   function isEligibleMetaPage() {
     var path = window.location.pathname;
-    return (path === "/" || path === "/index.html") &&
-      window.location.search === "" &&
-      window.location.hash === "" &&
-      !document.referrer;
+    if ((path !== "/" && path !== "/index.html") || window.location.hash !== "") return false;
+    var allowedParams = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "fbclid"];
+    var params = new URLSearchParams(window.location.search);
+    var hasUnexpectedParam = false;
+    params.forEach(function (value, key) {
+      if (allowedParams.indexOf(key) === -1) hasUnexpectedParam = true;
+    });
+    if (hasUnexpectedParam) return false;
+    if (document.referrer) {
+      try {
+        var referrer = new URL(document.referrer);
+        if (referrer.origin === window.location.origin) return false;
+        if (!/(^|\\.)facebook\\.com$|(^|\\.)instagram\\.com$/i.test(referrer.hostname)) return false;
+      } catch (error) {
+        return false;
+      }
+    }
+    return true;
   }
 
   function startMetaPixel() {
