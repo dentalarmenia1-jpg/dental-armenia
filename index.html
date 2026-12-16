@@ -3163,7 +3163,8 @@ function toggleAboutCard(cardId) {
   function hasAnalyticsConsent() {
     try {
       const choice = JSON.parse(localStorage.getItem("da_analytics_consent_v1") || "null");
-      return !!choice && choice.status === "granted" && Number.isFinite(choice.updatedAt) && Date.now() - choice.updatedAt <= 180 * 24 * 60 * 60 * 1000;
+      const age = choice ? Date.now() - choice.updatedAt : -1;
+      return !!choice && choice.status === "granted" && Number.isFinite(choice.updatedAt) && age >= 0 && age <= 180 * 24 * 60 * 60 * 1000;
     } catch (error) { return false; }
   }
 
