@@ -132,7 +132,7 @@
       try {
         var referrer = new URL(document.referrer);
         if (referrer.origin === window.location.origin) return false;
-        if (!/(^|\\.)facebook\\.com$|(^|\\.)instagram\\.com$/i.test(referrer.hostname)) return false;
+        if (!/(^|\.)facebook\.com$|(^|\.)instagram\.com$/i.test(referrer.hostname)) return false;
       } catch (error) {
         return false;
       }
