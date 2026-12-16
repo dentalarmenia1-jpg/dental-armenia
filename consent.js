@@ -11,7 +11,7 @@
 
   var copy = {
     hy: {
-      message: "Ընտրեք առանձին՝ թույլատրո՞ւմ եք Google Analytics-ի վիճակագրությունը և Meta-ի մարքեթինգային չափումները։ Դրանք միանում են միայն առանձին թույլտվությունից հետո։ Meta Pixel-ը կարող է աշխատել միայն գլխավոր էջի ուղիղ այցելության ժամանակ։ Հայտի ձևերն ու կապի հնարավորությունները գործում են նաև մերժելու դեպքում։",
+      message: "Ընտրեք առանձին՝ թույլատրո՞ւմ եք Google Analytics-ի վիճակագրությունը և Meta-ի մարքեթինգային չափումները։ Դրանք միանում են միայն առանձին թույլտվությունից հետո։ Meta Pixel-ը կարող է աշխատել միայն գլխավոր էջում՝ ուղիղ կամ Facebook/Instagram-ից կատարված այցի ժամանակ։ Հայտի ձևերն ու կապի հնարավորությունները գործում են նաև մերժելու դեպքում։",
       accept: "Թույլատրել Analytics-ը",
       reject: "Մերժել Analytics-ը",
       metaAccept: "Թույլատրել Meta-ն",
@@ -21,7 +21,7 @@
       title: "Գաղտնիության և cookie-ի ընտրություն"
     },
     ru: {
-      message: "Выберите отдельно, разрешаете ли вы статистику Google Analytics и маркетинговые измерения Meta. Они включаются только после отдельных разрешений. Meta Pixel может работать только при прямом посещении главной страницы. Формы заявок и способы связи работают и без согласия.",
+      message: "Выберите отдельно, разрешаете ли вы статистику Google Analytics и маркетинговые измерения Meta. Они включаются только после отдельных разрешений. Meta Pixel может работать только на главной странице при прямом переходе или переходе из Facebook/Instagram. Формы заявок и способы связи работают и без согласия.",
       accept: "Разрешить Analytics",
       reject: "Отклонить Analytics",
       metaAccept: "Разрешить Meta",
@@ -31,7 +31,7 @@
       title: "Настройки конфиденциальности и cookies"
     },
     en: {
-      message: "Choose separately whether to allow Google Analytics statistics and Meta marketing measurement. They are activated only after separate consent. Meta Pixel may run only on a direct visit to the homepage. Request forms and contact options work even if you reject either option.",
+      message: "Choose separately whether to allow Google Analytics statistics and Meta marketing measurement. They are activated only after separate consent. Meta Pixel may run only on the homepage after a direct visit or a visit from Facebook/Instagram. Request forms and contact options work even if you reject either option.",
       accept: "Allow Analytics",
       reject: "Reject Analytics",
       metaAccept: "Allow Meta",
