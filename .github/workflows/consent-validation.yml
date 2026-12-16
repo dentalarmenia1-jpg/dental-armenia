@@ -1,0 +1,72 @@
+name: Consent implementation checks
+
+on:
+  push:
+    branches:
+      - fix/ga4-consent-basic
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "consent.js"
+      - "**/*.html"
+      - ".github/workflows/consent-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  consent-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Validate consent JavaScript syntax
+        run: node --check consent.js
+
+      - name: Check consent coverage and tracking scripts
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          import sys
+
+          html_files = sorted(Path(".").rglob("*.html"))
+          public_files = [
+              path for path in html_files
+              if not path.name.lower().startswith("google")
+          ]
+
+          missing_consent = []
+          legacy_ga = []
+          meta_pixel = []
+
+          for path in public_files:
+              source = path.read_text(encoding="utf-8", errors="replace")
+              if not re.search(r'<script[^>]+src=["\']/consent\.js["\']', source, re.I):
+                  missing_consent.append(str(path))
+              if re.search(r'googletagmanager\.com/gtag/js|gtag\s*\(\s*["\']config["\']', source, re.I):
+                  legacy_ga.append(str(path))
+              if re.search(r'fbq\s*\(|connect\.facebook\.net|fbevents\.js', source, re.I):
+                  meta_pixel.append(str(path))
+
+          print(f"Checked {len(public_files)} public HTML files.")
+          if missing_consent:
+              print("Pages missing consent.js:")
+              print("\n".join(missing_consent))
+          if legacy_ga:
+              print("Pages with direct/legacy GA4 loading:")
+              print("\n".join(legacy_ga))
+          if meta_pixel:
+              print("Pages containing Meta Pixel code:")
+              print("\n".join(meta_pixel))
+
+          if missing_consent or legacy_ga or meta_pixel:
+              sys.exit(1)
+          PY
