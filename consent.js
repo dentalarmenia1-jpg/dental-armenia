@@ -292,7 +292,7 @@
     settings.id = "da-consent-settings";
     settings.type = "button";
     settings.textContent = words.settings;
-    settings.hidden = choice === null;
+    settings.hidden = !panel.hidden;
     document.body.append(panel, settings);
 
     function refreshLanguage() {
