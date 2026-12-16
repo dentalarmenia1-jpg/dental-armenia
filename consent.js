@@ -8,25 +8,25 @@
 
   var copy = {
     hy: {
-      message: "Մենք օգտագործում ենք Google Analytics-ը՝ հասկանալու համար, թե ինչպես են այցելուներն օգտագործում կայքը։ Վերլուծական չափումները միանում են միայն ձեր թույլտվությունից հետո։",
+      message: "Մենք օգտագործում ենք Google Analytics-ը՝ հասկանալու համար, թե ինչպես են այցելուներն օգտագործում կայքը։ Վերլուծական չափումները միանում են միայն ձեր թույլտվությունից հետո։ Հայտի ձևերն ու կապի հնարավորությունները գործում են նաև մերժելու դեպքում։",
       accept: "Թույլատրել",
-      reject: "Մերժել",
+      reject: "Մերժել վերլուծությունը",
       settings: "Cookie-ի կարգավորումներ",
       privacy: "Գաղտնիության քաղաքականություն",
       title: "Վերլուծական cookies"
     },
     ru: {
-      message: "Мы используем Google Analytics, чтобы понимать, как посетители пользуются сайтом. Аналитика включается только после вашего разрешения.",
+      message: "Мы используем Google Analytics, чтобы понимать, как посетители пользуются сайтом. Аналитика включается только после вашего разрешения. Формы заявок и способы связи работают и без аналитики.",
       accept: "Разрешить",
-      reject: "Отклонить",
+      reject: "Отклонить аналитику",
       settings: "Настройки cookies",
       privacy: "Политика конфиденциальности",
       title: "Аналитические cookies"
     },
     en: {
-      message: "We use Google Analytics to understand how visitors use this website. Analytics is enabled only after you allow it.",
+      message: "We use Google Analytics to understand how visitors use this website. Analytics starts only if you allow it. Request forms and contact options work even if you reject analytics.",
       accept: "Allow",
-      reject: "Reject",
+      reject: "Reject analytics",
       settings: "Cookie settings",
       privacy: "Privacy policy",
       title: "Analytics cookies"
@@ -148,6 +148,10 @@
     var words = copy[lang];
     var choice = readChoice();
 
+    if (choice !== "granted") {
+      try { localStorage.removeItem("da_utm"); } catch (error) {}
+    }
+
     if (choice === "granted") {
       startAnalytics();
     }
@@ -200,8 +204,9 @@
       saveChoice(status);
       if (status === "granted") {
         startAnalytics();
-      } else if (previous === "granted") {
-        setGoogleConsent("denied");
+      } else {
+        try { localStorage.removeItem("da_utm"); } catch (error) {}
+        if (previous === "granted") setGoogleConsent("denied");
       }
       panel.hidden = true;
       settings.hidden = false;
