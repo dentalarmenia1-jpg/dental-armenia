@@ -125,6 +125,7 @@
       window.__daAnalyticsReady = true;
     };
     document.head.appendChild(script);
+    window.dispatchEvent(new Event("da:analytics-consent-granted"));
   }
 
   function createElement(tag, className, text) {
