@@ -3217,7 +3217,7 @@ function toggleAboutCard(cardId) {
     data.append("utm_campaign", utm.utm_campaign || "");
     data.append("utm_content", utm.utm_content || "");
     data.append("click_id", utm.fbclid || utm.gclid || "");
-    data.append("referrer", (document.referrer || "").slice(0, 200));
+    data.append("referrer", hasAnalyticsConsent() ? (document.referrer || "").slice(0, 200) : "");
 
     const phoneInput = form.querySelector('input[name="phone"]');
 
