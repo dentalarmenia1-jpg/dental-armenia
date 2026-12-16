@@ -1,0 +1,89 @@
+name: SEO content and internal link validation
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [seo/content-internal-links-query]
+    paths:
+      - '**.html'
+      - 'blog/**/*.html'
+      - '.github/workflows/seo-validation.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - '**.html'
+      - 'blog/**/*.html'
+      - '.github/workflows/seo-validation.yml'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate local links and SEO page structure
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlsplit, unquote
+
+          root = Path('.')
+          errors = []
+
+          class AuditParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.links = []
+                  self.h1 = 0
+                  self.in_h1 = False
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if tag == 'a' and attrs.get('href'):
+                      self.links.append(attrs['href'])
+                  if tag == 'h1':
+                      self.h1 += 1
+
+          html_files = [p for p in root.rglob('*.html') if not p.name.startswith('google') and not p.name.startswith('BingSiteAuth')]
+          for file in html_files:
+              parser = AuditParser()
+              try:
+                  parser.feed(file.read_text(encoding='utf-8'))
+              except Exception as exc:
+                  errors.append(f'{file}: HTML parser error: {exc}')
+                  continue
+
+              if parser.h1 != 1:
+                  errors.append(f'{file}: expected one H1, found {parser.h1}')
+
+              for href in parser.links:
+                  parts = urlsplit(href)
+                  if parts.scheme or parts.netloc or not parts.path:
+                      continue
+                  target = unquote(parts.path).lstrip('/')
+                  if not target:
+                      target = 'index.html'
+                  candidate = root / target
+                  if candidate.is_dir() or (not candidate.suffix and not candidate.exists()):
+                      candidate = candidate / 'index.html' if (root / target).is_dir() else Path(str(candidate) + '.html')
+                  if not candidate.exists():
+                      errors.append(f'{file}: broken local link {href} -> {candidate}')
+
+          # Each service page should link to at least one related article.
+          service_pages = [
+              'implantation.html','implantation-ru.html','implantation-en.html',
+              'therapeutic-dentistry.html','therapeutic-dentistry-ru.html','therapeutic-dentistry-en.html',
+              'dental-surgery.html','dental-surgery-ru.html','dental-surgery-en.html',
+              'orthodontics.html','orthodontics-ru.html','orthodontics-en.html',
+              'orthopedics.html','orthopedics-ru.html','orthopedics-en.html',
+              'pediatric-dentistry.html','pediatric-dentistry-ru.html','pediatric-dentistry-en.html'
+          ]
+          for name in service_pages:
+              file = root / name
+              if file.exists() and '/blog/' not in file.read_text(encoding='utf-8'):
+                  errors.append(f'{file}: no related blog link found')
+
+          if errors:
+              print('\n'.join(errors))
+              raise SystemExit(f'Failed: {len(errors)} SEO validation issue(s)')
+          print(f'Passed: checked {len(html_files)} HTML files, local links and service-page article links.')
+          PY
