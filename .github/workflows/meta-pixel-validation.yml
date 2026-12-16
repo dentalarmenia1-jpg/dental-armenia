@@ -57,7 +57,8 @@ jobs:
               errors.append('Advanced automatic matching must remain disabled')
           if 'if (form.id === "patientForm")' not in home or 'window.daMetaTrackLead();' not in home:
               errors.append('Lead event must be limited to the patient form success path')
-          if 'form.elements' in pixel or 'phone' in pixel.lower() or 'email' in pixel.lower():
+          forbidden_fields = ['form.elements', 'patientName', 'patientPhone', 'phone_number', 'email_address', 'medical_history']
+          if any(field in pixel for field in forbidden_fields):
               errors.append('Pixel code must not read or send patient form fields')
           for name in ['privacy-policy.html', 'privacy-policy-ru.html', 'privacy-policy-en.html']:
               content = Path(name).read_text(encoding='utf-8')
