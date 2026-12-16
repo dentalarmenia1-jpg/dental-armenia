@@ -217,6 +217,29 @@
     settings.hidden = choice === null;
     document.body.append(panel, settings);
 
+    function refreshLanguage() {
+      var nextLang = language();
+      if (nextLang === lang) return;
+      lang = nextLang;
+      words = copy[lang];
+      heading.textContent = words.title;
+      message.textContent = words.message;
+      accept.textContent = words.accept;
+      reject.textContent = words.reject;
+      privacy.textContent = words.privacy;
+      privacy.href = privacyUrl(lang);
+      settings.textContent = words.settings;
+    }
+
+    // The homepage changes its language in place; keep the consent UI in sync.
+    if (typeof MutationObserver === "function") {
+      var languageObserver = new MutationObserver(refreshLanguage);
+      languageObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["lang"]
+      });
+    }
+
     function choose(status) {
       var previous = readChoice();
       saveChoice(status);
