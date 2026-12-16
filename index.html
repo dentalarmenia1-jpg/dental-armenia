@@ -3162,7 +3162,15 @@ function toggleAboutCard(cardId) {
   // ===== Գովազդի աղբյուրի հիշողություն (UTM) =====
   const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "fbclid", "gclid"];
 
+  function hasAnalyticsConsent() {
+    try {
+      const choice = JSON.parse(localStorage.getItem("da_analytics_consent_v1") || "null");
+      return !!choice && choice.status === "granted" && Number.isFinite(choice.updatedAt) && Date.now() - choice.updatedAt <= 180 * 24 * 60 * 60 * 1000;
+    } catch (error) { return false; }
+  }
+
   function captureUtm() {
+    if (!hasAnalyticsConsent()) return;
     try {
       const params = new URLSearchParams(window.location.search);
       const found = {};
@@ -3179,6 +3187,10 @@ function toggleAboutCard(cardId) {
   }
 
   function getUtm() {
+    if (!hasAnalyticsConsent()) {
+      try { localStorage.removeItem("da_utm"); } catch (error) {}
+      return {};
+    }
     try {
       return JSON.parse(localStorage.getItem("da_utm") || "{}");
     } catch (error) {
@@ -3187,6 +3199,7 @@ function toggleAboutCard(cardId) {
   }
 
   captureUtm();
+  window.addEventListener("da:analytics-consent-granted", captureUtm);
 
   async function submitToSheet(form, statusElement, submitButton, successKey = "formRequestSent") {
     const originalButtonText = submitButton.textContent;
