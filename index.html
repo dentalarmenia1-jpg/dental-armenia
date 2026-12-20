@@ -1202,6 +1202,8 @@ rgba(237, 247, 243, 0.48)
     .review-avatar { display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; border-radius: 50%; color: var(--primary-dark); background: var(--primary-light); font-weight: 800; }
     .review-author strong { display: block; font-size: 14px; }
     .review-author small { display: block; color: var(--muted); font-size: 12px; }
+    .review-phone-note { margin: -5px 0 14px; color: var(--muted); font-size: 12px; }
+    .review-date { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
     .reviews-actions { display: flex; justify-content: center; margin-top: 28px; }
     .reviews-empty { margin: 0 0 4px; color: var(--muted); text-align: center; }
     .star-rating { position: relative; display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 4px; }
@@ -2127,9 +2129,10 @@ document.addEventListener("DOMContentLoaded", function () {
         </div>
 
         <div class="form-group">
-          <label for="reviewCity" data-i18n="labelCityOptional">Քաղաք (ըստ ցանկության)</label>
-          <input id="reviewCity" name="city" type="text" autocomplete="address-level2" maxlength="100" data-i18n-placeholder="placeholderCity" placeholder="Օրինակ՝ Երևան">
+          <label for="reviewPhone" data-i18n="reviewPhoneLabel">Հեռախոսահամար (պարտադիր)</label>
+          <input id="reviewPhone" name="phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="+374...">
         </div>
+        <p class="review-phone-note" data-i18n="reviewPhoneNote">Հեռախոսահամարը կօգտագործվի միայն կրկնակի կարծիքը կանխելու համար և կայքում չի հրապարակվի։</p>
 
         <div class="form-group">
           <label data-i18n="labelRating">Գնահատական</label>
@@ -2368,6 +2371,9 @@ partnersNext: "Հաջորդը",
         placeholderReviewText: "Գրեք ձեր կարծիքը",
         reviewSubmit: "Ուղարկել կարծիքը",
         reviewThanks: "Շնորհակալություն։ Ձեր կարծիքը ստացվել է և կհրապարակվի ստուգումից հետո։",
+        reviewPhoneLabel: "Հեռախոսահամար (պարտադիր)",
+        reviewPhoneNote: "Հեռախոսահամարը կօգտագործվի միայն կրկնակի կարծիքը կանխելու համար և կայքում չի հրապարակվի։",
+        reviewDuplicate: "Այս հեռախոսահամարից արդեն կարծիք է ուղարկվել։",
         step1Title: "Ընտրեք ծառայությունը",
         step1Text: "Նշեք, թե ինչպիսի ատամնաբուժական օգնություն է ձեզ անհրաժեշտ։",
         step2Title: "Ուղարկեք հայտը",
@@ -2564,6 +2570,9 @@ partnersNext: "Вперёд",
         placeholderReviewText: "Напишите ваш отзыв",
         reviewSubmit: "Отправить отзыв",
         reviewThanks: "Спасибо! Ваш отзыв получен и будет опубликован после проверки.",
+        reviewPhoneLabel: "Номер телефона (обязательно)",
+        reviewPhoneNote: "Номер телефона используется только для предотвращения повторного отзыва и не публикуется на сайте.",
+        reviewDuplicate: "С этого номера телефона отзыв уже отправляли.",
         step1Title: "Выберите услугу",
         step1Text: "Укажите, какая стоматологическая помощь вам нужна.",
         step2Title: "Отправьте заявку",
@@ -2762,6 +2771,9 @@ partnersNext: "Next",
         placeholderReviewText: "Write your review",
         reviewSubmit: "Submit review",
         reviewThanks: "Thank you! Your review was received and will be published after moderation.",
+        reviewPhoneLabel: "Phone number (required)",
+        reviewPhoneNote: "Your phone number is used only to prevent duplicate reviews and will not be published on the website.",
+        reviewDuplicate: "A review has already been submitted from this phone number.",
         step1Title: "Choose a service",
         step1Text: "Tell us what kind of dental care you need.",
         step2Title: "Send a request",
@@ -3156,7 +3168,7 @@ function toggleAboutCard(cardId) {
 <!-- GOOGLE SHEETS FORM SUBMISSION -->
 <script>
   const SCRIPT_URL =
-    "https://script.google.com/macros/s/AKfycbxm08n62-4OvnldmgUjQY_3Z8wxcGe2Fq8wG0Fl5GcIYAF83X1A9RRK4O-n_F5MY5NF/exec";
+    "https://script.google.com/macros/s/AKfycbwwHm5P3LfpCXOvAPojY_ordSLhbT_qnwcou_O7jL77xXYer2vTvauzrlKAe_Jmr_XT/exec";
 
   // ===== Գովազդի աղբյուրի հիշողություն (UTM) =====
   function hasAnalyticsConsent() {
@@ -3280,6 +3292,95 @@ function toggleAboutCard(cardId) {
     }
   }
 
+  // Review submissions use a hidden iframe so Apps Script can return duplicate/error results.
+  function submitReviewToSheet(form, statusElement, submitButton) {
+    const originalButtonText = submitButton.textContent;
+    const formData = new FormData(form);
+    const requestId = "review-" + Date.now() + "-" + Math.random().toString(36).slice(2);
+    const iframeName = "review-response-" + requestId;
+    const iframe = document.createElement("iframe");
+    iframe.name = iframeName;
+    iframe.title = "Review submission response";
+    iframe.style.display = "none";
+
+    const hiddenForm = document.createElement("form");
+    hiddenForm.method = "POST";
+    hiddenForm.action = SCRIPT_URL;
+    hiddenForm.target = iframeName;
+    hiddenForm.style.display = "none";
+
+    for (const [key, value] of formData.entries()) {
+      const input = document.createElement("input");
+      input.type = "hidden";
+      input.name = key;
+      input.value = String(value).trim();
+      hiddenForm.appendChild(input);
+    }
+    const requestInput = document.createElement("input");
+    requestInput.type = "hidden";
+    requestInput.name = "requestId";
+    requestInput.value = requestId;
+    hiddenForm.appendChild(requestInput);
+
+    const phoneInput = form.querySelector('input[name="phone"]');
+    const digits = phoneInput ? phoneInput.value.replace(/\D/g, "") : "";
+    if (!phoneInput || digits.length < 8 || digits.length > 15 || !/^[+\d\s()\-]+$/.test(phoneInput.value)) {
+      statusElement.textContent = translations[currentLanguage].phoneInvalid;
+      statusElement.classList.add("visible", "error");
+      statusElement.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+
+    statusElement.classList.remove("visible", "error");
+    statusElement.textContent = "";
+    submitButton.disabled = true;
+    submitButton.textContent = translations[currentLanguage].sending;
+    document.body.append(iframe, hiddenForm);
+
+    let finished = false;
+    let timeoutId;
+    const cleanup = () => {
+      window.removeEventListener("message", onMessage);
+      window.clearTimeout(timeoutId);
+      hiddenForm.remove();
+      iframe.remove();
+      submitButton.disabled = false;
+      submitButton.textContent = translations[currentLanguage].reviewSubmit || originalButtonText;
+    };
+    const finish = (message, isError, shouldReset) => {
+      if (finished) return;
+      finished = true;
+      statusElement.textContent = message;
+      statusElement.classList.toggle("error", !!isError);
+      statusElement.classList.add("visible");
+      statusElement.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (shouldReset) form.reset();
+      cleanup();
+    };
+    const onMessage = (event) => {
+      const data = event.data;
+      if (!data || data.type !== "dental-review-response" || data.requestId !== requestId) return;
+      if (data.success) {
+        finish(translations[currentLanguage].reviewThanks, false, true);
+      } else if (data.code === "duplicate") {
+        finish(translations[currentLanguage].reviewDuplicate, true, false);
+      } else {
+        finish(data.error || translations[currentLanguage].formError, true, false);
+      }
+    };
+    window.addEventListener("message", onMessage);
+    timeoutId = window.setTimeout(() => {
+      finish(translations[currentLanguage].formError, true, false);
+    }, 25000);
+
+    try {
+      hiddenForm.submit();
+    } catch (error) {
+      console.error("Review submission error:", error);
+      finish(translations[currentLanguage].formError, true, false);
+    }
+  }
+
   document.getElementById("patientForm").addEventListener("submit", (event) => {
     event.preventDefault();
 
@@ -3302,19 +3403,16 @@ function toggleAboutCard(cardId) {
 
   document.getElementById("reviewForm").addEventListener("submit", (event) => {
     event.preventDefault();
-
-    submitToSheet(
+    submitReviewToSheet(
       event.currentTarget,
       document.getElementById("reviewFormStatus"),
-      document.getElementById("reviewSubmitButton"),
-      "reviewThanks"
+      document.getElementById("reviewSubmitButton")
     );
   });
 
   function buildReviewCard(item) {
     const rating = Math.min(5, Math.max(1, parseInt(item.rating, 10) || 5));
     const name = String(item.name || "").trim();
-
     const card = document.createElement("article");
     card.className = "review-card";
 
@@ -3330,28 +3428,21 @@ function toggleAboutCard(cardId) {
 
     const author = document.createElement("div");
     author.className = "review-author";
-
-    const avatar = document.createElement("div");
-    avatar.className = "review-avatar";
-    avatar.textContent = (name.charAt(0) || "•").toUpperCase();
-
     const info = document.createElement("div");
-
     const strong = document.createElement("strong");
     strong.textContent = name;
     info.appendChild(strong);
 
-    const city = String(item.city || "").trim();
-
-    if (city) {
+    const date = String(item.date || "").trim();
+    if (date) {
       const small = document.createElement("small");
-      small.textContent = city;
+      small.className = "review-date";
+      small.textContent = date;
       info.appendChild(small);
     }
 
-    author.append(avatar, info);
+    author.appendChild(info);
     card.append(stars, text, author);
-
     return card;
   }
 
