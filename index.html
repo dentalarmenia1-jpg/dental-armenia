@@ -3370,6 +3370,10 @@ function toggleAboutCard(cardId) {
         if (typeof gtag === "function") {
           gtag("event", "generate_lead", { form_type: "patient" });
         }
+        // The consent manager sends Meta Lead only after separate Meta consent.
+        if (typeof window.trackDentalMetaLead === "function") {
+          window.trackDentalMetaLead();
+        }
         finish(translations[currentLanguage].formRequestSent, false, true);
       } else {
         finish(response.error || translations[currentLanguage].formError, true, false);

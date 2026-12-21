@@ -38,10 +38,21 @@ jobs:
           for item in required:
               if item not in consent:
                   raise SystemExit(f'Missing consent safeguard: {item}')
-          if 'window.fbq("track", "Lead")' in consent or "window.fbq('track', 'Lead')" in consent:
-              raise SystemExit('Meta Lead event must remain disabled until the form endpoint confirms success.')
+          lead_guard = 'if (metaStarted && readMetaChoice() === "granted" && typeof window.fbq === "function")'
+          if lead_guard not in consent:
+              raise SystemExit('Meta Lead helper must require initialized Pixel and explicit Meta consent.')
+          if 'window.trackDentalMetaLead = function () {' not in consent:
+              raise SystemExit('Missing consent-gated Meta Lead helper.')
+          if consent.count('window.fbq("track", "Lead")') != 1:
+              raise SystemExit('Expected exactly one Meta Lead call inside the consent manager.')
           if consent.count('window.fbq("track", "PageView")') != 1:
               raise SystemExit('Expected exactly one Meta PageView call.')
+
+          homepage = Path('index.html').read_text(encoding='utf-8')
+          if 'window.trackDentalMetaLead()' not in homepage:
+              raise SystemExit('Successful patient form handler must call the consent-gated Meta Lead helper.')
+          if 'window.fbq(' in homepage or 'fbq(' in homepage:
+              raise SystemExit('Raw Meta Pixel calls must remain inside the consent manager.')
 
           for name in ['privacy-policy.html', 'privacy-policy-ru.html', 'privacy-policy-en.html']:
               page = Path(name).read_text(encoding='utf-8')
