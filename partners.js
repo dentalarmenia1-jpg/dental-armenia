@@ -28,14 +28,14 @@ window.PARTNERS = [
     bio: { hy: "", ru: "", en: "" },
     photo: "doctors/Yuliana_Karapetyan.webp"
   },
-{
-  name: { hy: "Վերա Չատալյան", ru: "Вера Чаталян", en: "Vera Chatalyan" },
-  specialty: { hy: "", ru: "", en: "" },
-  city: { hy: "Երևան", ru: "Ереван", en: "Yerevan" },
-  bio: { hy: "", ru: "", en: "" },
-  photo: "doctors/vera-chatalyan.webp"
-},
-    {
+  {
+    name: { hy: "Վերա Չատալյան", ru: "Вера Чаталян", en: "Vera Chatalyan" },
+    specialty: { hy: "", ru: "", en: "" },
+    city: { hy: "Երևան", ru: "Ереван", en: "Yerevan" },
+    bio: { hy: "", ru: "", en: "" },
+    photo: "doctors/vera-chatalyan.webp"
+  },
+  {
     name: { hy: "Արթուր Սիմոնյան", ru: "Артур Симонян", en: "Artur Simonyan" },
     specialty: { hy: "", ru: "", en: "" },
     city: { hy: "Երևան", ru: "Ереван", en: "Yerevan" },
@@ -48,5 +48,17 @@ window.PARTNERS = [
     city: { hy: "Երևան", ru: "Ереван", en: "Yerevan" },
     bio: { hy: "", ru: "", en: "" },
     photo: "doctors/hamlet-nahapetyan.webp"
+  },
+  {
+    name: { hy: "Արա Հովհաննիսյան", ru: "Ара Ованнисян", en: "Ara Hovhannisyan" },
+    specialty: { hy: "", ru: "", en: "" },
+    city: { hy: "Աբովյան", ru: "Абовян", en: "Abovyan" },
+    bio: { hy: "", ru: "", en: "" }
+  },
+  {
+    name: { hy: "Տիգրան Հովհաննիսյան", ru: "Тигран Ованнисян", en: "Tigran Hovhannisyan" },
+    specialty: { hy: "", ru: "", en: "" },
+    city: { hy: "Երևան", ru: "Ереван", en: "Yerevan" },
+    bio: { hy: "", ru: "", en: "" }
   }
 ];
