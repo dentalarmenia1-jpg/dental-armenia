@@ -3252,9 +3252,10 @@ function toggleAboutCard(cardId) {
         block: "center"
       });
 
-      // GA4 lead event-ը գրանցվում է միայն պացիենտի հայտի համար։
+      // no-cors mode-ը չի հաստատում, որ Apps Script-ը գրանցել է հայտը։
+      // Այդ պատճառով սա հաշվառում ենք որպես ուղարկման փորձ, ոչ թե իրական lead։
       if (form.id === "patientForm" && typeof gtag === "function") {
-        gtag("event", "generate_lead", {
+        gtag("event", "lead_submission_attempt", {
           form_type: "patient"
         });
       }
