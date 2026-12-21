@@ -3370,10 +3370,9 @@ function toggleAboutCard(cardId) {
         if (typeof gtag === "function") {
           gtag("event", "generate_lead", { form_type: "patient" });
         }
-        // Meta Lead is sent only when the Meta Pixel has already been initialized
-        // after the user's separate Meta marketing consent.
-        if (typeof window.fbq === "function") {
-          window.fbq("track", "Lead");
+        // The consent manager sends Meta Lead only after separate Meta consent.
+        if (typeof window.trackDentalMetaLead === "function") {
+          window.trackDentalMetaLead();
         }
         finish(translations[currentLanguage].formRequestSent, false, true);
       } else {
