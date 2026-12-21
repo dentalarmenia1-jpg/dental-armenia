@@ -3309,8 +3309,8 @@ function toggleAboutCard(cardId) {
     formData.append("referrer", hasAnalyticsConsent() ? (document.referrer || "").slice(0, 200) : "");
 
     const phoneInput = form.querySelector('input[name="phone"]');
-    const digits = phoneInput ? phoneInput.value.replace(/\\D/g, "") : "";
-    if (!phoneInput || digits.length < 8 || digits.length > 15 || !/^[+\\d\\s()\\-]+$/.test(phoneInput.value)) {
+    const digits = phoneInput ? phoneInput.value.replace(/\D/g, "") : "";
+    if (!phoneInput || digits.length < 8 || digits.length > 15 || !/^[+\d\s()\-]+$/.test(phoneInput.value)) {
       statusElement.textContent = translations[currentLanguage].phoneInvalid;
       statusElement.classList.add("visible", "error");
       statusElement.scrollIntoView({ behavior: "smooth", block: "center" });
