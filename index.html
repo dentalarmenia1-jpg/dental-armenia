@@ -1728,6 +1728,7 @@ body.modal-open .sticky-contact { display: none; }
           <p data-i18n="reviewsText">Ի՞նչ են ասում մարդիկ Dental Armenia-ի մասին։</p>
         </div>
         <p class="reviews-empty" id="reviewsEmpty" hidden data-i18n="reviewsEmpty">Առայժմ կարծիքներ չկան։ Դարձեք առաջինը։</p>
+        <p class="reviews-empty reviews-error" id="reviewsError" hidden role="status" aria-live="polite" data-i18n="reviewsError">Կարծիքները բեռնել չհաջողվեց։ Խնդրում ենք փորձել ավելի ուշ։</p>
         <div class="reviews-grid" id="reviewsGrid"></div>
         <div class="reviews-actions">
           <button class="btn btn-primary" type="button" onclick="openModal('reviewModal')" data-i18n="reviewWriteButton">Թողնել կարծիք</button>
@@ -2358,6 +2359,7 @@ partnersNext: "Հաջորդը",
         reviewsTitle: "Հաճախորդների կարծիքներ",
         reviewsText: "Ի՞նչ են ասում մարդիկ Dental Armenia-ի մասին։",
         reviewsEmpty: "Առայժմ կարծիքներ չկան։ Դարձեք առաջինը։",
+        reviewsError: "Կարծիքները բեռնել չհաջողվեց։ Խնդրում ենք փորձել ավելի ուշ.",
         reviewWriteButton: "Թողնել կարծիք",
         reviewModalTitle: "Թողնել կարծիք",
         reviewModalIntro: "Կիսվեք ձեր փորձով։ Կարծիքը կհրապարակվի ստուգումից հետո։",
@@ -2557,6 +2559,7 @@ partnersNext: "Вперёд",
         reviewsTitle: "Отзывы пациентов",
         reviewsText: "Что говорят о Dental Armenia.",
         reviewsEmpty: "Пока нет отзывов. Станьте первым.",
+        reviewsError: "Не удалось загрузить отзывы. Пожалуйста, попробуйте позже.",
         reviewWriteButton: "Оставить отзыв",
         reviewModalTitle: "Оставить отзыв",
         reviewModalIntro: "Поделитесь своим опытом. Отзыв будет опубликован после проверки.",
@@ -2758,6 +2761,7 @@ partnersNext: "Next",
         reviewsTitle: "Patient reviews",
         reviewsText: "What people say about Dental Armenia.",
         reviewsEmpty: "No reviews yet. Be the first.",
+        reviewsError: "Could not load reviews. Please try again later.",
         reviewWriteButton: "Leave a review",
         reviewModalTitle: "Leave a review",
         reviewModalIntro: "Share your experience. Your review will be published after moderation.",
@@ -3446,10 +3450,18 @@ function toggleAboutCard(cardId) {
   async function loadReviews() {
     const grid = document.getElementById("reviewsGrid");
     const empty = document.getElementById("reviewsEmpty");
+    const errorMessage = document.getElementById("reviewsError");
 
     try {
       const response = await fetch(SCRIPT_URL + "?action=reviews");
+      if (!response.ok) {
+        throw new Error("Reviews request failed: HTTP " + response.status);
+      }
+
       const list = await response.json();
+      if (!Array.isArray(list)) {
+        throw new Error("Reviews response is not a valid list");
+      }
 
       grid.textContent = "";
 
@@ -3458,10 +3470,13 @@ function toggleAboutCard(cardId) {
       });
 
       empty.hidden = list.length > 0;
+      errorMessage.hidden = true;
 
     } catch (error) {
       console.error("Could not load reviews:", error);
-      empty.hidden = false;
+      grid.textContent = "";
+      empty.hidden = true;
+      errorMessage.hidden = false;
     }
   }
 
