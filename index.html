@@ -2440,7 +2440,7 @@ dentistMoreFreeTitle: "Անվճար գրանցում",
         footerText: "Ատամնաբույժ գտնելու հարցում Հայաստանում",
 
         patientModalTitle: "Պացիենտի հայտ",
-        patientModalIntro: "Լրացրեք տվյալները, և մենք կկապվենք ձեզ հետ։",
+        patientModalIntro: "Լրացրեք հայտը։ Dental Armenia-ն կկապվի Ձեզ հետ և կօգնի ընտրել Ձեր կարիքներին համապատասխան ատամնաբույժ կամ կլինիկա։",
         heroFree: "✓ Ատամնաբույժ գտնել Հայաստանում՝ անվճար",
         heroFreeText: "Ուղարկեք հայտը, և Dental Armenia-ն կկապվի Ձեզ հետ՝ համապատասխան ատամնաբույժ կամ կլինիկա գտնելու հարցում օգնելու համար։",
         freeNote: "Անվճար է միայն Dental Armenia-ի միջոցով ատամնաբույժ կամ կլինիկա գտնելու ծառայությունը։ Բուժման արժեքը որոշում է բժիշկը կամ կլինիկան։",
@@ -2485,7 +2485,7 @@ dentistMoreFreeTitle: "Անվճար գրանցում",
         patientSubmit: "Ուղարկել հայտը",
         doctorSubmit: "Ուղարկել տվյալները",
         requiredNote: "* Խնդրում ենք լրացնել պարտադիր դաշտերը։",
-                  consentText: "Համաձայն եմ, որ իմ տվյալները փոխանցվեն համապատասխան ատամնաբույժին։",
+                  consentText: "Համաձայն եմ, որ Dental Armenia-ն կապ հաստատի ինձ հետ և անհրաժեշտության դեպքում իմ տվյալները փոխանցի համապատասխան ատամնաբույժին կամ կլինիկային։",
         privacyLink: "Գաղտնիության քաղաքականություն",
         privacyTitle: "Գաղտնիության քաղաքականություն",
         privacyP1: "Dental Armenia-ն օգնում է գտնել ատամնաբույժ Հայաստանում։ Այս էջը բացատրում է, թե ինչ տվյալներ ենք հավաքում և ինչպես ենք դրանք օգտագործում։",
@@ -2641,7 +2641,7 @@ dentistMoreFreeTitle: "Бесплатная регистрация",
         footerText: "Помогаем найти стоматолога в Армении",
 
         patientModalTitle: "Заявка пациента",
-        patientModalIntro: "Заполните данные, и мы свяжемся с вами.",
+        patientModalIntro: "Оставьте заявку. Dental Armenia свяжется с вами и поможет выбрать стоматолога или клинику с учётом ваших потребностей.",
         heroFree: "✓ Найти стоматолога в Армении — бесплатно",
         heroFreeText: "Отправьте заявку, и Dental Armenia свяжется с вами, чтобы помочь найти подходящего стоматолога или клинику.",
         freeNote: "Бесплатна только услуга поиска стоматолога или клиники через Dental Armenia. Стоимость лечения определяет врач или клиника.",
@@ -2686,7 +2686,7 @@ dentistMoreFreeTitle: "Бесплатная регистрация",
         patientSubmit: "Отправить заявку",
         doctorSubmit: "Отправить данные",
         requiredNote: "* Пожалуйста, заполните обязательные поля.",
-                  consentText: "Я согласен(на) на передачу моих данных подходящему стоматологу.",
+                  consentText: "Я согласен(на), чтобы Dental Armenia связалась со мной и при необходимости передала мои данные подходящему стоматологу или клинике.",
         privacyLink: "Политика конфиденциальности",
         privacyTitle: "Политика конфиденциальности",
         privacyP1: "Dental Armenia помогает найти стоматолога в Армении. На этой странице описано, какие данные мы собираем и как их используем.",
@@ -2847,7 +2847,7 @@ dentistMoreFreeTitle: "Free registration",
         footerText: "Helping you find a dentist in Armenia",
 
         patientModalTitle: "Patient request",
-        patientModalIntro: "Fill in your details and we will contact you.",
+        patientModalIntro: "Submit a request. Dental Armenia will contact you and help you choose a dentist or clinic suited to your needs.",
         heroFree: "✓ Dentist search in Armenia is free",
         heroFreeText: "Send a request and Dental Armenia will contact you to help you find a suitable dentist or clinic.",
         freeNote: "Only the service of finding a dentist or clinic through Dental Armenia is free. The cost of treatment is set by the doctor or clinic.",
@@ -2892,7 +2892,7 @@ dentistMoreFreeTitle: "Free registration",
         patientSubmit: "Submit request",
         doctorSubmit: "Submit details",
         requiredNote: "* Please complete all required fields.",
-                  consentText: "I agree that my details may be shared with a suitable dentist.",
+                  consentText: "I agree that Dental Armenia may contact me and, if needed, share my details with a suitable dentist or clinic.",
         privacyLink: "Privacy policy",
         privacyTitle: "Privacy policy",
         privacyP1: "Dental Armenia helps you find a dentist in Armenia. This page explains what data we collect and how we use it.",
@@ -3293,6 +3293,102 @@ function toggleAboutCard(cardId) {
     }
   }
 
+  // Patient submissions use a hidden iframe so Apps Script can confirm the sheet write.
+  function submitPatientToSheet(form, statusElement, submitButton) {
+    const originalButtonText = submitButton.textContent;
+    const formData = new FormData(form);
+    const requestId = "patient-" + Date.now() + "-" + Math.random().toString(36).slice(2);
+    const utm = getUtm();
+
+    formData.append("requestId", requestId);
+    formData.append("utm_source", utm.utm_source || "");
+    formData.append("utm_medium", utm.utm_medium || "");
+    formData.append("utm_campaign", utm.utm_campaign || "");
+    formData.append("utm_content", utm.utm_content || "");
+    formData.append("click_id", utm.fbclid || utm.gclid || "");
+    formData.append("referrer", hasAnalyticsConsent() ? (document.referrer || "").slice(0, 200) : "");
+
+    const phoneInput = form.querySelector('input[name="phone"]');
+    const digits = phoneInput ? phoneInput.value.replace(/\\D/g, "") : "";
+    if (!phoneInput || digits.length < 8 || digits.length > 15 || !/^[+\\d\\s()\\-]+$/.test(phoneInput.value)) {
+      statusElement.textContent = translations[currentLanguage].phoneInvalid;
+      statusElement.classList.add("visible", "error");
+      statusElement.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+
+    const iframeName = "patient-response-" + requestId;
+    const iframe = document.createElement("iframe");
+    iframe.name = iframeName;
+    iframe.title = "Patient request submission response";
+    iframe.style.display = "none";
+
+    const hiddenForm = document.createElement("form");
+    hiddenForm.method = "POST";
+    hiddenForm.action = SCRIPT_URL;
+    hiddenForm.target = iframeName;
+    hiddenForm.style.display = "none";
+
+    for (const [key, value] of formData.entries()) {
+      const input = document.createElement("input");
+      input.type = "hidden";
+      input.name = key;
+      input.value = String(value).trim();
+      hiddenForm.appendChild(input);
+    }
+
+    statusElement.classList.remove("visible", "error");
+    statusElement.textContent = "";
+    submitButton.disabled = true;
+    submitButton.textContent = translations[currentLanguage].sending;
+    document.body.append(iframe, hiddenForm);
+
+    let finished = false;
+    let timeoutId;
+    const cleanup = () => {
+      window.removeEventListener("message", onMessage);
+      window.clearTimeout(timeoutId);
+      hiddenForm.remove();
+      iframe.remove();
+      submitButton.disabled = false;
+      submitButton.textContent = translations[currentLanguage].patientSubmit || originalButtonText;
+    };
+    const finish = (message, isError, shouldReset) => {
+      if (finished) return;
+      finished = true;
+      statusElement.textContent = message;
+      statusElement.classList.toggle("error", !!isError);
+      statusElement.classList.add("visible");
+      statusElement.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (shouldReset) form.reset();
+      cleanup();
+    };
+    const onMessage = (event) => {
+      const response = event.data;
+      if (event.source !== iframe.contentWindow || !response || response.type !== "dental-patient-response" || response.requestId !== requestId) return;
+      if (response.success) {
+        if (typeof gtag === "function") {
+          gtag("event", "generate_lead", { form_type: "patient" });
+        }
+        finish(translations[currentLanguage].formRequestSent, false, true);
+      } else {
+        finish(response.error || translations[currentLanguage].formError, true, false);
+      }
+    };
+
+    window.addEventListener("message", onMessage);
+    timeoutId = window.setTimeout(() => {
+      finish(translations[currentLanguage].formError, true, false);
+    }, 25000);
+
+    try {
+      hiddenForm.submit();
+    } catch (error) {
+      console.error("Patient request submission error:", error);
+      finish(translations[currentLanguage].formError, true, false);
+    }
+  }
+
   // Review submissions use a hidden iframe so Apps Script can return duplicate/error results.
   function submitReviewToSheet(form, statusElement, submitButton) {
     const originalButtonText = submitButton.textContent;
@@ -3384,8 +3480,7 @@ function toggleAboutCard(cardId) {
 
   document.getElementById("patientForm").addEventListener("submit", (event) => {
     event.preventDefault();
-
-    submitToSheet(
+    submitPatientToSheet(
       event.currentTarget,
       document.getElementById("patientFormStatus"),
       document.getElementById("patientSubmitButton")
