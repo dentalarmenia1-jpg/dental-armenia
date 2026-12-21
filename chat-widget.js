@@ -60,6 +60,26 @@
     " регистрация (?:врача|стоматолога)",
     " сотрудничеств"
   ].join("|"), "u");
+  var PARTNER_RE = new RegExp([
+    "գործընկեր(?:ների)?\\s+(?:բժիշկ|ատամնաբույժ|մասնագետ)",
+    "(?:ձեր|մեր)\\s+(?:գործընկեր\\s+)?(?:բժիշկ|ատամնաբույժ)(?:ներ)?",
+    "(?:ինչ|որոնք)\\s+(?:բժիշկ|ատամնաբույժ|մասնագետ)",
+    "ովքեր\\s+են\\s+(?:ձեր|մեր)\\s+գործընկեր",
+    "լավագույն\\s+(?:ատամնաբույժ|բժիշկ|մասնագետ)",
+    "մասնագիտացումներ",
+    "partner\\s+(?:dentists?|doctors?|specialists?)",
+    "(?:your|our)\\s+(?:partner\\s+)?(?:dentists?|doctors?|specialists?)",
+    "(?:list|names)\\s+of\\s+(?:dentists?|doctors?|specialists?)",
+    "who\\s+are\\s+(?:your|our)\\s+partners?",
+    "which\\s+(?:dentists?|doctors?|specialists?)\\s+(?:are|do you have)",
+    "best\\s+(?:dentist|doctor|specialist)",
+    "список\\s+(?:врачей|стоматологов|специалистов)",
+    "(?:ваши|наши|партнёрские|партнерские)\\s+(?:врачи|стоматологи|специалисты)",
+    "кто\\s+(?:ваши|наши)\\s+партн[её]ры",
+    "лучш(?:ий|ая|ие)\\s+(?:стоматолог|врач|специалист)",
+    "специализац"
+  ].join("|"), "u");
+
   var PRIVACY_RE = new RegExp([
     "գաղտնի", "անձնական տվյալ", "տվյալներս", "տվյալներիս", "իմ տվյալ", "տվյալների պաշտպան",
     "privacy", "personal data", "my data", "data protection",
@@ -142,6 +162,7 @@
   function localRoute(text) {
     var p = norm(text), id = null;
     if (DOCTOR_RE.test(p)) id = "dentistjoin";
+    else if (PARTNER_RE.test(p)) id = "partners";
     else if (PRIVACY_RE.test(p)) id = "privacy";
     if (!id) return null;
     var found = null;
