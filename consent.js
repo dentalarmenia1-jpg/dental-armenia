@@ -165,6 +165,14 @@
     window.fbq("track", "PageView");
   }
 
+  // Expose a consent-gated helper for successful patient form submissions.
+  // The Pixel is initialized only after the user's separate Meta marketing consent.
+  window.trackDentalMetaLead = function () {
+    if (metaStarted && readMetaChoice() === "granted" && typeof window.fbq === "function") {
+      window.fbq("track", "Lead");
+    }
+  };
+
   function setGoogleConsent(status) {
     if (typeof window.gtag !== "function") return;
     window.gtag("consent", "update", {
