@@ -278,9 +278,9 @@
   /* ---------- answers ---------- */
   function partnersAnswer(lang) {
     var answers = {
-      hy: "Dental Armenia-ն համագործակցում է Հայաստանում գործող գործընկեր ատամնաբույժների և կլինիկաների հետ։\nՄենք կօգնենք Ձեզ ընտրել Ձեր կարիքներին համապատասխան մասնագետին։",
-      ru: "Dental Armenia сотрудничает с партнёрскими стоматологами и клиниками в Армении.\nМы поможем подобрать специалиста с учётом ваших потребностей.",
-      en: "Dental Armenia works with partner dentists and clinics in Armenia.\nWe will help you choose a specialist suited to your needs."
+      hy: "Dental Armenia-ն համագործակցում է Հայաստանում գործող գործընկեր ատամնաբույժների և կլինիկաների հետ։ Մենք կօգնենք Ձեզ ընտրել Ձեր կարիքներին համապատասխան մասնագետին։",
+      ru: "Dental Armenia сотрудничает с партнёрскими стоматологами и клиниками в Армении. Мы поможем подобрать специалиста с учётом ваших потребностей.",
+      en: "Dental Armenia works with partner dentists and clinics in Armenia. We will help you choose a specialist suited to your needs."
     };
     return { t: answers[lang] || answers.hy, b: [["req"]] };
   }
