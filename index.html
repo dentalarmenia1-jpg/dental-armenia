@@ -3365,7 +3365,7 @@ function toggleAboutCard(cardId) {
     };
     const onMessage = (event) => {
       const response = event.data;
-      if (event.source !== iframe.contentWindow || !response || response.type !== "dental-patient-response" || response.requestId !== requestId) return;
+      if (!response || response.type !== "dental-patient-response" || response.requestId !== requestId) return;
       if (response.success) {
         if (typeof gtag === "function") {
           gtag("event", "generate_lead", { form_type: "patient" });
