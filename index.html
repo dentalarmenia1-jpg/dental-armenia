@@ -3293,6 +3293,102 @@ function toggleAboutCard(cardId) {
     }
   }
 
+  // Patient submissions use a hidden iframe so Apps Script can confirm the sheet write.
+  function submitPatientToSheet(form, statusElement, submitButton) {
+    const originalButtonText = submitButton.textContent;
+    const formData = new FormData(form);
+    const requestId = "patient-" + Date.now() + "-" + Math.random().toString(36).slice(2);
+    const utm = getUtm();
+
+    formData.append("requestId", requestId);
+    formData.append("utm_source", utm.utm_source || "");
+    formData.append("utm_medium", utm.utm_medium || "");
+    formData.append("utm_campaign", utm.utm_campaign || "");
+    formData.append("utm_content", utm.utm_content || "");
+    formData.append("click_id", utm.fbclid || utm.gclid || "");
+    formData.append("referrer", hasAnalyticsConsent() ? (document.referrer || "").slice(0, 200) : "");
+
+    const phoneInput = form.querySelector('input[name="phone"]');
+    const digits = phoneInput ? phoneInput.value.replace(/\\D/g, "") : "";
+    if (!phoneInput || digits.length < 8 || digits.length > 15 || !/^[+\\d\\s()\\-]+$/.test(phoneInput.value)) {
+      statusElement.textContent = translations[currentLanguage].phoneInvalid;
+      statusElement.classList.add("visible", "error");
+      statusElement.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+
+    const iframeName = "patient-response-" + requestId;
+    const iframe = document.createElement("iframe");
+    iframe.name = iframeName;
+    iframe.title = "Patient request submission response";
+    iframe.style.display = "none";
+
+    const hiddenForm = document.createElement("form");
+    hiddenForm.method = "POST";
+    hiddenForm.action = SCRIPT_URL;
+    hiddenForm.target = iframeName;
+    hiddenForm.style.display = "none";
+
+    for (const [key, value] of formData.entries()) {
+      const input = document.createElement("input");
+      input.type = "hidden";
+      input.name = key;
+      input.value = String(value).trim();
+      hiddenForm.appendChild(input);
+    }
+
+    statusElement.classList.remove("visible", "error");
+    statusElement.textContent = "";
+    submitButton.disabled = true;
+    submitButton.textContent = translations[currentLanguage].sending;
+    document.body.append(iframe, hiddenForm);
+
+    let finished = false;
+    let timeoutId;
+    const cleanup = () => {
+      window.removeEventListener("message", onMessage);
+      window.clearTimeout(timeoutId);
+      hiddenForm.remove();
+      iframe.remove();
+      submitButton.disabled = false;
+      submitButton.textContent = translations[currentLanguage].patientSubmit || originalButtonText;
+    };
+    const finish = (message, isError, shouldReset) => {
+      if (finished) return;
+      finished = true;
+      statusElement.textContent = message;
+      statusElement.classList.toggle("error", !!isError);
+      statusElement.classList.add("visible");
+      statusElement.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (shouldReset) form.reset();
+      cleanup();
+    };
+    const onMessage = (event) => {
+      const response = event.data;
+      if (!response || response.type !== "dental-patient-response" || response.requestId !== requestId) return;
+      if (response.success) {
+        if (typeof gtag === "function") {
+          gtag("event", "generate_lead", { form_type: "patient" });
+        }
+        finish(translations[currentLanguage].formRequestSent, false, true);
+      } else {
+        finish(response.error || translations[currentLanguage].formError, true, false);
+      }
+    };
+
+    window.addEventListener("message", onMessage);
+    timeoutId = window.setTimeout(() => {
+      finish(translations[currentLanguage].formError, true, false);
+    }, 25000);
+
+    try {
+      hiddenForm.submit();
+    } catch (error) {
+      console.error("Patient request submission error:", error);
+      finish(translations[currentLanguage].formError, true, false);
+    }
+  }
+
   // Review submissions use a hidden iframe so Apps Script can return duplicate/error results.
   function submitReviewToSheet(form, statusElement, submitButton) {
     const originalButtonText = submitButton.textContent;
@@ -3384,8 +3480,7 @@ function toggleAboutCard(cardId) {
 
   document.getElementById("patientForm").addEventListener("submit", (event) => {
     event.preventDefault();
-
-    submitToSheet(
+    submitPatientToSheet(
       event.currentTarget,
       document.getElementById("patientFormStatus"),
       document.getElementById("patientSubmitButton")
