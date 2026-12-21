@@ -31,7 +31,7 @@
 
     var items = (window.PARTNERS || []).filter(function (p) {
       return pick(p.name, "hy") || pick(p.name, lang);
-    }).slice(0, 7);
+    });
 
     section.hidden = items.length === 0;
     if (navLink) navLink.hidden = items.length === 0;
