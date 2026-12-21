@@ -277,22 +277,12 @@
 
   /* ---------- answers ---------- */
   function partnersAnswer(lang) {
-    var ui = CFG.ui[lang], list = [];
-    try {
-      (window.PARTNERS || []).forEach(function (p) {
-        var name = p && p.name && (p.name[lang] || p.name.hy);
-        if (!name) return;
-        var spec = p.specialty && (p.specialty[lang] || p.specialty.hy);
-        var city = p.city && (p.city[lang] || p.city.hy);
-        list.push("• " + name + (spec || city ? " — " + [spec, city].filter(Boolean).join(", ") : ""));
-      });
-    } catch (e) { list = []; }
-    var sec = document.getElementById("partners");
-    var canLink = sec && !sec.hidden;
-    if (!list.length) return { t: ui.partnersNone, b: [["req"]] };
-    var a = { t: ui.partnersTitle + "\n" + list.join("\n"), b: [["req"]] };
-    if (canLink) a.l = [[ui.partnersLink, "#partners"]];
-    return a;
+    var answers = {
+      hy: "Dental Armenia-ն համագործակցում է Հայաստանում գործող գործընկեր ատամնաբույժների և կլինիկաների հետ։\\nՄենք կօգնենք Ձեզ ընտրել Ձեր կարիքներին համապատասխան մասնագետին։",
+      ru: "Dental Armenia сотрудничает с партнёрскими стоматологами и клиниками в Армении.\\nМы поможем подобрать специалиста с учётом ваших потребностей.",
+      en: "Dental Armenia works with partner dentists and clinics in Armenia.\\nWe will help you choose a specialist suited to your needs."
+    };
+    return { t: answers[lang] || answers.hy, b: [["req"]] };
   }
 
   function answer(intent, lang) {
