@@ -492,7 +492,7 @@
     if (serviceKey && CFG.serviceValues[serviceKey]) intake.data.service = CFG.serviceValues[serviceKey];
     input.placeholder = INTAKE_TEXT[lang].agree;
     var privacyPath = lang === "ru" ? "/privacy-policy-ru.html" : lang === "en" ? "/privacy-policy-en.html" : "/privacy-policy.html";
-    addBot({ t: INTAKE_TEXT[lang].consent + "\n" + SITE + privacyPath, b: [["agree"], ["cancel"]] }, lang, "intake-consent");
+    addBot({ t: INTAKE_TEXT[lang].consent, l: [[lang === "ru" ? "Политика конфиденциальности" : lang === "en" ? "Privacy Policy" : "Գաղտնիության քաղաքականություն", SITE + privacyPath]], b: [["agree"], ["cancel"]] }, lang, "intake-consent");
   }
 
   function intakeAgree() {
