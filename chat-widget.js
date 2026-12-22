@@ -130,7 +130,14 @@
   }
   function hasPII(s) {
     var digits = (s.match(/\d/g) || []).length;
-    return digits >= 7 || /\S+@\S+\.\S+/.test(s);
+    return digits >= 7 || /\S+@\S+\.\S+/.test(s) ||
+      /(?:my name is|меня зовут|իմ անունն է|իմ անունը)/i.test(s) ||
+      /(?:address|հասցե|адрес)\s*(?:is|է|:|՝)?\s*\d/i.test(s);
+  }
+  function hasPersonalHealth(s) {
+    var personal = /(?:\bmy\b|\bi have\b|\bmy child\b|\bmy son\b|\bmy daughter\b|у меня|мой зуб|мои зубы|мой ребёнок|мой ребенок|моя дочь|мой сын|իմ\s|ինձ|ունեմ|ատամս|երեխաս|որդիս|դուստրս)/i.test(s);
+    var health = /(?:ցավ|արյուն|այտուց|ուռել|զգայուն|թարախ|կարիես|բորբոքում|կոտրվել|ատամի բացակայ|pain|ache|hurt|sore|bleed|swelling|swollen|sensitive|pus|caries|cavit|infection|abscess|broken tooth|toothache|missing tooth|болит|боль|ноет|кров|отёк|отек|чувств|гной|кариес|воспал|инфекц|абсцесс|сломал|нет зуба)/i.test(s);
+    return personal && health;
   }
   function mask(s) {
     return s.replace(/\S+@\S+\.\S+/g, "•••@•••").replace(/[+\d][\d\s().-]{5,}\d/g, "••••••");
@@ -420,8 +427,8 @@
     }
     var lang = msgLang(raw);
     /* phone numbers / e-mails never leave the browser */
-    if (hasPII(raw)) {
-      addUser(mask(raw));
+    if (hasPII(raw) || hasPersonalHealth(raw)) {
+      addUser(hasPII(raw) ? mask(raw) : raw);
       typing(function () { addBot({ t: CFG.ui[lang].pii, b: [["req"]] }, lang, "pii"); });
       return;
     }
