@@ -94,7 +94,7 @@
   var URL_RE = /https?:\/\/[^\s)]+/g;
 
   var root, launcher, panel, log, chips, form, input, sendBtn, titleEl, badgeEl, noticeEl, closeBtn;
-  var opened = false, started = false, busy = false, misses = 0, lastFocus = null;
+  var opened = false, started = false, busy = false, misses = 0, lastFocus = null, intake = null;
 
   /* ---------- helpers ---------- */
   function siteLang() {
@@ -130,7 +130,14 @@
   }
   function hasPII(s) {
     var digits = (s.match(/\d/g) || []).length;
-    return digits >= 7 || /\S+@\S+\.\S+/.test(s);
+    return digits >= 7 || /\S+@\S+\.\S+/.test(s) ||
+      /(?:my name is|меня зовут|իմ անունն է|իմ անունը)/i.test(s) ||
+      /(?:address|հասցե|адрес)\s*(?:is|է|:|՝)?\s*\d/i.test(s);
+  }
+  function hasPersonalHealth(s) {
+    var personal = /(?:\bmy\b|\bi have\b|\bmy child\b|\bmy son\b|\bmy daughter\b|у меня|мой зуб|мои зубы|мой ребёнок|мой ребенок|моя дочь|мой сын|իմ\s|ինձ|ունեմ|ատամս|երեխաս|որդիս|դուստրս)/i.test(s);
+    var health = /(?:ցավ|արյուն|այտուց|ուռել|զգայուն|թարախ|կարիես|բորբոքում|կոտրվել|ատամի բացակայ|pain|ache|hurt|sore|bleed|swelling|swollen|sensitive|pus|caries|cavit|infection|abscess|broken tooth|toothache|missing tooth|болит|боль|ноет|кров|отёк|отек|чувств|гной|кариес|воспал|инфекц|абсцесс|сломал|нет зуба)/i.test(s);
+    return personal && health;
   }
   function mask(s) {
     return s.replace(/\S+@\S+\.\S+/g, "•••@•••").replace(/[+\d][\d\s().-]{5,}\d/g, "••••••");
@@ -197,9 +204,14 @@
     var ui = CFG.ui[lang], wrap = el("div", "dac-actions");
     buttons.forEach(function (b) {
       var kind = b[0], label, fn;
-      if (kind === "req") { label = ui.btn.req; fn = function () { openRequest(b[1]); }; wrap.appendChild(mk(label, "dac-btn dac-btn-main", fn)); return; }
+      if (kind === "req") { label = ui.btn.req; fn = function () { startIntake(b[1]); }; wrap.appendChild(mk(label, "dac-btn dac-btn-main", fn)); return; }
       if (kind === "doctor") { label = ui.btn.doctor; fn = function () { openDoctor(); }; wrap.appendChild(mk(label, "dac-btn dac-btn-main", fn)); return; }
       if (kind === "intent") { label = ui.chip[b[1]] || b[1]; fn = function () { userAsk(label, b[1]); }; wrap.appendChild(mk(label, "dac-btn", fn)); return; }
+      if (kind === "agree") { label = INTAKE_TEXT[lang].agree; fn = function () { intakeAgree(); }; wrap.appendChild(mk(label, "dac-btn dac-btn-main", fn)); return; }
+      if (kind === "cancel") { label = INTAKE_TEXT[lang].cancel; fn = function () { cancelIntake(); }; wrap.appendChild(mk(label, "dac-btn", fn)); return; }
+      if (kind === "service") { label = INTAKE_TEXT[lang].services[b[1]] || b[1]; fn = function () { selectIntakeService(b[1]); }; wrap.appendChild(mk(label, "dac-btn", fn)); return; }
+      if (kind === "skip") { label = INTAKE_TEXT[lang].skip; fn = function () { finishIntakeComment(""); }; wrap.appendChild(mk(label, "dac-btn", fn)); return; }
+      if (kind === "confirm") { label = INTAKE_TEXT[lang].confirm; fn = function () { submitChatLead(); }; wrap.appendChild(mk(label, "dac-btn dac-btn-main", fn)); return; }
     });
     box.appendChild(wrap);
   }
@@ -408,10 +420,15 @@
     var raw = input.value.replace(/\s+/g, " ").trim().slice(0, 300);
     if (!raw) return;
     input.value = "";
+    if (intake) {
+      addUser(raw);
+      handleIntakeInput(raw);
+      return;
+    }
     var lang = msgLang(raw);
     /* phone numbers / e-mails never leave the browser */
-    if (hasPII(raw)) {
-      addUser(mask(raw));
+    if (hasPII(raw) || hasPersonalHealth(raw)) {
+      addUser(hasPII(raw) ? mask(raw) : raw);
       typing(function () { addBot({ t: CFG.ui[lang].pii, b: [["req"]] }, lang, "pii"); });
       return;
     }
@@ -422,27 +439,186 @@
     askAI(raw, lang);
   }
 
+  /* ---------- private, guided patient intake (never sent to AI) ---------- */
+  var CHAT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwwHm5P3LfpCXOvAPojY_ordSLhbT_qnwcou_O7jL77xXYer2vTvauzrlKAe_Jmr_XT/exec";
+  var INTAKE_TEXT = {
+    hy: {
+      consent: "Հայտը լրացնելուց առաջ խնդրում ենք ծանոթանալ գաղտնիության քաղաքականությանը։ Ձեր նշած տվյալները կուղարկվեն Dental Armenia-ի հայտերի համակարգ և կարող են փոխանցվել համապատասխան ատամնաբույժին՝ Ձեզ հետ կապ հաստատելու և մասնագետ ընտրելու նպատակով։ Այս տվյալները չեն ուղարկվի AI-ին։ Համաձա՞յն եք։",
+      agree: "Համաձայն եմ", cancel: "Չեղարկել", askName: "Գրեք Ձեր անունը։", askPhone: "Գրեք Ձեր հեռախոսահամարը։ Այն կօգտագործվի Ձեզ հետ կապ հաստատելու համար։",
+      invalidPhone: "Հեռախոսահամարը ճիշտ ձևաչափով չէ։ Գրեք 8-ից 15 թվանշան պարունակող համար։",
+      askCity: "Ո՞ր քաղաքում եք ցանկանում գտնել ատամնաբույժ։", askService: "Ընտրեք անհրաժեշտ ծառայությունը։", askOther: "Գրեք անհրաժեշտ ծառայության անվանումը։",
+      askComment: "Կա՞ լրացուցիչ տեղեկություն։ Կարող եք գրել կարճ մեկնաբանություն կամ բաց թողնել։ Մեկնաբանությունը կուղարկվի անմիջապես հայտերի համակարգ, ոչ թե AI-ին։",
+      skip: "Բաց թողնել",
+      review: "Խնդրում եմ ստուգեք հայտը։\nԱնուն՝ {name}\nՀեռախոս՝ {phone}\nՔաղաք՝ {city}\nԾառայություն՝ {service}\nՄեկնաբանություն՝ {comment}\n\nՈւղարկե՞լ հայտը։",
+      confirm: "Ուղարկել հայտը", sending: "Ուղարկում եմ հայտը…", success: "Շնորհակալություն։ Ձեր հայտը գրանցվել է։ Dental Armenia-ի թիմը կապ կհաստատի Ձեզ հետ։",
+      error: "Չհաջողվեց հաստատել հայտի գրանցումը։ Կարող եք կրկին փորձել։", cancelled: "Հայտի լրացումը չեղարկվեց։ Անձնական տվյալները AI-ին չեն ուղարկվել։",
+      services: { therapy:"Թերապիա", orthopedics:"Օրթոպեդիա", surgery:"Վիրաբուժություն", implant:"Իմպլանտացիա", pediatric:"Մանկական ստոմատոլոգիա", orthodontics:"Օրթոդոնտիա", cleaning:"Ատամների մաքրում", whitening:"Ատամների սպիտակեցում", other:"Այլ ծառայություն" }
+    },
+    ru: {
+      consent: "Перед отправкой заявки ознакомьтесь с Политикой конфиденциальности. Указанные данные будут переданы в систему заявок Dental Armenia и могут быть переданы подходящему стоматологу, чтобы связаться с вами и помочь выбрать специалиста. Эти данные не отправляются AI. Вы согласны?",
+      agree: "Согласен(на)", cancel: "Отмена", askName: "Напишите ваше имя.", askPhone: "Напишите ваш номер телефона. Он нужен, чтобы связаться с вами.",
+      invalidPhone: "Неверный формат телефона. Укажите от 8 до 15 цифр.", askCity: "В каком городе вы хотите найти стоматолога?", askService: "Выберите нужную услугу.",
+      askOther: "Напишите название нужной услуги.", askComment: "Есть ли дополнительная информация? Можно написать короткий комментарий или пропустить. Комментарий отправится напрямую в систему заявок, а не AI.",
+      skip: "Пропустить",
+      review: "Проверьте заявку.\nИмя: {name}\nТелефон: {phone}\nГород: {city}\nУслуга: {service}\nКомментарий: {comment}\n\nОтправить заявку?",
+      confirm: "Отправить заявку", sending: "Отправляю заявку…", success: "Спасибо! Ваша заявка зарегистрирована. Команда Dental Armenia свяжется с вами.",
+      error: "Не удалось подтвердить регистрацию заявки. Попробуйте ещё раз.", cancelled: "Заполнение заявки отменено. Личные данные не отправлялись AI.",
+      services: { therapy:"Терапия", orthopedics:"Ортопедия", surgery:"Хирургия", implant:"Имплантация", pediatric:"Детская стоматология", orthodontics:"Ортодонтия", cleaning:"Чистка зубов", whitening:"Отбеливание зубов", other:"Другая услуга" }
+    },
+    en: {
+      consent: "Before submitting, please read the Privacy Policy. The details you provide will be sent to Dental Armenia's request system and may be shared with a suitable dentist so our team can contact you and help choose a specialist. These details are not sent to AI. Do you agree?",
+      agree: "I agree", cancel: "Cancel", askName: "Please enter your name.", askPhone: "Please enter your phone number so our team can contact you.",
+      invalidPhone: "The phone number format is invalid. Enter 8 to 15 digits.", askCity: "In which city would you like to find a dentist?", askService: "Choose the service you need.",
+      askOther: "Please enter the service you need.", askComment: "Any additional information? You can write a short comment or skip. Your comment goes directly to the request system, not to AI.",
+      skip: "Skip",
+      review: "Please review your request.\nName: {name}\nPhone: {phone}\nCity: {city}\nService: {service}\nComment: {comment}\n\nSubmit this request?",
+      confirm: "Submit request", sending: "Submitting your request…", success: "Thank you. Your request has been registered. The Dental Armenia team will contact you.",
+      error: "We could not confirm that the request was registered. Please try again.", cancelled: "Request entry cancelled. Your personal details were not sent to AI.",
+      services: { therapy:"Therapy", orthopedics:"Prosthodontics", surgery:"Surgery", implant:"Dental implants", pediatric:"Pediatric dentistry", orthodontics:"Orthodontics", cleaning:"Teeth cleaning", whitening:"Teeth whitening", other:"Other service" }
+    }
+  };
+
+  function intakePrompt(step) {
+    if (!intake) return;
+    var lang = intake.lang, t = INTAKE_TEXT[lang];
+    var prompts = { name:t.askName, phone:t.askPhone, city:t.askCity, service:t.askService, serviceOther:t.askOther, comment:t.askComment };
+    input.placeholder = prompts[step] || T().placeholder;
+    var buttons = [];
+    if (step === "service") {
+      ["therapy","orthopedics","surgery","implant","pediatric","orthodontics","cleaning","whitening","other"].forEach(function (key) { buttons.push(["service", key]); });
+    } else if (step === "comment") {
+      buttons = [["skip"]];
+    }
+    addBot({ t: prompts[step], b: buttons }, lang, "intake-" + step);
+  }
+
+  function startIntake(serviceKey) {
+    if (busy) return;
+    var lang = siteLang();
+    intake = { lang: lang, step: "consent", data: { formType: "patient" } };
+    if (serviceKey && CFG.serviceValues[serviceKey]) intake.data.service = CFG.serviceValues[serviceKey];
+    input.placeholder = INTAKE_TEXT[lang].agree;
+    var privacyPath = lang === "ru" ? "/privacy-policy-ru.html" : lang === "en" ? "/privacy-policy-en.html" : "/privacy-policy.html";
+    addBot({ t: INTAKE_TEXT[lang].consent, l: [[lang === "ru" ? "Политика конфиденциальности" : lang === "en" ? "Privacy Policy" : "Գաղտնիության քաղաքականություն", SITE + privacyPath]], b: [["agree"], ["cancel"]] }, lang, "intake-consent");
+  }
+
+  function intakeAgree() {
+    if (!intake || intake.step !== "consent") return;
+    intake.step = "name";
+    intakePrompt("name");
+  }
+
+  function cancelIntake() {
+    if (!intake) return;
+    var lang = intake.lang;
+    intake = null;
+    input.placeholder = T().placeholder;
+    addBot({ t: INTAKE_TEXT[lang].cancelled, b: [["req"]] }, lang, "intake-cancelled");
+  }
+
+  function selectIntakeService(key) {
+    if (!intake || intake.step !== "service") return;
+    if (key === "other") { intake.step = "serviceOther"; intakePrompt("serviceOther"); return; }
+    intake.data.service = CFG.serviceValues[key] || INTAKE_TEXT[intake.lang].services[key];
+    intake.step = "comment";
+    intakePrompt("comment");
+  }
+
+  function finishIntakeComment(value) {
+    if (!intake || intake.step !== "comment") return;
+    intake.data.comment = String(value || "").trim().slice(0, 300);
+    showIntakeReview();
+  }
+
+  function showIntakeReview() {
+    if (!intake) return;
+    var t = INTAKE_TEXT[intake.lang], d = intake.data;
+    var msg = t.review.replace("{name}", d.name).replace("{phone}", d.phone).replace("{city}", d.city)
+      .replace("{service}", d.service).replace("{comment}", d.comment || "—");
+    intake.step = "confirm";
+    input.placeholder = t.confirm;
+    addBot({ t: msg, b: [["confirm"], ["cancel"]] }, intake.lang, "intake-review");
+  }
+
+  function handleIntakeInput(value) {
+    if (!intake || busy) return;
+    var v = String(value || "").trim();
+    if (!v) return;
+    var t = INTAKE_TEXT[intake.lang];
+    if (intake.step === "name") {
+      if (v.length < 2 || /^\d+$/.test(v)) { addBot({ t:t.askName }, intake.lang, "intake-invalid"); return; }
+      intake.data.name = v.slice(0, 100);
+      intake.step = "phone"; intakePrompt("phone"); return;
+    }
+    if (intake.step === "phone") {
+      var digits = v.replace(/\D/g, "");
+      if (digits.length < 8 || digits.length > 15 || !/^[+\d\s().-]+$/.test(v)) { addBot({ t:t.invalidPhone }, intake.lang, "intake-invalid"); return; }
+      intake.data.phone = v.slice(0, 30);
+      intake.step = "city"; intakePrompt("city"); return;
+    }
+    if (intake.step === "city") {
+      intake.data.city = v.slice(0, 100);
+      if (intake.data.service) { intake.step = "comment"; intakePrompt("comment"); }
+      else { intake.step = "service"; intakePrompt("service"); }
+      return;
+    }
+    if (intake.step === "serviceOther") {
+      intake.data.service = v.slice(0, 100);
+      intake.step = "comment"; intakePrompt("comment"); return;
+    }
+    if (intake.step === "comment") finishIntakeComment(v);
+  }
+
+  function submitChatLead() {
+    if (!intake || intake.step !== "confirm" || busy) return;
+    var lang = intake.lang, t = INTAKE_TEXT[lang], d = intake.data;
+    var requestId = "chat-patient-" + Date.now() + "-" + Math.random().toString(36).slice(2);
+    var iframeName = "da-chat-response-" + requestId;
+    var iframe = document.createElement("iframe");
+    iframe.name = iframeName; iframe.title = "Dental Armenia chat request response"; iframe.style.display = "none";
+    var hiddenForm = document.createElement("form");
+    hiddenForm.method = "POST"; hiddenForm.action = CHAT_SCRIPT_URL; hiddenForm.target = iframeName; hiddenForm.style.display = "none";
+    var fields = { formType:"patient", name:d.name, phone:d.phone, city:d.city, service:d.service, comment:d.comment || "", consent:"yes", requestId:requestId, utm_source:"website-chat" };
+    Object.keys(fields).forEach(function (key) {
+      var field = document.createElement("input");
+      field.type = "hidden"; field.name = key; field.value = String(fields[key] == null ? "" : fields[key]);
+      hiddenForm.appendChild(field);
+    });
+    document.body.append(iframe, hiddenForm);
+    busy = true; setPending(true);
+    addBot({ t:t.sending }, lang, "intake-sending");
+    var finished = false, timeoutId;
+    function cleanup() {
+      window.removeEventListener("message", onMessage); window.clearTimeout(timeoutId);
+      hiddenForm.remove(); iframe.remove(); busy = false; setPending(false); input.placeholder = T().placeholder;
+    }
+    function finish(success, error) {
+      if (finished) return;
+      finished = true; cleanup();
+      if (success) {
+        intake = null;
+        if (typeof gtag === "function") gtag("event", "generate_lead", { form_type:"patient", lead_source:"chat" });
+        if (typeof window.trackDentalMetaLead === "function") window.trackDentalMetaLead();
+        addBot({ t:t.success, b:[] }, lang, "intake-success");
+      } else {
+        addBot({ t:error || t.error, b:[["confirm"],["cancel"]] }, lang, "intake-error");
+      }
+    }
+    function onMessage(event) {
+      if (event.source !== iframe.contentWindow) return;
+      var response = event.data;
+      if (!response || response.type !== "dental-patient-response" || response.requestId !== requestId) return;
+      finish(!!response.success, response.error || "");
+    }
+    window.addEventListener("message", onMessage);
+    timeoutId = window.setTimeout(function () { finish(false, t.error); }, 25000);
+    try { hiddenForm.submit(); } catch (error) { finish(false, t.error); }
+  }
+
   /* ---------- opening the site's own forms ---------- */
   function closeForModal() { if (opened) toggle(false, true); }
 
-  function openRequest(serviceKey) {
-    var lang = siteLang();
-    closeForModal();
-    if (typeof window.openPatientRequest !== "function") {
-      var c = document.getElementById("contact"); if (c) c.scrollIntoView({ behavior: "smooth" });
-      return;
-    }
-    try { window.openPatientRequest(); } catch (e) { return; }
-    var value = serviceKey && CFG.serviceValues[serviceKey];
-    if (value) {
-      var sel = document.getElementById("patientService");
-      if (sel) {
-        for (var i = 0; i < sel.options.length; i++) {
-          if (sel.options[i].value === value) { sel.value = value; sel.dispatchEvent(new Event("change", { bubbles: true })); break; }
-        }
-      }
-    }
-  }
+  function openRequest(serviceKey) { startIntake(serviceKey); }
   function openDoctor() {
     closeForModal();
     if (typeof window.openDoctorRegistration === "function") { try { window.openDoctorRegistration(); } catch (e) {} }
