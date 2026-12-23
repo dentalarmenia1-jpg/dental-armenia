@@ -125,7 +125,7 @@
         '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"></circle><path d="m16 16 5 5"></path></svg>' +
       '</button>' +
       '<input class="da-search-input" type="search" name="q" placeholder="' + searchText.placeholder + '" aria-label="' + searchText.placeholder + '" autocomplete="off">' +
-      '<button class="da-search-submit" type="submit">' + searchText.submit + '</button>';
+      '<button class="da-search-submit" type="submit" hidden>' + searchText.submit + '</button>';
     const searchToggle = searchForm.querySelector(".da-search-toggle");
     const searchInput = searchForm.querySelector(".da-search-input");
     const searchSubmit = searchForm.querySelector(".da-search-submit");
