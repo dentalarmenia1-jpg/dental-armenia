@@ -56,7 +56,7 @@
   socialRail.appendChild(bar.querySelector(".da-social").cloneNode(true));
   document.body.appendChild(socialRail);
   const css = [
-    '#da-utility-bar{position:fixed;inset:0 0 auto;z-index:10000;height:42px;background:#173d2d;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12);font:600 12px/1.2 Arial,"Noto Sans Armenian",sans-serif}',
+    '#da-utility-bar{position:fixed;inset:0 0 auto;z-index:10000;height:42px;background:#2E8B57;background-color:#2E8B57;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12);font:600 12px/1.2 Arial,"Noto Sans Armenian",sans-serif}',
     '#da-utility-bar *{box-sizing:border-box}',
     '#da-utility-bar .da-bar-inner{width:min(1160px,calc(100% - 28px));height:42px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:clamp(7px,1.3vw,18px);white-space:nowrap}',
     '#da-utility-bar a{color:inherit;text-decoration:none}',
