@@ -411,6 +411,34 @@
       gap: 12px;
     }
 
+    .hero-slide-dots {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .hero-slide-dot {
+      width: 11px;
+      height: 11px;
+      padding: 0;
+      border: 1px solid var(--primary-dark);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.72);
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, width 0.2s ease;
+    }
+
+    .hero-slide-dot[aria-current="true"] {
+      width: 25px;
+      border-radius: 999px;
+      background: var(--primary);
+    }
+
+    .hero-slide-dot:hover { transform: scale(1.15); }
+
+    .hero-slide-dot:focus-visible { outline: 3px solid rgba(39, 121, 110, 0.35); outline-offset: 3px; }
+
     .hero-free {
       display: inline-flex;
       align-items: center;
@@ -1454,6 +1482,12 @@ body.modal-open .sticky-contact { display: none; }
             >
               Տեսնել ծառայությունները
             </a>
+          </div>
+          <div class="hero-slide-dots" role="group" aria-label="Ընտրել գլխավոր էջի սլայդը">
+            <button class="hero-slide-dot" type="button" data-hero-slide="0" aria-label="Սլայդ 1" aria-current="true"></button>
+            <button class="hero-slide-dot" type="button" data-hero-slide="1" aria-label="Սլայդ 2" aria-current="false"></button>
+            <button class="hero-slide-dot" type="button" data-hero-slide="2" aria-label="Սլայդ 3" aria-current="false"></button>
+            <button class="hero-slide-dot" type="button" data-hero-slide="3" aria-label="Սլայդ 4" aria-current="false"></button>
           </div>
           <p class="free-note" data-i18n="freeNote">Անվճար է միայն Dental Armenia-ի միջոցով ատամնաբույժ կամ կլինիկա գտնելու ծառայությունը։ Բուժման արժեքը որոշում է բժիշկը կամ կլինիկան։</p>
 
@@ -2998,6 +3032,10 @@ dentistMoreFreeTitle: "Free registration",
           secondary.href = slide.href;
         }
         content.classList.remove("is-changing");
+        document.querySelectorAll(".hero-slide-dot").forEach((dot) => {
+          const active = Number(dot.dataset.heroSlide) === index;
+          dot.setAttribute("aria-current", String(active));
+        });
       }, 220);
     }
 
@@ -3135,6 +3173,14 @@ document.querySelectorAll(".service-more").forEach((link) => {
       heroContent.addEventListener("focusout", () => { heroSlidePaused = false; });
       startHeroSlideTimer();
     }
+
+    document.querySelectorAll(".hero-slide-dot").forEach((dot) => {
+      dot.addEventListener("click", () => {
+        currentHeroSlide = Number(dot.dataset.heroSlide);
+        renderHeroSlide(currentHeroSlide);
+        startHeroSlideTimer();
+      });
+    });
 
     menuToggle.addEventListener("click", () => {
       mainNav.classList.toggle("open");
