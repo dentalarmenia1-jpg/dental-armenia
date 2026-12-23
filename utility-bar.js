@@ -12,10 +12,6 @@
   }
   const lang = isHome && ["hy", "ru", "en"].includes(requestedLang) ? requestedLang :
     ((document.documentElement.lang || "hy").toLowerCase().startsWith("ru") ? "ru" : (document.documentElement.lang || "").toLowerCase().startsWith("en") ? "en" : "hy");
-  const brandSubtitle = document.querySelector(".site-header .brand-subtitle");
-  if (brandSubtitle) {
-    brandSubtitle.textContent = ({hy:"Ատամնաբույժ գտնելն անվճար է",ru:"Найти стоматолога бесплатно",en:"Finding a dentist is free"})[lang];
-  }
   const labels = {
     hy: ["Ուղարկել հայտ","Մուտք","Գրանցվել","Հաշիվների համակարգը պատրաստվում է","Հայտ"],
     ru: ["Оставить заявку","Войти","Регистрация","Личный кабинет скоро появится","Заявка"],
