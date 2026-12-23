@@ -145,6 +145,19 @@
     searchInput.addEventListener("input", function() {
       searchSubmit.hidden = !searchInput.value.trim();
     });
+    function closeSearch() {
+      if (!searchForm.classList.contains("is-open")) return;
+      searchForm.classList.remove("is-open");
+      searchToggle.setAttribute("aria-expanded", "false");
+      searchInput.value = "";
+      searchSubmit.hidden = true;
+    }
+    document.addEventListener("click", function(event) {
+      if (!searchForm.contains(event.target)) closeSearch();
+    });
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "Escape") closeSearch();
+    });
     const mobileSearch = window.matchMedia("(max-width: 760px)");
     function placeSearchControl() {
       if (mobileSearch.matches) searchHeaderRight.insertBefore(searchForm, searchMenuToggle);
