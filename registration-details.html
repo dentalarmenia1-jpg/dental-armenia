@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Dental Armenia-ում պացիենտի հայտ ուղարկելու և ատամնաբույժ գրանցելու մանրամասն քայլերը։">
+<title>Գրանցման մանրամասներ | Dental Armenia</title>
+<link rel="canonical" href="https://dentalarmenia.com/registration-details.html">
+<link rel="icon" href="/logo.webp">
+<style>
+:root{--cream:#F5F0E6;--paper:#fffdf8;--ink:#493d30;--muted:#75695c;--gold:#9a7847;--line:#e5dac8}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.75 "Noto Sans Armenian",Arial,sans-serif}
+header{background:var(--cream);border-bottom:1px solid var(--line)}
+.wrap{width:min(900px,calc(100% - 36px));margin:auto}
+.head{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--ink);text-decoration:none}
+.brand img{width:48px;height:48px;object-fit:contain}
+.languages{display:flex;gap:8px}
+.languages button{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:7px 10px;cursor:pointer;color:var(--ink)}
+.languages button[aria-pressed=true]{background:#e9ddc9;border-color:var(--gold);font-weight:800}
+main{padding:48px 0 64px}
+.panel{padding:clamp(24px,5vw,44px);border:1px solid var(--line);border-radius:22px;background:var(--paper);box-shadow:0 12px 34px rgba(73,61,48,.07)}
+.eyebrow{color:var(--gold);font-size:13px;font-weight:800}
+h1{font-size:clamp(27px,5vw,40px);line-height:1.25;margin:8px 0 18px}
+.lead{font-size:17px;color:var(--muted);margin:0 0 26px}
+ul{padding:0;list-style:none;display:grid;gap:13px;margin:0 0 26px}
+li{position:relative;padding-left:28px}
+li:before{content:"✓";position:absolute;left:0;top:0;color:var(--gold);font-weight:900}
+.note{padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--cream);color:var(--ink);font-weight:600}
+.actions{margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 20px;border-radius:11px;background:#8b6d42;color:#fff;text-decoration:none;font-weight:800}
+.btn:hover{background:#735733}
+@media(max-width:560px){.head{padding:10px 0}.brand{font-size:14px}.brand img{width:40px;height:40px}.languages{gap:4px}.languages button{padding:6px 7px;font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap head">
+<a class="brand" href="/"><img src="/logo.webp" alt="Dental Armenia"><span>Dental Armenia</span></a>
+<div class="languages" aria-label="Language">
+<button type="button" data-lang="hy">Հայ</button><button type="button" data-lang="ru">Рус</button><button type="button" data-lang="en">Eng</button>
+</div>
+</div></header>
+<main><div class="wrap"><article class="panel" id="details" aria-live="polite"></article></div></main>
+<script>
+const copy={
+hy:{
+patient:{eyebrow:"ՊԱՑԻԵՆՏԻ ՀԱՅՏ",title:"Ինչպե՞ս ուղարկել պացիենտի հայտ",lead:"Ուղարկեք հայտը Dental Armenia-ին, և մենք անձամբ կկապվենք ձեզ հետ՝ հասկանալու ձեր կարիքներն ու օգնելու ընտրել համապատասխան մասնագետ։",steps:["Լրացրեք անունը, հեռախոսահամարը և քաղաքը։","Ընտրեք անհրաժեշտ ատամնաբուժական ծառայությունը և ցանկության դեպքում ավելացրեք մեկնաբանություն։","Մենք կկապվենք ձեզ հետ, կճշտենք մանրամասները և կօգնենք ընտրել համապատասխան բժիշկ կամ կլինիկա։","Ձեր համաձայնությամբ հայտը կփոխանցվի համապատասխան մասնագետին։"],note:"Մասնագետ գտնելու ծառայությունն անվճար է։ Բուժման արժեքը որոշում է ընտրված բժիշկը կամ կլինիկան։"},
+doctor:{eyebrow:"ԲԺՇԿԻ ԳՐԱՆՑՈՒՄ",title:"Ինչպե՞ս գրանցվել որպես բժիշկ",lead:"Եթե ատամնաբույժ եք կամ ներկայացնում եք կլինիկա, կարող եք հայտ ուղարկել՝ Dental Armenia-ի հետ համագործակցությունը քննարկելու համար։",steps:["Նշեք ձեր անունը, հեռախոսահամարը և քաղաքը։","Ընտրեք մասնագիտացումը և լրացրեք կլինիկայի հասցեն։","Անհրաժեշտության դեպքում նշեք աշխատավայրի կամ կլինիկայի անվանումը և հավելյալ տեղեկություն։","Մենք կկապվենք ձեզ հետ՝ քննարկելու համագործակցության, մասնագետի ներկայացման և գրանցման հաջորդ քայլերը։"],note:"Հայտի ուղարկումը դեռ չի նշանակում ավտոմատ գրանցում․ մանրամասները կհամաձայնեցվեն Dental Armenia-ի հետ կապից հետո։"},
+back:"Վերադառնալ գլխավոր էջ"
+},
+ru:{
+patient:{eyebrow:"ЗАЯВКА ПАЦИЕНТА",title:"Как отправить заявку пациента",lead:"Отправьте заявку в Dental Armenia, и мы лично свяжемся с вами, чтобы понять ваши потребности и помочь выбрать подходящего специалиста.",steps:["Укажите имя, номер телефона и город.","Выберите необходимую стоматологическую услугу и при желании добавьте комментарий.","Мы свяжемся с вами, уточним детали и поможем выбрать подходящего врача или клинику.","С вашего согласия заявка будет передана соответствующему специалисту."],note:"Помощь в поиске специалиста бесплатна. Стоимость лечения определяет выбранный врач или клиника."},
+doctor:{eyebrow:"РЕГИСТРАЦИЯ ВРАЧА",title:"Как зарегистрироваться в качестве врача",lead:"Если вы стоматолог или представляете клинику, отправьте заявку, чтобы обсудить сотрудничество с Dental Armenia.",steps:["Укажите имя, номер телефона и город.","Выберите специализацию и укажите адрес клиники.","При необходимости укажите место работы или название клиники и дополнительную информацию.","Мы свяжемся с вами, чтобы обсудить сотрудничество, представление специалиста и дальнейшие шаги регистрации."],note:"Отправка заявки не означает автоматическую регистрацию. Детали будут согласованы после связи с Dental Armenia."},
+back:"Вернуться на главную"
+},
+en:{
+patient:{eyebrow:"PATIENT REQUEST",title:"How to submit a patient request",lead:"Send your request to Dental Armenia. We will contact you personally to understand your needs and help you choose a suitable specialist.",steps:["Enter your name, phone number and city.","Choose the dental service you need and add a comment if you wish.","We will contact you, clarify the details and help you choose a suitable dentist or clinic.","With your consent, your request will be forwarded to the relevant specialist."],note:"Our help with finding a specialist is free. The selected dentist or clinic determines the treatment cost."},
+doctor:{eyebrow:"DOCTOR REGISTRATION",title:"How to register as a dentist",lead:"If you are a dentist or represent a clinic, you can submit a request to discuss cooperation with Dental Armenia.",steps:["Enter your name, phone number and city.","Choose your specialty and provide the clinic address.","If necessary, add your workplace or clinic name and any additional information.","We will contact you to discuss cooperation, presenting the specialist and the next registration steps."],note:"Submitting a request does not mean automatic registration. The details will be agreed after Dental Armenia contacts you."},
+back:"Back to homepage"
+}
+};
+const params=new URLSearchParams(location.search);
+let type=params.get("type")==="doctor"?"doctor":"patient";
+let lang=["hy","ru","en"].includes(params.get("lang"))?params.get("lang"):"hy";
+function render(){
+const t=copy[lang][type];document.documentElement.lang=lang;
+document.title=t.title+" | Dental Armenia";
+document.getElementById("details").innerHTML='<div class="eyebrow">'+t.eyebrow+'</div><h1>'+t.title+'</h1><p class="lead">'+t.lead+'</p><ul>'+t.steps.map(x=>'<li>'+x+'</li>').join("")+'</ul><div class="note">'+t.note+'</div><div class="actions"><a class="btn" href="/">'+copy[lang].back+'</a></div>';
+document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
+try{localStorage.setItem("da_language",lang)}catch(e){}
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;params.set("lang",lang);history.replaceState(null,"",location.pathname+"?"+params.toString());render()}));
+render();
+</script>
+</body>
+</html>
