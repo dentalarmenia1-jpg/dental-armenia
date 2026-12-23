@@ -2915,6 +2915,7 @@ dentistMoreFreeTitle: "Free registration",
     let currentLanguage = "hy";
 
     function setLanguage(language) {
+      window.setLanguage = setLanguage;
       if (!translations[language]) return;
 
       currentLanguage = language;
