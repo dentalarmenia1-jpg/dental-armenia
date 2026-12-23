@@ -1,7 +1,17 @@
 (() => {
   "use strict";
   if (document.getElementById("da-utility-bar")) return;
-  const lang = (document.documentElement.lang || "hy").toLowerCase().startsWith("ru") ? "ru" : (document.documentElement.lang || "").toLowerCase().startsWith("en") ? "en" : "hy";
+  const params = new URLSearchParams(location.search);
+  const requestedLang = params.get("lang");
+  const isHome = location.pathname === "/" || location.pathname === "/index.html";
+  if (isHome && ["hy", "ru", "en"].includes(requestedLang) && typeof window.setLanguage === "function") {
+    window.setLanguage(requestedLang);
+    params.delete("lang");
+    const query = params.toString();
+    history.replaceState({}, document.title, location.pathname + (query ? "?" + query : "") + location.hash);
+  }
+  const lang = isHome && ["hy", "ru", "en"].includes(requestedLang) ? requestedLang :
+    ((document.documentElement.lang || "hy").toLowerCase().startsWith("ru") ? "ru" : (document.documentElement.lang || "").toLowerCase().startsWith("en") ? "en" : "hy");
   const labels = {
     hy: ["Ուղարկել հայտ","Մուտք գործել","Գրանցվել","Հաշիվների համակարգը պատրաստվում է"],
     ru: ["Оставить заявку","Войти","Регистрация","Личный кабинет скоро появится"],
