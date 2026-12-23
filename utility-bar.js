@@ -96,6 +96,56 @@
   document.head.appendChild(style);
   document.body.insertBefore(bar, document.body.firstChild);
 
+  // Compact site search: desktop before the first navigation link,
+  // mobile immediately before the hamburger menu button.
+  const siteHeaderForSearch = document.querySelector(".site-header");
+  const searchNav = siteHeaderForSearch && siteHeaderForSearch.querySelector(".main-nav");
+  const searchMenuToggle = siteHeaderForSearch && siteHeaderForSearch.querySelector(".menu-toggle");
+  const searchHeaderRight = siteHeaderForSearch && siteHeaderForSearch.querySelector(".header-right");
+  if (siteHeaderForSearch && searchNav && searchMenuToggle && searchHeaderRight) {
+    const searchText = {
+      hy: { label: "Որոնում", placeholder: "Ի՞նչ եք փնտրում…", submit: "Որոնել" },
+      ru: { label: "Поиск", placeholder: "Что вы ищете…", submit: "Найти" },
+      en: { label: "Search", placeholder: "What are you looking for…", submit: "Search" }
+    }[lang];
+    const searchForm = document.createElement("form");
+    searchForm.className = "da-site-search";
+    searchForm.setAttribute("role", "search");
+    searchForm.innerHTML =
+      '<button class="da-search-toggle" type="button" aria-label="' + searchText.label + '" aria-expanded="false" title="' + searchText.label + '">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"></circle><path d="m16 16 5 5"></path></svg>' +
+      '</button>' +
+      '<input class="da-search-input" type="search" name="q" placeholder="' + searchText.placeholder + '" aria-label="' + searchText.placeholder + '" autocomplete="off">' +
+      '<button class="da-search-submit" type="submit">' + searchText.submit + '</button>';
+    const searchToggle = searchForm.querySelector(".da-search-toggle");
+    const searchInput = searchForm.querySelector(".da-search-input");
+    const searchSubmit = searchForm.querySelector(".da-search-submit");
+    searchForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+      const term = searchInput.value.trim();
+      if (!term) { searchInput.focus(); return; }
+      const url = "https://www.google.com/search?q=" + encodeURIComponent("site:dentalarmenia.com " + term);
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+    searchToggle.addEventListener("click", function() {
+      const isOpen = searchForm.classList.toggle("is-open");
+      searchToggle.setAttribute("aria-expanded", String(isOpen));
+      if (isOpen) searchInput.focus();
+      else { searchInput.value = ""; searchSubmit.hidden = true; }
+    });
+    searchInput.addEventListener("input", function() {
+      searchSubmit.hidden = !searchInput.value.trim();
+    });
+    const mobileSearch = window.matchMedia("(max-width: 760px)");
+    function placeSearchControl() {
+      if (mobileSearch.matches) searchHeaderRight.insertBefore(searchForm, searchMenuToggle);
+      else searchNav.insertBefore(searchForm, searchNav.firstChild);
+    }
+    placeSearchControl();
+    if (mobileSearch.addEventListener) mobileSearch.addEventListener("change", placeSearchControl);
+    else mobileSearch.addListener(placeSearchControl);
+  }
+
   // Reuse the homepage hero photograph beneath the shared oval header on inner pages.
   // The homepage already has its full hero section, so do not add a duplicate there.
   const isHomepage = location.pathname === "/" || location.pathname === "/index.html";
