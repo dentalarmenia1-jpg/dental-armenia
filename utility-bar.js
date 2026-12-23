@@ -19,7 +19,7 @@
   }[lang];
   function languageUrl(target) {
     let path = location.pathname;
-    if (path === "/" || path === "/index.html") return target === "hy" ? "/" : "/?lang=" + target;
+    if (path === "/" || path === "/index.html") return "/?lang=" + target;
     const blog = path.match(/^\/blog\/(ru\/|en\/)?(.*)$/);
     if (blog) return target === "hy" ? "/blog/" + blog[2] : "/blog/" + target + "/" + blog[2];
     path = path.replace(/-(ru|en)(\.html)?$/, "$2");
