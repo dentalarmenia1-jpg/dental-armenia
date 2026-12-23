@@ -484,51 +484,84 @@
       font-weight: 600;
     }
 
-    /* TRUST STRIP */
+    /* HOW TO REGISTER */
 
-    .trust-strip {
-      position: relative;
-      z-index: 2;
-      margin-top: -25px;
+    .register-section {
+      padding-top: 66px;
+      background: #F5F0E6;
+      border-bottom: 1px solid var(--border);
     }
 
-    .trust-grid {
+    .register-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
     }
 
-    .trust-item {
+    .register-card {
       display: flex;
-      align-items: center;
-      gap: 13px;
-      min-height: 88px;
-      padding: 18px;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      background: var(--surface);
+      flex-direction: column;
+      padding: 30px;
+      border: 1px solid rgba(23, 61, 45, 0.18);
+      border-radius: 22px;
+      background: #fffdf8;
       box-shadow: var(--shadow);
     }
 
-    .trust-icon {
+    .register-card-icon {
       display: grid;
-      width: 45px;
-      height: 45px;
-      flex: 0 0 45px;
+      width: 54px;
+      height: 54px;
+      margin-bottom: 18px;
       place-items: center;
-      border-radius: 13px;
-      background: var(--primary-light);
-      font-size: 23px;
+      border-radius: 16px;
+      background: #eee4d2;
+      font-size: 28px;
     }
 
-    .trust-item strong {
-      display: block;
+    .register-card h3 {
+      margin: 0 0 12px;
+      font-size: 23px;
+      line-height: 1.3;
+    }
+
+    .register-card > p {
+      margin: 0 0 18px;
+      color: var(--muted);
       font-size: 14px;
     }
 
-    .trust-item small {
-      display: block;
-      margin-top: 3px;
+    .register-card ul {
+      display: grid;
+      gap: 10px;
+      margin: 0 0 24px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .register-card li {
+      position: relative;
+      padding-left: 25px;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .register-card li::before {
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      content: "✓";
+      font-weight: 800;
+    }
+
+    .register-card .btn {
+      width: 100%;
+      margin-top: auto;
+    }
+
+    .register-card-note {
+      margin: -8px 0 20px;
       color: var(--muted);
       font-size: 12px;
     }
@@ -1120,24 +1153,17 @@
         font-size: 16px;
       }
 
-      .trust-strip {
-        margin-top: -20px;
+      .register-section {
+        padding-top: 52px;
       }
 
-      .trust-grid {
+      .register-grid {
         grid-template-columns: 1fr;
-        gap: 10px;
+        gap: 16px;
       }
 
-      .trust-item {
-        min-height: 74px;
-        padding: 13px;
-      }
-
-      .trust-icon {
-        width: 40px;
-        height: 40px;
-        flex-basis: 40px;
+      .register-card {
+        padding: 23px;
       }
 
       .services-section {
@@ -1502,36 +1528,46 @@ body.modal-open .sticky-contact { display: none; }
       </div>
     </section>
 
-    <!-- TRUST STRIP -->
-    <div class="container trust-strip">
-      <div class="trust-grid">
-
-        <div class="trust-item">
-          <div class="trust-icon">🦷</div>
-          <div>
-            <strong data-i18n="trust1Title">Տարբեր ծառայություններ</strong>
-            <small data-i18n="trust1Text">Ընտրեք ձեզ անհրաժեշտ ուղղությունը</small>
-          </div>
+    <!-- HOW TO REGISTER -->
+    <section class="section register-section" id="registration">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow" data-i18n="registerEyebrow">Գրանցում</span>
+          <h2 data-i18n="registerTitle">Ինչպե՞ս գրանցվել</h2>
+          <p data-i18n="registerIntro">Ընտրեք ձեզ համապատասխան տարբերակը՝ պացիենտի հայտ ուղարկելու կամ որպես բժիշկ գրանցվելու համար։</p>
         </div>
 
-        <div class="trust-item">
-          <div class="trust-icon">📍</div>
-          <div>
-            <strong data-i18n="trust2Title">Հայաստան</strong>
-            <small data-i18n="trust2Text">Սկսում ենք Երևանից</small>
-          </div>
-        </div>
+        <div class="register-grid">
+          <article class="register-card">
+            <div class="register-card-icon" aria-hidden="true">🦷</div>
+            <h3 data-i18n="patientRegisterTitle">Պացիենտի հայտ</h3>
+            <p data-i18n="patientRegisterIntro">Ուղարկեք հայտը Dental Armenia-ին, և մենք անձամբ կկապվենք ձեզ հետ՝ հասկանալու ձեր կարիքներն ու օգնելու ընտրել համապատասխան մասնագետ։</p>
+            <ul>
+              <li data-i18n="patientRegisterStep1">Լրացրեք անունը, հեռախոսահամարը և քաղաքը։</li>
+              <li data-i18n="patientRegisterStep2">Ընտրեք անհրաժեշտ ատամնաբուժական ծառայությունը և ցանկության դեպքում ավելացրեք մեկնաբանություն։</li>
+              <li data-i18n="patientRegisterStep3">Մենք կկապվենք ձեզ հետ, կճշտենք մանրամասները և կօգնենք ընտրել համապատասխան բժիշկ կամ կլինիկա։</li>
+              <li data-i18n="patientRegisterStep4">Ձեր համաձայնությամբ հայտը կփոխանցվի համապատասխան մասնագետին։</li>
+            </ul>
+            <p class="register-card-note" data-i18n="patientRegisterNote">Մասնագետ գտնելու ծառայությունն անվճար է։ Բուժման արժեքը որոշում է ընտրված բժիշկը կամ կլինիկան։</p>
+            <button class="btn btn-primary" type="button" onclick="openPatientRequest()" data-i18n="patientRegisterButton">Ուղարկել պացիենտի հայտ</button>
+          </article>
 
-        <div class="trust-item">
-          <div class="trust-icon">💬</div>
-          <div>
-            <strong data-i18n="trust3Title">Անմիջական կապ</strong>
-            <small data-i18n="trust3Text">Ուղարկեք ձեր հարցումը մեզ</small>
-          </div>
+          <article class="register-card">
+            <div class="register-card-icon" aria-hidden="true">👨‍⚕️</div>
+            <h3 data-i18n="doctorRegisterTitle">Բժշկի գրանցում</h3>
+            <p data-i18n="doctorRegisterIntro">Եթե ատամնաբույժ եք կամ ներկայացնում եք կլինիկա, կարող եք հայտ ուղարկել՝ Dental Armenia-ի հետ համագործակցությունը քննարկելու համար։</p>
+            <ul>
+              <li data-i18n="doctorRegisterStep1">Նշեք ձեր անունը, հեռախոսահամարը և քաղաքը։</li>
+              <li data-i18n="doctorRegisterStep2">Ընտրեք մասնագիտացումը և լրացրեք կլինիկայի հասցեն։</li>
+              <li data-i18n="doctorRegisterStep3">Անհրաժեշտության դեպքում նշեք աշխատավայրի կամ կլինիկայի անվանումը և հավելյալ տեղեկություն։</li>
+              <li data-i18n="doctorRegisterStep4">Մենք կկապվենք ձեզ հետ՝ քննարկելու համագործակցության, մասնագետի ներկայացման և գրանցման հաջորդ քայլերը։</li>
+            </ul>
+            <p class="register-card-note" data-i18n="doctorRegisterNote">Հայտի ուղարկումը դեռ չի նշանակում ավտոմատ գրանցում․ մանրամասները կհամաձայնեցվեն Dental Armenia-ի հետ կապից հետո։</p>
+            <button class="btn btn-primary" type="button" onclick="openDoctorRegistration()" data-i18n="doctorRegisterButton">Գրանցվել որպես բժիշկ</button>
+          </article>
         </div>
-
       </div>
-    </div>
+    </section>
 
     <!-- SERVICES -->
     <section class="section services-section" id="services">
@@ -2403,12 +2439,25 @@ partnersNext: "Հաջորդը",
         heroPatientButton: "Թողնել հայտ",
         heroServicesButton: "Տեսնել ծառայությունները",
 
-        trust1Title: "Տարբեր ծառայություններ",
-        trust1Text: "Ընտրեք ձեզ անհրաժեշտ ուղղությունը",
-        trust2Title: "Հայաստան",
-        trust2Text: "Հարթակը նախատեսված է Հայաստանի համար․ ներկայում գործընկեր մասնագետներ ունենք Երևանում",
-        trust3Title: "Անմիջական կապ",
-        trust3Text: "Ուղարկեք ձեր հարցումը մեզ",
+        registerEyebrow: "Գրանցում",
+        registerTitle: "Ինչպե՞ս գրանցվել",
+        registerIntro: "Ընտրեք ձեզ համապատասխան տարբերակը՝ պացիենտի հայտ ուղարկելու կամ որպես բժիշկ գրանցվելու համար։",
+        patientRegisterTitle: "Պացիենտի հայտ",
+        patientRegisterIntro: "Ուղարկեք հայտը Dental Armenia-ին, և մենք անձամբ կկապվենք ձեզ հետ՝ հասկանալու ձեր կարիքներն ու օգնելու ընտրել համապատասխան մասնագետ։",
+        patientRegisterStep1: "Լրացրեք անունը, հեռախոսահամարը և քաղաքը։",
+        patientRegisterStep2: "Ընտրեք անհրաժեշտ ատամնաբուժական ծառայությունը և ցանկության դեպքում ավելացրեք մեկնաբանություն։",
+        patientRegisterStep3: "Մենք կկապվենք ձեզ հետ, կճշտենք մանրամասները և կօգնենք ընտրել համապատասխան բժիշկ կամ կլինիկա։",
+        patientRegisterStep4: "Ձեր համաձայնությամբ հայտը կփոխանցվի համապատասխան մասնագետին։",
+        patientRegisterNote: "Մասնագետ գտնելու ծառայությունն անվճար է։ Բուժման արժեքը որոշում է ընտրված բժիշկը կամ կլինիկան։",
+        patientRegisterButton: "Ուղարկել պացիենտի հայտ",
+        doctorRegisterTitle: "Բժշկի գրանցում",
+        doctorRegisterIntro: "Եթե ատամնաբույժ եք կամ ներկայացնում եք կլինիկա, կարող եք հայտ ուղարկել՝ Dental Armenia-ի հետ համագործակցությունը քննարկելու համար։",
+        doctorRegisterStep1: "Նշեք ձեր անունը, հեռախոսահամարը և քաղաքը։",
+        doctorRegisterStep2: "Ընտրեք մասնագիտացումը և լրացրեք կլինիկայի հասցեն։",
+        doctorRegisterStep3: "Անհրաժեշտության դեպքում նշեք աշխատավայրի կամ կլինիկայի անվանումը և հավելյալ տեղեկություն։",
+        doctorRegisterStep4: "Մենք կկապվենք ձեզ հետ՝ քննարկելու համագործակցության, մասնագետի ներկայացման և գրանցման հաջորդ քայլերը։",
+        doctorRegisterNote: "Հայտի ուղարկումը դեռ չի նշանակում ավտոմատ գրանցում․ մանրամասները կհամաձայնեցվեն Dental Armenia-ի հետ կապից հետո։",
+        doctorRegisterButton: "Գրանցվել որպես բժիշկ",
 
         servicesEyebrow: "Ծառայություններ",
         servicesTitle: "Ինչպիսի՞ ատամնաբուժական ծառայություն է ձեզ պետք",
@@ -2602,12 +2651,25 @@ partnersNext: "Вперёд",
         heroPatientButton: "Оставить заявку",
         heroServicesButton: "Посмотреть услуги",
 
-        trust1Title: "Разные услуги",
-        trust1Text: "Выберите нужное направление",
-        trust2Title: "Армения",
-        trust2Text: "Платформа ориентирована на всю Армению; сейчас наши партнёры работают в Ереване",
-        trust3Title: "Прямая связь",
-        trust3Text: "Отправьте нам запрос",
+        registerEyebrow: "Регистрация",
+        registerTitle: "Как зарегистрироваться",
+        registerIntro: "Выберите подходящий вариант: отправить заявку как пациент или зарегистрироваться как врач.",
+        patientRegisterTitle: "Заявка пациента",
+        patientRegisterIntro: "Отправьте заявку в Dental Armenia. Мы лично свяжемся с вами, уточним ваши потребности и поможем выбрать подходящего специалиста.",
+        patientRegisterStep1: "Укажите имя, номер телефона и город.",
+        patientRegisterStep2: "Выберите нужную стоматологическую услугу и при желании добавьте комментарий.",
+        patientRegisterStep3: "Мы свяжемся с вами, уточним детали и поможем выбрать подходящего врача или клинику.",
+        patientRegisterStep4: "С вашего согласия заявка будет передана подходящему специалисту.",
+        patientRegisterNote: "Помощь в поиске специалиста предоставляется бесплатно. Стоимость лечения определяет выбранный врач или клиника.",
+        patientRegisterButton: "Отправить заявку пациента",
+        doctorRegisterTitle: "Регистрация врача",
+        doctorRegisterIntro: "Если вы стоматолог или представляете клинику, отправьте заявку, чтобы обсудить сотрудничество с Dental Armenia.",
+        doctorRegisterStep1: "Укажите имя, номер телефона и город.",
+        doctorRegisterStep2: "Выберите специализацию и укажите адрес клиники.",
+        doctorRegisterStep3: "При необходимости добавьте название места работы или клиники и дополнительную информацию.",
+        doctorRegisterStep4: "Мы свяжемся с вами, чтобы обсудить сотрудничество, представление специалиста и дальнейшие шаги регистрации.",
+        doctorRegisterNote: "Отправка заявки не означает автоматическую регистрацию: детали согласуются после связи с Dental Armenia.",
+        doctorRegisterButton: "Зарегистрироваться как врач",
 
         servicesEyebrow: "Услуги",
         servicesTitle: "Какая стоматологическая услуга вам нужна?",
@@ -2803,12 +2865,25 @@ partnersNext: "Next",
         heroPatientButton: "Leave a request",
         heroServicesButton: "Explore services",
 
-        trust1Title: "Different services",
-        trust1Text: "Choose the service you need",
-        trust2Title: "Armenia",
-        trust2Text: "The platform serves Armenia; our current partner specialists are based in Yerevan",
-        trust3Title: "Direct contact",
-        trust3Text: "Send us your request",
+        registerEyebrow: "Registration",
+        registerTitle: "How to register",
+        registerIntro: "Choose the option that applies to you: submit a patient request or register as a dentist.",
+        patientRegisterTitle: "Patient request",
+        patientRegisterIntro: "Send a request to Dental Armenia. We will contact you personally, understand your needs and help you choose a suitable specialist.",
+        patientRegisterStep1: "Enter your name, phone number and city.",
+        patientRegisterStep2: "Choose the dental service you need and add a comment if necessary.",
+        patientRegisterStep3: "We will contact you, clarify the details and help you choose a suitable dentist or clinic.",
+        patientRegisterStep4: "With your consent, your request will be forwarded to the relevant specialist.",
+        patientRegisterNote: "Our dentist-finding assistance is free. Treatment costs are set by the selected dentist or clinic.",
+        patientRegisterButton: "Submit a patient request",
+        doctorRegisterTitle: "Dentist registration",
+        doctorRegisterIntro: "If you are a dentist or represent a clinic, submit a request to discuss cooperation with Dental Armenia.",
+        doctorRegisterStep1: "Enter your name, phone number and city.",
+        doctorRegisterStep2: "Choose your specialty and provide the clinic address.",
+        doctorRegisterStep3: "Optionally add your workplace or clinic name and any additional information.",
+        doctorRegisterStep4: "We will contact you to discuss cooperation, your professional profile and the next registration steps.",
+        doctorRegisterNote: "Submitting the form does not mean automatic registration; details will be agreed after Dental Armenia contacts you.",
+        doctorRegisterButton: "Register as a dentist",
 
         servicesEyebrow: "Services",
         servicesTitle: "What dental service do you need?",
