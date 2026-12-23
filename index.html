@@ -507,6 +507,17 @@
       box-shadow: var(--shadow);
     }
 
+    .register-card-compact {
+      min-height: 205px;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .register-more-button {
+      margin-top: 12px;
+      min-width: 170px;
+    }
+
     .register-card-icon {
       display: grid;
       width: 54px;
@@ -1534,32 +1545,16 @@ body.modal-open .sticky-contact { display: none; }
         </div>
 
         <div class="register-grid">
-          <article class="register-card">
+          <article class="register-card register-card-compact">
             <div class="register-card-icon" aria-hidden="true">🦷</div>
             <h3 data-i18n="patientRegisterTitle">Պացիենտի հայտ</h3>
-            <p data-i18n="patientRegisterIntro">Ուղարկեք հայտը Dental Armenia-ին, և մենք անձամբ կկապվենք ձեզ հետ՝ հասկանալու ձեր կարիքներն ու օգնելու ընտրել համապատասխան մասնագետ։</p>
-            <ul>
-              <li data-i18n="patientRegisterStep1">Լրացրեք անունը, հեռախոսահամարը և քաղաքը։</li>
-              <li data-i18n="patientRegisterStep2">Ընտրեք անհրաժեշտ ատամնաբուժական ծառայությունը և ցանկության դեպքում ավելացրեք մեկնաբանություն։</li>
-              <li data-i18n="patientRegisterStep3">Մենք կկապվենք ձեզ հետ, կճշտենք մանրամասները և կօգնենք ընտրել համապատասխան բժիշկ կամ կլինիկա։</li>
-              <li data-i18n="patientRegisterStep4">Ձեր համաձայնությամբ հայտը կփոխանցվի համապատասխան մասնագետին։</li>
-            </ul>
-            <p class="register-card-note" data-i18n="patientRegisterNote">Մասնագետ գտնելու ծառայությունն անվճար է։ Բուժման արժեքը որոշում է ընտրված բժիշկը կամ կլինիկան։</p>
-            <button class="btn btn-primary" type="button" onclick="openPatientRequest()" data-i18n="patientRegisterButton">Ուղարկել պացիենտի հայտ</button>
+            <button class="btn btn-primary register-more-button" type="button" onclick="openRegistrationDetails('patient')" data-register-more>Իմանալ ավելին</button>
           </article>
 
-          <article class="register-card">
+          <article class="register-card register-card-compact">
             <div class="register-card-icon" aria-hidden="true">👨‍⚕️</div>
             <h3 data-i18n="doctorRegisterTitle">Բժշկի գրանցում</h3>
-            <p data-i18n="doctorRegisterIntro">Եթե ատամնաբույժ եք կամ ներկայացնում եք կլինիկա, կարող եք հայտ ուղարկել՝ Dental Armenia-ի հետ համագործակցությունը քննարկելու համար։</p>
-            <ul>
-              <li data-i18n="doctorRegisterStep1">Նշեք ձեր անունը, հեռախոսահամարը և քաղաքը։</li>
-              <li data-i18n="doctorRegisterStep2">Ընտրեք մասնագիտացումը և լրացրեք կլինիկայի հասցեն։</li>
-              <li data-i18n="doctorRegisterStep3">Անհրաժեշտության դեպքում նշեք աշխատավայրի կամ կլինիկայի անվանումը և հավելյալ տեղեկություն։</li>
-              <li data-i18n="doctorRegisterStep4">Մենք կկապվենք ձեզ հետ՝ քննարկելու համագործակցության, մասնագետի ներկայացման և գրանցման հաջորդ քայլերը։</li>
-            </ul>
-            <p class="register-card-note" data-i18n="doctorRegisterNote">Հայտի ուղարկումը դեռ չի նշանակում ավտոմատ գրանցում․ մանրամասները կհամաձայնեցվեն Dental Armenia-ի հետ կապից հետո։</p>
-            <button class="btn btn-primary" type="button" onclick="openDoctorRegistration()" data-i18n="doctorRegisterButton">Գրանցվել որպես բժիշկ</button>
+            <button class="btn btn-primary register-more-button" type="button" onclick="openRegistrationDetails('doctor')" data-register-more>Իմանալ ավելին</button>
           </article>
         </div>
       </div>
@@ -3127,6 +3122,10 @@ dentistMoreFreeTitle: "Free registration",
       if (language !== "hy") window.__heroTouched = true;
       document.documentElement.lang = language;
       document.title = translations[language].pageTitle;
+      const registerMoreLabels = { hy: "Իմանալ ավելին", ru: "Подробнее", en: "Learn more" };
+      document.querySelectorAll("[data-register-more]").forEach(button => {
+        button.textContent = registerMoreLabels[language] || registerMoreLabels.hy;
+      });
         const blogLinks = {
   hy: "/blog/",
   ru: "/blog/ru/",
@@ -3846,5 +3845,14 @@ function toggleAboutCard(cardId) {
 <script src="chat-config.js" defer></script>
 <script src="chat-widget.js" defer></script>
 
+<script>
+window.openRegistrationDetails = function(type) {
+  let language = "hy";
+  try { language = localStorage.getItem("da_language") || "hy"; } catch (e) {}
+  if (!["hy", "ru", "en"].includes(language)) language = "hy";
+  if (!["patient", "doctor"].includes(type)) type = "patient";
+  window.location.href = "/registration-details.html?type=" + type + "&lang=" + language;
+};
+</script>
 </body>
 </html>
