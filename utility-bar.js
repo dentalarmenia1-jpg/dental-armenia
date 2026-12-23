@@ -71,7 +71,7 @@
     'body{padding-top:42px!important}.site-header{top:42px!important}body>header:not(#da-utility-bar){top:42px!important}',
     '.site-header{background:#f5f0e6!important;border-bottom-color:rgba(23,61,45,.16)!important;box-shadow:0 2px 10px rgba(23,61,45,.08)!important}',
     '.site-header .brand-name,.site-header .main-nav a,.site-header .menu-toggle{color:#173d2d!important}',
-    '.site-header .brand-subtitle{color:#526b5d!important}',
+    '.site-header .brand-subtitle{display:none!important}',
     '.site-header .main-nav a:hover{color:#8a6b3f!important}',
     '.site-header .menu-toggle{background:rgba(23,61,45,.06)!important;border-color:rgba(23,61,45,.22)!important}',
     '@media(max-width:760px){html body header.site-header,html body .site-header{background:#fff8ec!important;background-color:#fff8ec!important;color:#173d2d!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom:1px solid rgba(23,61,45,.18)!important}html body header.site-header .brand-name,html body header.site-header .main-nav a,html body header.site-header .menu-toggle{color:#173d2d!important}html body header.site-header .brand-subtitle{color:#526b5d!important}}',
