@@ -94,4 +94,22 @@
   style.textContent = css;
   document.head.appendChild(style);
   document.body.insertBefore(bar, document.body.firstChild);
+
+  // Reuse the homepage hero photograph beneath the shared oval header on inner pages.
+  // The homepage already has its full hero section, so do not add a duplicate there.
+  const isHomepage = location.pathname === "/" || location.pathname === "/index.html";
+  const siteHeader = document.querySelector(".site-header");
+  if (!isHomepage && siteHeader && !document.getElementById("da-shared-hero-image")) {
+    const heroImage = document.createElement("div");
+    heroImage.id = "da-shared-hero-image";
+    heroImage.setAttribute("role", "img");
+    heroImage.setAttribute("aria-label", "Dental Armenia");
+    siteHeader.insertAdjacentElement("afterend", heroImage);
+    const heroStyle = document.createElement("style");
+    heroStyle.id = "da-shared-hero-image-style";
+    heroStyle.textContent =
+      '#da-shared-hero-image{width:100%;height:270px;background-image:url("/hero.webp");background-position:center;background-size:cover;background-repeat:no-repeat;margin:0;}' +
+      '@media(max-width:760px){#da-shared-hero-image{height:190px;background-image:url("/dental-armenia-hero-mobile.webp");background-position:center;background-size:cover;}}';
+    document.head.appendChild(heroStyle);
+  }
 })();
