@@ -13,7 +13,7 @@
   const lang = isHome && ["hy", "ru", "en"].includes(requestedLang) ? requestedLang :
     ((document.documentElement.lang || "hy").toLowerCase().startsWith("ru") ? "ru" : (document.documentElement.lang || "").toLowerCase().startsWith("en") ? "en" : "hy");
   const labels = {
-    hy: ["Ուղարկել հայտ","Մուտք գործել","Գրանցվել","Հաշիվների համակարգը պատրաստվում է","Հայտ"],
+    hy: ["Ուղարկել հայտ","Մուտք","Գրանցվել","Հաշիվների համակարգը պատրաստվում է","Հայտ"],
     ru: ["Оставить заявку","Войти","Регистрация","Личный кабинет скоро появится","Заявка"],
     en: ["Send a request","Log in","Sign up","Member accounts are coming soon","Request"]
   }[lang];
