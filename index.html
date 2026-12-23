@@ -346,6 +346,30 @@
       padding: 80px 0;
     }
 
+    .hero-content .hero-label,
+    .hero-content h1,
+    .hero-content .hero-free,
+    .hero-content > p[data-i18n="heroText"] {
+      transition: opacity 220ms ease, transform 220ms ease;
+    }
+
+    .hero-content.is-changing .hero-label,
+    .hero-content.is-changing h1,
+    .hero-content.is-changing .hero-free,
+    .hero-content.is-changing > p[data-i18n="heroText"] {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-content .hero-label,
+      .hero-content h1,
+      .hero-content .hero-free,
+      .hero-content > p[data-i18n="heroText"] {
+        transition: none;
+      }
+    }
+
     .hero-label {
       position: relative;
       top: 30px;
@@ -2923,6 +2947,56 @@ dentistMoreFreeTitle: "Free registration",
       }
     };  
 
+    const heroSlides = {
+      hy: [
+        { label: "🦷 Ձեր ժպիտը կարևոր է", title: "Ինչպե՞ս գտնել ատամնաբույժ։", free: "✓ Ատամնաբույժ գտնել Հայաստանում՝ անվճար", text: "Ուղարկեք հայտ Dental Armenia-ին․ մենք կկապվենք Ձեզ հետ և կօգնենք ընտրել Ձեր կարիքներին համապատասխան ատամնաբույժ կամ կլինիկա։" },
+        { label: "🦷 Ճիշտ ընտրություն՝ վստահությամբ", title: "Գտեք Ձեզ համապատասխան մասնագետին։", free: "✓ Ընտրություն՝ ըստ Ձեր կարիքների", text: "Ներկայացրեք, թե ինչպիսի ատամնաբուժական ծառայության կարիք ունեք։ Մենք կօգնենք կողմնորոշվել և ընտրել համապատասխան մասնագետի կամ կլինիկայի։" },
+        { label: "🦷 Մենք կօգնենք Ձեզ", title: "Ատամնաբույժ գտնելը կարող է լինել հեշտ։", free: "✓ Հայտը լրացնելն անվճար է", text: "Ուղարկեք հայտը, սպասեք մեր զանգին և ստացեք աջակցություն՝ Հայաստանում համապատասխան ատամնաբույժ կամ կլինիկա ընտրելու հարցում։" }
+      ],
+      ru: [
+        { label: "🦷 Ваша улыбка важна", title: "Как найти стоматолога?", free: "✓ Поиск стоматолога в Армении — бесплатно", text: "Отправьте заявку в Dental Armenia. Мы свяжемся с вами и поможем выбрать стоматолога или клинику с учётом ваших потребностей." },
+        { label: "🦷 Правильный выбор с уверенностью", title: "Найдите подходящего специалиста.", free: "✓ Подбор с учётом ваших потребностей", text: "Расскажите, какая стоматологическая услуга вам нужна. Мы поможем сориентироваться и выбрать подходящего специалиста или клинику." },
+        { label: "🦷 Мы поможем вам", title: "Найти стоматолога может быть просто.", free: "✓ Отправка заявки бесплатна", text: "Отправьте заявку, дождитесь нашего звонка и получите помощь в выборе подходящего стоматолога или клиники в Армении." }
+      ],
+      en: [
+        { label: "🦷 Your smile matters", title: "How can you find a dentist?", free: "✓ Finding a dentist in Armenia is free", text: "Send a request to Dental Armenia. We will contact you and help you choose a dentist or clinic suited to your needs." },
+        { label: "🦷 The right choice, with confidence", title: "Find a specialist who suits your needs.", free: "✓ Recommendations based on your needs", text: "Tell us which dental service you need. We will help you explore the options and choose a suitable dentist or clinic." },
+        { label: "🦷 We are here to help", title: "Finding a dentist can be simple.", free: "✓ Submitting a request is free", text: "Send your request, wait for our call, and get help choosing a suitable dentist or clinic in Armenia." }
+      ]
+    };
+
+    let currentHeroSlide = 0;
+    let heroSlideTimer = null;
+    let heroSlidePaused = false;
+
+    function renderHeroSlide(index) {
+      const slides = heroSlides[currentLanguage] || heroSlides.hy;
+      const slide = slides[index % slides.length];
+      const content = document.querySelector(".hero-content");
+      if (!content) return;
+      const label = content.querySelector(".hero-label");
+      const title = content.querySelector("h1[data-i18n='heroTitle']");
+      const free = content.querySelector(".hero-free");
+      const paragraph = content.querySelector("p[data-i18n='heroText']");
+      content.classList.add("is-changing");
+      window.setTimeout(() => {
+        if (label) label.textContent = slide.label;
+        if (title) title.textContent = slide.title;
+        if (free) free.textContent = slide.free;
+        if (paragraph) paragraph.textContent = slide.text;
+        content.classList.remove("is-changing");
+      }, 220);
+    }
+
+    function startHeroSlideTimer() {
+      if (heroSlideTimer) window.clearInterval(heroSlideTimer);
+      heroSlideTimer = window.setInterval(() => {
+        if (heroSlidePaused || document.hidden) return;
+        currentHeroSlide = (currentHeroSlide + 1) % 3;
+        renderHeroSlide(currentHeroSlide);
+      }, 5500);
+    }
+
     let currentLanguage = "hy";
 
     function setLanguage(language) {
@@ -3012,6 +3086,7 @@ document.querySelectorAll(".service-more").forEach((link) => {
       if (privacyFormLink) {
         privacyFormLink.href = policyPages[language];
       }
+      renderHeroSlide(currentHeroSlide);
        }
 
     document.querySelectorAll("[data-lang]").forEach((button) => {
@@ -3039,6 +3114,14 @@ document.querySelectorAll(".service-more").forEach((link) => {
     let savedLanguage = "hy";
     try { savedLanguage = localStorage.getItem("da_language") || "hy"; } catch (e) {}
     setLanguage(["hy", "ru", "en"].indexOf(savedLanguage) > -1 ? savedLanguage : "hy");
+    const heroContent = document.querySelector(".hero-content");
+    if (heroContent) {
+      heroContent.addEventListener("mouseenter", () => { heroSlidePaused = true; });
+      heroContent.addEventListener("mouseleave", () => { heroSlidePaused = false; });
+      heroContent.addEventListener("focusin", () => { heroSlidePaused = true; });
+      heroContent.addEventListener("focusout", () => { heroSlidePaused = false; });
+      startHeroSlideTimer();
+    }
 
     menuToggle.addEventListener("click", () => {
       mainNav.classList.toggle("open");
