@@ -34,7 +34,7 @@
       '<a class="da-phone" href="tel:+37455466266" aria-label="Call Dental Armenia"><span aria-hidden="true">☎</span><span>+374 55 466266</span></a>' +
       '<a class="da-request" href="/?openRequest=1&lang=' + lang + '"><span class="da-request-full">' + labels[0] + '</span><span class="da-request-short">' + labels[4] + '</span></a>' +
       '<div class="da-social" aria-label="Social media">' +
-        '<a href="https://www.facebook.com/profile.php?id=100625098190787" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8h3.4z"/></svg></a>' +
+        '<a href="https://m.facebook.com/profile.php?id=100625098190787" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8h3.4z"/></svg></a>' +
         '<a href="https://www.instagram.com/dentalarmenia/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.7" r="1.2" fill="currentColor"/></svg></a>' +
         '<a href="https://t.me/dentalarmenia_am" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg viewBox="0 0 24 24"><path fill="currentColor" d="m21.6 4.2-3.3 15.4c-.2 1.1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.7 13.1.8 11.6c-1.1-.3-1.1-1 .2-1.5L20.1 2.8c.9-.3 1.7.2 1.5 1.4z"/></svg></a>' +
       '</div>' +
@@ -53,7 +53,7 @@
     '#da-utility-bar .da-phone{display:inline-flex;align-items:center;gap:6px;font-size:13px}',
     '#da-utility-bar .da-request{display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:0 11px;border-radius:6px;background:#f4ead7;color:#173d2d;font-weight:800}',
     '#da-utility-bar .da-social,#da-utility-bar .da-languages,#da-utility-bar .da-account{display:flex;align-items:center;gap:8px}',
-    '#da-utility-bar .da-social a{display:grid;place-items:center;width:22px;height:24px;color:#fff}',
+    '#da-utility-bar .da-social a{display:grid;place-items:center;width:28px;height:28px;color:#fff;touch-action:manipulation}',
     '#da-utility-bar .da-social svg{width:17px;height:17px;display:block}',
     '#da-utility-bar .da-languages a{display:grid;place-items:center;width:25px;height:23px;border:1px solid transparent;border-radius:4px;opacity:.82}',
     '#da-utility-bar .da-languages img{display:block;width:20px;height:14px;object-fit:cover;border-radius:2px}',
@@ -63,7 +63,7 @@
     '#da-utility-bar .da-request-short{display:none}',
     'body{padding-top:42px!important}.site-header{top:42px!important}body>header:not(#da-utility-bar){top:42px!important}',
     '@media(max-width:760px){#da-utility-bar{height:42px;overflow:hidden}#da-utility-bar .da-bar-inner{width:100%;min-width:0;padding:0 7px;justify-content:space-between;gap:4px}#da-utility-bar .da-phone{font-size:11px;gap:3px}#da-utility-bar .da-request{padding:0 6px;font-size:10px}#da-utility-bar .da-social,#da-utility-bar .da-languages,#da-utility-bar .da-account{gap:5px}#da-utility-bar .da-account button{padding:0 6px;font-size:9px}}',
-    '@media(max-width:390px){#da-utility-bar .da-bar-inner{padding:0 4px;gap:2px}#da-utility-bar .da-phone{font-size:9px;gap:2px}#da-utility-bar .da-phone span:first-child{font-size:10px}#da-utility-bar .da-request{min-height:25px;padding:0 4px;font-size:8px}#da-utility-bar .da-request-full{display:none}#da-utility-bar .da-request-short{display:inline}#da-utility-bar .da-social,#da-utility-bar .da-languages,#da-utility-bar .da-account{gap:3px}#da-utility-bar .da-social a{width:15px;height:20px}#da-utility-bar .da-social svg{width:13px;height:13px}#da-utility-bar .da-languages a{width:17px;height:18px}#da-utility-bar .da-languages img{width:15px;height:11px}#da-utility-bar .da-account button{height:25px;padding:0 3px;font-size:8px}}'
+    '@media(max-width:390px){#da-utility-bar .da-bar-inner{padding:0 4px;gap:2px}#da-utility-bar .da-phone{font-size:9px;gap:2px}#da-utility-bar .da-phone span:first-child{font-size:10px}#da-utility-bar .da-request{min-height:25px;padding:0 4px;font-size:8px}#da-utility-bar .da-request-full{display:none}#da-utility-bar .da-request-short{display:inline}#da-utility-bar .da-social,#da-utility-bar .da-languages,#da-utility-bar .da-account{gap:3px}#da-utility-bar .da-social a{width:22px;height:24px}#da-utility-bar .da-social svg{width:13px;height:13px}#da-utility-bar .da-languages a{width:17px;height:18px}#da-utility-bar .da-languages img{width:15px;height:11px}#da-utility-bar .da-account button{height:25px;padding:0 3px;font-size:8px}}'
   ].join("\n");
   const style = document.createElement("style");
   style.id = "da-utility-bar-style";
