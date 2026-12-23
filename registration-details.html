@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Dental Armenia-ում պացիենտի հայտ ուղարկելու և ատամնաբույժ գրանցելու մանրամասն քայլերը։">
 <title>Գրանցման մանրամասներ | Dental Armenia</title>
+<script src="/consent.js" defer></script>
 <link rel="canonical" href="https://dentalarmenia.com/registration-details.html">
 <link rel="icon" href="/logo.webp">
 <style>
@@ -41,7 +42,19 @@ li:before{content:"✓";position:absolute;left:0;top:0;color:var(--gold);font-we
 <button type="button" data-lang="hy">Հայ</button><button type="button" data-lang="ru">Рус</button><button type="button" data-lang="en">Eng</button>
 </div>
 </div></header>
-<main><div class="wrap"><article class="panel" id="details" aria-live="polite"></article></div></main>
+<main><div class="wrap"><article class="panel" id="details" aria-live="polite">
+<div class="eyebrow" id="details-eyebrow">ՊԱՑԻԵՆՏԻ ՀԱՅՏ</div>
+<h1 id="details-title">Ինչպե՞ս ուղարկել պացիենտի հայտ</h1>
+<p class="lead" id="details-lead">Ուղարկեք հայտը Dental Armenia-ին, և մենք անձամբ կկապվենք ձեզ հետ՝ հասկանալու ձեր կարիքներն ու օգնելու ընտրել համապատասխան մասնագետ։</p>
+<ul id="details-steps">
+<li>Լրացրեք անունը, հեռախոսահամարը և քաղաքը։</li>
+<li>Ընտրեք անհրաժեշտ ատամնաբուժական ծառայությունը և ցանկության դեպքում ավելացրեք մեկնաբանություն։</li>
+<li>Մենք կկապվենք ձեզ հետ, կճշտենք մանրամասները և կօգնենք ընտրել համապատասխան բժիշկ կամ կլինիկա։</li>
+<li>Ձեր համաձայնությամբ հայտը կփոխանցվի համապատասխան մասնագետին։</li>
+</ul>
+<div class="note" id="details-note">Մասնագետ գտնելու ծառայությունն անվճար է։ Բուժման արժեքը որոշում է ընտրված բժիշկը կամ կլինիկան։</div>
+<div class="actions"><a class="btn" id="details-back" href="/">Վերադառնալ գլխավոր էջ</a></div>
+</article></div></main>
 <script>
 const copy={
 hy:{
@@ -66,7 +79,14 @@ let lang=["hy","ru","en"].includes(params.get("lang"))?params.get("lang"):"hy";
 function render(){
 const t=copy[lang][type];document.documentElement.lang=lang;
 document.title=t.title+" | Dental Armenia";
-document.getElementById("details").innerHTML='<div class="eyebrow">'+t.eyebrow+'</div><h1>'+t.title+'</h1><p class="lead">'+t.lead+'</p><ul>'+t.steps.map(x=>'<li>'+x+'</li>').join("")+'</ul><div class="note">'+t.note+'</div><div class="actions"><a class="btn" href="/">'+copy[lang].back+'</a></div>';
+document.getElementById("details-eyebrow").textContent=t.eyebrow;
+document.getElementById("details-title").textContent=t.title;
+document.getElementById("details-lead").textContent=t.lead;
+const steps=document.getElementById("details-steps");
+steps.replaceChildren();
+t.steps.forEach(function(step){const item=document.createElement("li");item.textContent=step;steps.appendChild(item);});
+document.getElementById("details-note").textContent=t.note;
+document.getElementById("details-back").textContent=copy[lang].back;
 document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
 try{localStorage.setItem("da_language",lang)}catch(e){}
 }
