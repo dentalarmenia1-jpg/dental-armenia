@@ -13,9 +13,9 @@
   const lang = isHome && ["hy", "ru", "en"].includes(requestedLang) ? requestedLang :
     ((document.documentElement.lang || "hy").toLowerCase().startsWith("ru") ? "ru" : (document.documentElement.lang || "").toLowerCase().startsWith("en") ? "en" : "hy");
   const labels = {
-    hy: ["Ուղարկել հայտ","Մուտք գործել","Գրանցվել","Հաշիվների համակարգը պատրաստվում է"],
-    ru: ["Оставить заявку","Войти","Регистрация","Личный кабинет скоро появится"],
-    en: ["Send a request","Log in","Sign up","Member accounts are coming soon"]
+    hy: ["Ուղարկել հայտ","Մուտք գործել","Գրանցվել","Հաշիվների համակարգը պատրաստվում է","Հայտ"],
+    ru: ["Оставить заявку","Войти","Регистрация","Личный кабинет скоро появится","Заявка"],
+    en: ["Send a request","Log in","Sign up","Member accounts are coming soon","Request"]
   }[lang];
   function languageUrl(target) {
     let path = location.pathname;
@@ -32,7 +32,7 @@
   bar.innerHTML =
     '<div class="da-bar-inner">' +
       '<a class="da-phone" href="tel:+37455466266" aria-label="Call Dental Armenia"><span aria-hidden="true">☎</span><span>+374 55 466266</span></a>' +
-      '<a class="da-request" href="/?openRequest=1&lang=' + lang + '">' + labels[0] + '</a>' +
+      '<a class="da-request" href="/?openRequest=1&lang=' + lang + '"><span class="da-request-full">' + labels[0] + '</span><span class="da-request-short">' + labels[4] + '</span></a>' +
       '<div class="da-social" aria-label="Social media">' +
         '<a href="https://www.facebook.com/profile.php?id=100625098190787" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8h3.4z"/></svg></a>' +
         '<a href="https://www.instagram.com/dentalarmenia/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.7" r="1.2" fill="currentColor"/></svg></a>' +
@@ -60,8 +60,10 @@
     '#da-utility-bar .da-account{gap:7px}',
     '#da-utility-bar .da-account button{height:28px;padding:0 10px;border:1px solid rgba(255,255,255,.55);border-radius:6px;background:transparent;color:#fff;font:700 11px/1 Arial,"Noto Sans Armenian",sans-serif;white-space:nowrap}',
     '#da-utility-bar .da-account button:disabled{opacity:.8;cursor:not-allowed}',
+    '#da-utility-bar .da-request-short{display:none}',
     'body{padding-top:42px!important}.site-header{top:42px!important}body>header:not(#da-utility-bar){top:42px!important}',
-    '@media(max-width:760px){#da-utility-bar{height:42px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}#da-utility-bar::-webkit-scrollbar{display:none}#da-utility-bar .da-bar-inner{width:max-content;min-width:100%;padding:0 10px;justify-content:flex-start;gap:11px}#da-utility-bar .da-phone{font-size:12px}#da-utility-bar .da-request{padding:0 8px;font-size:11px}#da-utility-bar .da-social,#da-utility-bar .da-languages,#da-utility-bar .da-account{gap:6px}#da-utility-bar .da-account button{padding:0 8px;font-size:10px}}'
+    '@media(max-width:760px){#da-utility-bar{height:42px;overflow:hidden}#da-utility-bar .da-bar-inner{width:100%;min-width:0;padding:0 7px;justify-content:space-between;gap:4px}#da-utility-bar .da-phone{font-size:11px;gap:3px}#da-utility-bar .da-request{padding:0 6px;font-size:10px}#da-utility-bar .da-social,#da-utility-bar .da-languages,#da-utility-bar .da-account{gap:5px}#da-utility-bar .da-account button{padding:0 6px;font-size:9px}}',
+    '@media(max-width:390px){#da-utility-bar .da-bar-inner{padding:0 4px;gap:2px}#da-utility-bar .da-phone{font-size:9px;gap:2px}#da-utility-bar .da-phone span:first-child{font-size:10px}#da-utility-bar .da-request{min-height:25px;padding:0 4px;font-size:8px}#da-utility-bar .da-request-full{display:none}#da-utility-bar .da-request-short{display:inline}#da-utility-bar .da-social,#da-utility-bar .da-languages,#da-utility-bar .da-account{gap:3px}#da-utility-bar .da-social a{width:15px;height:20px}#da-utility-bar .da-social svg{width:13px;height:13px}#da-utility-bar .da-languages a{width:17px;height:18px}#da-utility-bar .da-languages img{width:15px;height:11px}#da-utility-bar .da-account button{height:25px;padding:0 3px;font-size:8px}}'
   ].join("\n");
   const style = document.createElement("style");
   style.id = "da-utility-bar-style";
