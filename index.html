@@ -1022,6 +1022,24 @@
   gap: 24px;
 }
 
+.about-grid > .about-item {
+  min-width: 0;
+}
+
+.about-item-title {
+  margin: 0 0 14px;
+  padding-left: 2px;
+  color: var(--text);
+  font-size: clamp(21px, 2.2vw, 25px);
+  line-height: 1.25;
+  font-weight: 800;
+}
+
+.about-item .about-panel {
+  height: calc(100% - 45px);
+  box-sizing: border-box;
+}
+
 .about-grid > .about-panel {
   width: 100%;
   box-sizing: border-box;
@@ -2243,9 +2261,10 @@ body.modal-open .sticky-contact { display: none; }
 
      
 <!-- PATIENT CARD -->
-<article class="about-panel">
+<div class="about-item">
+  <h3 class="about-item-title" data-i18n="aboutPatientsTitle">Պացիենտների համար</h3>
+  <article class="about-panel">
   <div class="panel-icon">🦷</div>
-  <h3 data-i18n="aboutPatientsTitle">Պացիենտների համար</h3>
   <p data-i18n="aboutPatientsText">
     Մեր նպատակն է հեշտացնել ատամնաբույժ գտնելու գործընթացը։
     Դուք կարող եք հայտնել ձեր կարիքը, իսկ մենք կօգնենք կողմնորոշվել հնարավոր տարբերակներում։
@@ -2286,12 +2305,14 @@ body.modal-open .sticky-contact { display: none; }
 </div>
 
 
-</article>
+  </article>
+</div>
 
 <!-- DENTIST CARD -->
-<article class="about-panel">
+<div class="about-item">
+  <h3 class="about-item-title" data-i18n="aboutDentistsTitle">Ատամնաբույժների համար</h3>
+  <article class="about-panel">
   <div class="panel-icon">👨‍⚕️</div>
-  <h3 data-i18n="aboutDentistsTitle">Ատամնաբույժների համար</h3>
   <p data-i18n="aboutDentistsText">
     Dental Armenia-ն առաջարկում է համագործակցություն ատամնաբույժներին՝ նոր պացիենտների հետ կապ հաստատելու համար։
   </p>
@@ -2342,7 +2363,8 @@ body.modal-open .sticky-contact { display: none; }
 </div>
 
 
-</article>
+  </article>
+</div>
 </div><!-- /about-grid -->
   </div><!-- /container -->
 </section>
