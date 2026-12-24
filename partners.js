@@ -51,8 +51,8 @@ window.PARTNERS = [
   },
   {
     name: { hy: "Արա Հովհաննիսյան", ru: "Ара Ованнисян", en: "Ara Hovhannisyan" },
-    specialty: { hy: "", ru: "", en: "" },
-    city: { hy: "Աբովյան", ru: "Абовян", en: "Abovyan" },
+    specialty: { hy: "Օրթոպեդիա", ru: "Ортопедия", en: "Orthopedics" },
+    city: { hy: "Աբովյան քաղաք · 15.11.2026", ru: "Город Абовян · 15.11.2026", en: "Abovyan city · 15.11.2026" },
     bio: { hy: "", ru: "", en: "" }
   },
   {
