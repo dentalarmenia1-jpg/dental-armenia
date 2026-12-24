@@ -127,6 +127,22 @@
       font-size: 16px;
     }
 
+    #reviews {
+      padding-top: 8mm;
+    }
+
+    .reviews-section-heading {
+      margin: 0 0 38px;
+      text-align: left;
+    }
+
+    .reviews-section-heading h2 {
+      margin: 0;
+      font-size: clamp(27px, 4vw, 38px);
+      line-height: 1.25;
+      color: var(--text);
+    }
+
     .eyebrow {
       display: inline-block;
       margin-bottom: 12px;
@@ -2161,10 +2177,8 @@ body.modal-open .sticky-contact { display: none; }
     <!-- REVIEWS -->
     <section class="section" id="reviews">
       <div class="container">
-        <div class="section-heading">
-          <span class="eyebrow" data-i18n="reviewsEyebrow">Կարծիքներ</span>
-          <h2 data-i18n="reviewsTitle">Հաճախորդների կարծիքներ</h2>
-          <p data-i18n="reviewsText">Ի՞նչ են ասում մարդիկ Dental Armenia-ի մասին։</p>
+        <div class="reviews-section-heading">
+          <h2>Կարծիքներ</h2>
         </div>
         <p class="reviews-empty" id="reviewsEmpty" hidden data-i18n="reviewsEmpty">Առայժմ կարծիքներ չկան։ Դարձեք առաջինը։</p>
         <p class="reviews-empty reviews-error" id="reviewsError" hidden role="status" aria-live="polite" data-i18n="reviewsError">Կարծիքները բեռնել չհաջողվեց։ Խնդրում ենք փորձել ավելի ուշ։</p>
