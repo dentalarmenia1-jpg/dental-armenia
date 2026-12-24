@@ -16,8 +16,8 @@ window.PARTNERS = [
   },
   {
     name: { hy: "Արտյոմ Մնացականյան", ru: "Артём Мнацаканян", en: "Artyom Mnatsakanyan" },
-    specialty: { hy: "", ru: "", en: "" },
-    city: { hy: "Երևան", ru: "Ереван", en: "Yerevan" },
+    specialty: { hy: "Իմպլանտացիա", ru: "Имплантация", en: "Implantation" },
+    city: { hy: "Քաղաք Երևան · 27.10.2026", ru: "Город Ереван · 27.10.2026", en: "City of Yerevan · 27.10.2026" },
     bio: { hy: "", ru: "", en: "" },
     photo: "doctors/artyom-mnacakanyan.webp"
   },
