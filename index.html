@@ -1058,41 +1058,69 @@
     }
 
     .about-panel {
-      padding: 24px 26px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 28px 30px 26px;
+      border: 1px solid #d8e4f0;
+      border-radius: 18px;
       background: #ffffff;
-      box-shadow: none;
+      box-shadow: 0 8px 24px rgba(42, 70, 96, 0.07);
+      overflow: hidden;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .about-panel::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #9bbbd8, #dce9f5);
+    }
+
+    .about-panel:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(42, 70, 96, 0.11);
     }
 
     .about-panel .panel-icon {
-      margin-bottom: 8px;
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      margin-bottom: 17px;
+      border-radius: 15px;
+      background: #edf4fb;
       font-size: 27px;
       line-height: 1;
     }
 
     .about-panel h3 {
-      margin: 0 0 9px;
-      font-size: 21px;
-      font-weight: 750;
+      margin: 0 0 10px;
+      font-size: 22px;
+      font-weight: 800;
       color: var(--text);
     }
 
     .about-panel p {
       color: var(--muted);
-      margin-bottom: 12px;
+      margin: 0 0 18px;
+      line-height: 1.7;
     }
 
     .about-panel .btn {
       width: auto;
-      margin-top: 4px;
-      padding: 0;
+      margin-top: auto;
+      padding: 9px 0 0;
       border: 0;
       border-radius: 0;
       background: transparent;
       box-shadow: none;
       color: var(--primary);
-      font-weight: 700;
+      font-weight: 750;
       text-align: left;
     }
 
