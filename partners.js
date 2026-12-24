@@ -30,8 +30,8 @@ window.PARTNERS = [
   },
   {
     name: { hy: "Վերա Չատալյան", ru: "Вера Чаталян", en: "Vera Chatalyan" },
-    specialty: { hy: "", ru: "", en: "" },
-    city: { hy: "Երևան", ru: "Ереван", en: "Yerevan" },
+    specialty: { hy: "Օրթոդոնտիա", ru: "Ортодонтия", en: "Orthodontics" },
+    city: { hy: "Քաղաք Երևան · 01.11.2026", ru: "Город Ереван · 01.11.2026", en: "City of Yerevan · 01.11.2026" },
     bio: { hy: "", ru: "", en: "" },
     photo: "doctors/vera-chatalyan.webp"
   },
