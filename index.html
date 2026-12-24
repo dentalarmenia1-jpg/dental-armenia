@@ -772,9 +772,20 @@
     /* HOW IT WORKS */
 
     .how-section {
+      position: relative;
       background: #e9f3ef;
-      border-top: 1px solid var(--border);
+      border-top: 0;
       border-bottom: 1px solid var(--border);
+    }
+
+    .how-section::before {
+      content: "";
+      position: absolute;
+      top: 19px;
+      left: 0;
+      right: 0;
+      border-top: 1px solid var(--border);
+      pointer-events: none;
     }
 
     .steps-grid {
