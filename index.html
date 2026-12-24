@@ -1886,6 +1886,30 @@ body.modal-open .sticky-contact { display: none; }
             </div>
           </article>
 
+          <article class="service-card">
+            <div class="service-image-wrap">
+              <img
+                class="service-image"
+                src="higiena.webp"
+                alt="Ատամների հիգիենա և պրոֆեսիոնալ մաքրում"
+                loading="lazy"
+              >
+            </div>
+            <div class="service-card-content">
+              <h3 data-i18n="hygieneTitle">Հիգիենա</h3>
+              <p data-i18n="hygieneText">
+                Ատամների պրոֆեսիոնալ մաքրում և բերանի խոռոչի խնամք։
+              </p>
+              <button
+                class="btn btn-secondary"
+                type="button"
+                onclick="openPatientRequest('hygiene')"
+                data-i18n="serviceButton"
+              >Ընտրել ծառայությունը</button>
+              <a class="service-more" href="/blog/dental-tartar.html" data-i18n="serviceDetails">Մանրամասն</a>
+            </div>
+          </article>
+
           </div>
           <button class="services-arrow next" id="servicesNext" type="button" aria-label="Հաջորդ ծառայությունները">›</button>
         </div>
@@ -2633,6 +2657,8 @@ partnersNext: "Հաջորդը",
         pediatricText: "Ատամների խնամք և բուժում երեխաների համար։",
         orthodonticsTitle: "Օրթոդոնտիա",
         orthodonticsText: "Ատամների ուղղում և կծվածքի շտկում։",
+        hygieneTitle: "Հիգիենա",
+        hygieneText: "Ատամների պրոֆեսիոնալ մաքրում և բերանի խոռոչի խնամք։",
         serviceButton: "Թողնել հայտ",
         serviceDetails: "Մանրամասն",
 
@@ -2842,6 +2868,8 @@ partnersNext: "Вперёд",
         pediatricText: "Уход за зубами и лечение детей.",
         orthodonticsTitle: "Ортодонтия",
         orthodonticsText: "Выравнивание зубов и исправление прикуса.",
+        hygieneTitle: "Гигиена",
+        hygieneText: "Профессиональная чистка зубов и уход за полостью рта.",
         serviceButton: "Оставить заявку",
         serviceDetails: "Подробнее",
 
@@ -3053,6 +3081,8 @@ partnersNext: "Next",
         pediatricText: "Dental care and treatment for children.",
         orthodonticsTitle: "Orthodontics",
         orthodonticsText: "Teeth alignment and bite correction.",
+        hygieneTitle: "Hygiene",
+        hygieneText: "Professional teeth cleaning and oral care.",
         serviceButton: "Leave a request",
         serviceDetails: "Learn more",
 
@@ -3528,7 +3558,8 @@ function toggleAboutCard(cardId) {
           surgery: "Վիրաբուժություն",
           implant: "Իմպլանտացիա",
           pediatric: "Մանկական ստոմատոլոգիա",
-          orthodontics: "Օրթոդոնտիա"
+          orthodontics: "Օրթոդոնտիա",
+          hygiene: "Ատամների մաքրում"
         };
 
         const serviceSelect = document.getElementById("patientService");
