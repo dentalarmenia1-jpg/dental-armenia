@@ -179,6 +179,8 @@
       box-shadow: 0 3px 12px rgba(23, 61, 45, 0.08);
     }
 
+    .site-header .header-inner { background-color: #ffffff !important; }
+
     .brand {
       display: flex;
       align-items: center;
@@ -1868,12 +1870,13 @@ body.modal-open .sticky-contact { display: none; }
 
      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
   <a href="#home" data-i18n="navHome">Գլխավոր</a>
+  <a href="#registration" data-i18n="navRegistration">Գրանցում</a>
   <a href="#services" data-i18n="navServices">Ծառայություններ</a>
-  <a href="#how" data-i18n="navHow">Ինչպես է աշխատում</a>
-  <a href="#about" data-i18n="navAbout">Մեր մասին</a>
-  <a href="#contact" data-i18n="navContact">Կապ</a>
+  <a href="#top" data-i18n="navTop">Թոփ</a>
   <a href="#partners" id="navPartners" data-i18n="navPartners" hidden>Բժիշկներ</a>
- <a href="/blog/" id="navBlog" data-i18n="navBlog">Խորհուրդներ</a>
+  <a href="#reviews" data-i18n="navReviews">Կարծիքներ</a>
+  <a href="#faq" data-i18n="navFaq">FAQ</a>
+  <a href="#about" data-i18n="navAbout">Մեր մասին</a>
 </nav>
 
       <div class="language-switcher" aria-label="Choose language">
@@ -2166,7 +2169,7 @@ body.modal-open .sticky-contact { display: none; }
       </div>
     </section>
 
-    <div class="container top-offers-title">
+    <div class="container top-offers-title" id="top">
       <h2 data-i18n="topOffersTitle">Թոփ առաջարկներ</h2>
       <div class="online-consultation-heading">
         <img
@@ -2328,6 +2331,18 @@ document.addEventListener("DOMContentLoaded", function () {
 <!-- FAQ END -->
       <!-- CONTACT -->
     
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-heading">
+          <h2 data-i18n="aboutSectionTitle">Մեր մասին</h2>
+        </div>
+        <p data-i18n="aboutSectionText">Dental Armenia-ն անվճար միջնորդ հարթակ է, որն օգնում է Հայաստանում և արտերկրում բնակվող մարդկանց գտնել իրենց կարիքներին համապատասխան ատամնաբույժ կամ կլինիկա։</p>
+        <p data-i18n="aboutSectionProcess">Դուք ուղարկում եք հայտը Dental Armenia-ին, մենք կապ ենք հաստատում ձեզ հետ, ճշտում ձեր կարիքները և օգնում կողմնորոշվել համապատասխան մասնագետի ընտրության հարցում։</p>
+        <p data-i18n="aboutSectionPartners">Մենք համագործակցում ենք գրանցված բժիշկների և կլինիկաների հետ։ Մասնագետի հասանելիությունն ու բուժման մանրամասները ճշտվում են կապի ընթացքում։</p>
+      </div>
+    </section>
 
   </main>
 
@@ -2695,8 +2710,15 @@ document.addEventListener("DOMContentLoaded", function () {
         brandSubtitle: "Ատամնաբույժ գտնելն անվճար է",
         navHome: "Գլխավոր",
         navServices: "Ծառայություններ",
-        navHow: "Ինչպես է աշխատում",
+        navRegistration: "Գրանցում",
+        navTop: "Թոփ",
+        navReviews: "Կարծիքներ",
+        navFaq: "FAQ",
         navAbout: "Մեր մասին",
+        aboutSectionTitle: "Մեր մասին",
+        aboutSectionText: "Dental Armenia-ն անվճար միջնորդ հարթակ է, որն օգնում է Հայաստանում և արտերկրում բնակվող մարդկանց գտնել իրենց կարիքներին համապատասխան ատամնաբույժ կամ կլինիկա։",
+        aboutSectionProcess: "Դուք ուղարկում եք հայտը Dental Armenia-ին, մենք կապ ենք հաստատում ձեզ հետ, ճշտում ձեր կարիքները և օգնում կողմնորոշվել համապատասխան մասնագետի ընտրության հարցում։",
+        aboutSectionPartners: "Մենք համագործակցում ենք գրանցված բժիշկների և կլինիկաների հետ։ Մասնագետի հասանելիությունն ու բուժման մանրամասները ճշտվում են կապի ընթացքում։",
         navContact: "Կապ",
           navBlog: "Խորհուրդներ",
           navPartners: "Բժիշկներ",
@@ -2923,8 +2945,15 @@ dentistMoreFreeTitle: "Անվճար գրանցում",
         brandSubtitle: "Найти стоматолога бесплатно",
         navHome: "Главная",
         navServices: "Услуги",
-        navHow: "Как это работает",
+        navRegistration: "Регистрация",
+        navTop: "Топ",
+        navReviews: "Отзывы",
+        navFaq: "FAQ",
         navAbout: "О нас",
+        aboutSectionTitle: "О нас",
+        aboutSectionText: "Dental Armenia — бесплатная посредническая платформа, которая помогает жителям Армении и людям из-за рубежа найти стоматолога или клинику с учётом их потребностей.",
+        aboutSectionProcess: "Вы отправляете заявку в Dental Armenia. Мы связываемся с вами, уточняем ваши потребности и помогаем сориентироваться при выборе подходящего специалиста.",
+        aboutSectionPartners: "Мы сотрудничаем с зарегистрированными врачами и клиниками. Доступность специалиста и детали лечения уточняются во время общения.",
         navContact: "Контакты",
           navBlog: "Советы",
           navPartners: "Врачи",
@@ -3028,6 +3057,10 @@ servicesTitle: "Рекомендуемые услуги",
         aboutPoint1: "Разные направления стоматологии",
         aboutPoint2: "Общение на армянском, русском и английском",
         aboutPoint3: "Индивидуальное рассмотрение запросов",
+        aboutSectionTitle: "Մեր մասին",
+        aboutSectionText: "Dental Armenia-ն անվճար միջնորդ հարթակ է, որն օգնում է Հայաստանում և արտերկրում բնակվող մարդկանց գտնել իրենց կարիքներին համապատասխան ատամնաբույժ կամ կլինիկա։",
+        aboutSectionProcess: "Դուք ուղարկում եք հայտը Dental Armenia-ին, մենք կապ ենք հաստատում ձեզ հետ, ճշտում ձեր կարիքները և օգնում կողմնորոշվել համապատասխան մասնագետի ընտրության հարցում։",
+        aboutSectionPartners: "Մենք համագործակցում ենք գրանցված բժիշկների և կլինիկաների հետ։ Մասնագետի հասանելիությունն ու բուժման մանրամասները ճշտվում են կապի ընթացքում։",
         aboutButton: "Оставить заявку",
         panelTitle: "Вы стоматолог?",
         panelText: "Если хотите сотрудничать с Dental Armenia, отправьте свои данные.",
@@ -3153,8 +3186,15 @@ dentistMoreFreeTitle: "Бесплатная регистрация",
         brandSubtitle: "Finding a dentist is free",
         navHome: "Home",
         navServices: "Services",
-        navHow: "How it works",
+        navRegistration: "Registration",
+        navTop: "Top",
+        navReviews: "Reviews",
+        navFaq: "FAQ",
         navAbout: "About",
+        aboutSectionTitle: "About",
+        aboutSectionText: "Dental Armenia is a free intermediary platform that helps people in Armenia and abroad find a dentist or clinic suited to their needs.",
+        aboutSectionProcess: "You submit a request to Dental Armenia. We contact you, clarify your needs and help you choose a suitable specialist.",
+        aboutSectionPartners: "We work with registered dentists and clinics. A specialist’s availability and treatment details are confirmed during the conversation.",
         navContact: "Contact",
           navBlog: "Tips",
           navPartners: "Our dentists",
