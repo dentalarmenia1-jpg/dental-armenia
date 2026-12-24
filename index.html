@@ -3500,7 +3500,12 @@ dentistMoreFreeTitle: "Free registration",
       if (!translations[language]) return;
 
       currentLanguage = language;
-        try { localStorage.setItem("da_language", language); } catch (e) {}
+      // Պահպանում ենք լեզուն և՛ localStorage-ում, և՛ cookie-ում՝
+      // որպեսզի ընտրությունը պահպանվի թարմացումից ու էջերի անցումից հետո։
+      try { localStorage.setItem("da_language", language); } catch (e) {}
+      try {
+        document.cookie = "da_language=" + encodeURIComponent(language) + "; Max-Age=31536000; Path=/; SameSite=Lax";
+      } catch (e) {}
       if (language !== "hy") window.__heroTouched = true;
       document.documentElement.lang = language;
       document.title = translations[language].pageTitle;
@@ -3612,9 +3617,33 @@ document.querySelectorAll(".service-more").forEach((link) => {
       menuToggle.setAttribute("aria-expanded", String(isOpen));
     }
       
-    let savedLanguage = "hy";
-    try { savedLanguage = localStorage.getItem("da_language") || "hy"; } catch (e) {}
-    setLanguage(["hy", "ru", "en"].indexOf(savedLanguage) > -1 ? savedLanguage : "hy");
+    function getSavedLanguage() {
+      let savedLanguage = "";
+      try { savedLanguage = localStorage.getItem("da_language") || ""; } catch (e) {}
+      if (!savedLanguage) {
+        try {
+          const match = document.cookie.match(/(?:^|;\\s*)da_language=([^;]+)/);
+          if (match) savedLanguage = decodeURIComponent(match[1]);
+        } catch (e) {}
+      }
+      return ["hy", "ru", "en"].includes(savedLanguage) ? savedLanguage : "hy";
+    }
+
+    // Վերականգնում ենք վերջին ընտրված լեզուն էջը բացելիս։
+    setLanguage(getSavedLanguage());
+
+    // Եթե նույն կայքը բաց է մի քանի ներդիրում, լեզվի փոփոխությունը համաժամեցվում է։
+    window.addEventListener("storage", (event) => {
+      if (event.key === "da_language" && ["hy", "ru", "en"].includes(event.newValue)) {
+        setLanguage(event.newValue);
+      }
+    });
+
+    // Վերադառնալիս ստուգում ենք պահպանված լեզուն։
+    window.addEventListener("pageshow", () => {
+      const saved = getSavedLanguage();
+      if (saved !== currentLanguage) setLanguage(saved);
+    });
     const heroContent = document.querySelector(".hero-content");
     if (heroContent) {
       heroContent.addEventListener("mouseenter", () => { heroSlidePaused = true; });
