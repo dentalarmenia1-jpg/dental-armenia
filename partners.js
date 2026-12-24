@@ -57,8 +57,8 @@ window.PARTNERS = [
   },
   {
     name: { hy: "Տիգրան Հովհաննիսյան", ru: "Тигран Ованнисян", en: "Tigran Hovhannisyan" },
-    specialty: { hy: "", ru: "", en: "" },
-    city: { hy: "Երևան", ru: "Ереван", en: "Yerevan" },
+    specialty: { hy: "Օրթոպեդիա", ru: "Ортопедия", en: "Orthopedics" },
+    city: { hy: "Քաղաք Երևան · 30.10.2026", ru: "Город Ереван · 30.10.2026", en: "City of Yerevan · 30.10.2026" },
     bio: { hy: "", ru: "", en: "" }
   }
 ];
