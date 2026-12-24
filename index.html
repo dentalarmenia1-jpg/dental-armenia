@@ -701,11 +701,12 @@
 .service-image-wrap {
   position: relative;
   width: 100%;
-  height: 250px;
+  aspect-ratio: 3 / 2;
+  height: auto;
   overflow: hidden;
   border-radius: 18px 18px 0 0 !important;
   clip-path: inset(0 round 18px 18px 0 0);
-  background: transparent;
+  background: #f4f8fc;
 }
 
 /* Explicit clipping for the six service cards and their image areas. */
@@ -736,12 +737,13 @@
   border-radius: 18px 18px 0 0 !important;
   object-fit: contain;
   object-position: center;
-  transition: transform 0.35s ease;
+  transform: none !important;
+  transition: none;
 }
 
 
     .service-card:hover .service-image {
-      transform: scale(1.04);
+      transform: none !important;
     }
 
     .service-card-content {
@@ -1334,7 +1336,8 @@
       }
 
       .service-image-wrap {
-        height: 150px;
+        height: auto;
+        aspect-ratio: 3 / 2;
       }
 
       .service-card p {
@@ -1445,7 +1448,8 @@
       }
 
           .service-image-wrap {
-        height: 130px;
+        height: auto;
+        aspect-ratio: 3 / 2;
       }
     }
 
