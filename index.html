@@ -706,6 +706,26 @@
   background: transparent;
 }
 
+/* Explicit clipping for the six service cards and their image areas. */
+.services-section .services-slider .service-grid > article.service-card {
+  overflow: hidden !important;
+  border-radius: 24px !important;
+  clip-path: inset(0 round 24px);
+}
+
+.services-section .services-slider .service-grid > article.service-card > .service-image-wrap {
+  overflow: hidden !important;
+  border-radius: 24px 24px 0 0 !important;
+  clip-path: inset(0 round 24px 24px 0 0);
+  isolation: isolate;
+}
+
+.services-section .services-slider .service-grid > article.service-card .service-image {
+  display: block;
+  border-radius: 24px 24px 0 0 !important;
+  clip-path: inset(0 round 24px 24px 0 0);
+}
+
    
 .service-image {
   display: block;
