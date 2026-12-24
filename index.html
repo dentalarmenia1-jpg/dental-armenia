@@ -775,17 +775,26 @@
       position: relative;
       background: #e9f3ef;
       border-top: 0;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 0;
+    }
+
+    .how-section::before,
+    .how-section::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      width: min(1160px, calc(100% - 40px));
+      border-top: 1px solid var(--border);
+      transform: translateX(-50%);
+      pointer-events: none;
     }
 
     .how-section::before {
-      content: "";
-      position: absolute;
       top: -57px;
-      left: 0;
-      right: 0;
-      border-top: 1px solid var(--border);
-      pointer-events: none;
+    }
+
+    .how-section::after {
+      bottom: 0;
     }
 
     .steps-grid {
@@ -974,10 +983,22 @@
     /* FOOTER */
 
     .site-footer {
+      position: relative;
       margin-top: 70px;
       padding: 28px 0;
-      border-top: 1px solid var(--border);
+      border-top: 0;
       background: #e8f1ed;
+    }
+
+    .site-footer::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: min(1160px, calc(100% - 40px));
+      border-top: 1px solid var(--border);
+      transform: translateX(-50%);
+      pointer-events: none;
     }
 
     .footer-inner {
@@ -1388,6 +1409,12 @@
 
     @media (max-width: 390px) {
       .container {
+        width: calc(100% - 24px);
+      }
+
+      .how-section::before,
+      .how-section::after,
+      .site-footer::before {
         width: calc(100% - 24px);
       }
 
