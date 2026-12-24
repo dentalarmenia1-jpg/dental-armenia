@@ -803,175 +803,34 @@
     .online-consultation-heading {
       margin-top: 30px;
       width: min(100%, 980px);
-      min-height: 360px;
       box-sizing: border-box;
-      position: relative;
-      display: grid;
-      grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
-      align-items: center;
-      gap: 22px;
       overflow: hidden;
-      padding: 30px 42px 30px 26px;
-      border: 1px solid rgba(91, 157, 220, .35);
-      border-radius: 34px 76px 34px 76px;
-      background:
-        radial-gradient(circle at 8% 12%, rgba(90, 167, 239, .23), transparent 38%),
-        linear-gradient(118deg, #dceeff 0%, #f8fbff 52%, #eaf4ff 100%);
-      box-shadow: 0 22px 52px rgba(25, 82, 143, .16), inset 0 1px 0 rgba(255,255,255,.95);
-      isolation: isolate;
+      border-radius: 28px;
+      box-shadow: 0 18px 42px rgba(25, 82, 143, .14);
+      line-height: 0;
       transition: transform .25s ease, box-shadow .25s ease;
     }
 
-    .online-consultation-heading::before {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      width: 330px;
-      height: 330px;
-      right: -115px;
-      top: -160px;
-      border: 1px solid rgba(56, 137, 213, .16);
-      border-radius: 50%;
-      box-shadow: 0 0 0 22px rgba(56, 137, 213, .045), 0 0 0 48px rgba(56, 137, 213, .035);
-    }
-
-    .online-consultation-heading::after {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      left: 0;
-      bottom: 0;
-      width: 42%;
-      height: 5px;
-      background: linear-gradient(90deg, #1768b5, #7fc1f5, transparent);
+    .consultation-card-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0;
     }
 
     @media (hover: hover) {
       .online-consultation-heading:hover {
         transform: translateY(-3px);
-        box-shadow: 0 28px 60px rgba(25, 82, 143, .20), inset 0 1px 0 rgba(255,255,255,.95);
+        box-shadow: 0 24px 52px rgba(25, 82, 143, .19);
       }
-    }
-
-    .consultation-global-visual {
-      position: relative;
-      z-index: 1;
-      min-width: 0;
-      width: 100%;
-      align-self: stretch;
-      display: grid;
-      place-items: center;
-    }
-
-    .consultation-global-visual img {
-      display: block;
-      width: 100%;
-      max-width: 500px;
-      height: auto;
-      overflow: visible;
-      filter: drop-shadow(0 15px 18px rgba(24, 82, 145, .15));
-    }
-
-    .online-consultation-heading .consultation-content {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      min-width: 0;
-      height: 100%;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
-      gap: 20px;
-      padding: 12px 0;
-    }
-
-    .online-consultation-heading .consultation-top {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .online-consultation-heading .consultation-icon {
-      width: 46px;
-      height: 46px;
-      display: grid;
-      place-items: center;
-      border: 1px solid rgba(83, 145, 207, .18);
-      border-radius: 15px;
-      color: #fff;
-      background: linear-gradient(145deg, #247bc4, #124c8d);
-      box-shadow: 0 8px 18px rgba(30, 94, 157, .18);
-      font-size: 25px;
-    }
-
-    .online-consultation-heading .consultation-tag {
-      padding: 10px 17px;
-      border: 1px solid rgba(83, 145, 207, .18);
-      border-radius: 999px;
-      color: #fff;
-      background: linear-gradient(110deg, #176bb5, #0e477f);
-      box-shadow: 0 7px 16px rgba(30, 94, 157, .15);
-      font-size: 13px;
-      font-weight: 850;
-      letter-spacing: .1em;
-    }
-
-    .online-consultation-heading .consultation-copy {
-      max-width: 440px;
-    }
-
-    .online-consultation-heading h3 {
-      margin: 0 0 14px;
-      color: #123d69;
-      text-align: left;
-      font-size: clamp(27px, 3vw, 36px);
-      line-height: 1.16;
-      font-weight: 850;
-      letter-spacing: -.025em;
-    }
-
-    .online-consultation-heading p {
-      margin: 0;
-      color: #3f5f7e;
-      font-size: 16px;
-      line-height: 1.7;
-    }
-
-    .online-consultation-heading .consultation-bottom {
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-      padding: 13px 19px;
-      border: 1px solid rgba(255,255,255,.85);
-      border-radius: 999px;
-      color: #fff;
-      background: linear-gradient(110deg, #176bb5, #10477f);
-      box-shadow: 0 10px 22px rgba(24, 86, 145, .22);
-      font-size: 15px;
-      font-weight: 800;
-    }
-
-    .online-consultation-heading .consultation-bottom::after {
-      content: "→";
-      font-size: 21px;
-      line-height: 1;
     }
 
     @media (max-width: 700px) {
       .online-consultation-heading {
         width: 100%;
-        min-height: 0;
-        grid-template-columns: 1fr;
-        gap: 8px;
-        padding: 22px 22px 26px;
-        border-radius: 28px 52px 28px 52px;
+        margin-top: 22px;
+        border-radius: 20px;
       }
-      .consultation-global-visual { order: 0; }
-      .consultation-global-visual img { max-width: 390px; width: 94%; }
-      .online-consultation-heading .consultation-content { order: 1; gap: 15px; padding: 0 2px; }
-      .online-consultation-heading h3 { font-size: clamp(25px, 6vw, 31px); }
-      .online-consultation-heading p { font-size: 15px; }
-      .online-consultation-heading .consultation-bottom { font-size: 14px; padding: 11px 16px; }
     }
 
     @media (max-width: 380px) {
@@ -2132,19 +1991,13 @@ body.modal-open .sticky-contact { display: none; }
     <div class="container top-offers-title">
       <h2 data-i18n="topOffersTitle">Թոփ առաջարկներ</h2>
       <div class="online-consultation-heading">
-        <div class="consultation-global-visual">
-          <img src="online-consultation-global.webp" alt="Օնլայն խորհրդատվություն աշխարհի ցանկացած կետից" loading="lazy" decoding="async">
-        </div>
-        <div class="consultation-content">
-          <div class="consultation-top">
-            <span class="consultation-tag" data-i18n="onlineConsultationTag">ONLINE</span>
-          </div>
-          <div class="consultation-copy">
-            <h3 data-i18n="onlineConsultationTitle">Օնլայն խորհրդատվություն</h3>
-            <p data-i18n="onlineConsultationText">Նկարագրեք ձեր հարցը, և Dental Armenia-ի թիմը կկապվի ձեզ հետ՝ օգնելով կողմնորոշվել համապատասխան մասնագետի ընտրության հարցում։</p>
-          </div>
-          <div class="consultation-bottom" data-i18n="onlineConsultationBottom">Խորհրդատվություն՝ առցանց</div>
-        </div>
+        <img
+          class="consultation-card-image"
+          src="online-consultation-global.webp"
+          alt="Օնլայն խորհրդատվություն աշխարհի ցանկացած կետից"
+          loading="lazy"
+          decoding="async"
+        >
       </div>
       <div class="top-offers-bottom-divider" aria-hidden="true"></div>
     </div>
