@@ -2445,15 +2445,15 @@ document.addEventListener("DOMContentLoaded", function () {
         onclick="closeModal('consultationInfoModal')"
         aria-label="Փակել"
       >×</button>
-      <h2 id="consultationInfoTitle">Օնլայն խորհրդատվություն աշխարհի ցանկացած կետից</h2>
-      <p>Անկախ նրանից՝ Հայաստանում եք, թե աշխարհի մեկ այլ երկրում, կարող եք կապվել Dental Armenia-ի հետ և ներկայացնել ձեզ անհանգստացնող հարցերը։</p>
-      <p>Մեր մասնագետները կծանոթանան ձեր հարցմանը, կտրամադրեն նախնական ուղղորդում և կօգնեն կողմնորոշվել՝ ինչ մասնագետի կամ կլինիկայի կարող եք դիմել։</p>
+      <h2 id="consultationInfoTitle" data-i18n="consultationModalTitle">Օնլայն խորհրդատվություն աշխարհի ցանկացած կետից</h2>
+      <p data-i18n="consultationModalP1">Անկախ նրանից՝ Հայաստանում եք, թե աշխարհի մեկ այլ երկրում, կարող եք կապվել Dental Armenia-ի հետ և ներկայացնել ձեզ անհանգստացնող հարցերը։</p>
+      <p data-i18n="consultationModalP2">Մեր մասնագետները կծանոթանան ձեր հարցմանը, կտրամադրեն նախնական ուղղորդում և կօգնեն կողմնորոշվել՝ ինչ մասնագետի կամ կլինիկայի կարող եք դիմել։</p>
       <ul>
-        <li>Ներկայացրեք ձեր հարցը՝ առանց տեղաշարժվելու։</li>
-        <li>Ստացեք պատասխան և մասնագիտական ուղղորդում։</li>
-        <li>Անհրաժեշտության դեպքում կօգնենք ընտրել համապատասխան մասնագետի Հայաստանում։</li>
+        <li data-i18n="consultationModalLi1">Ներկայացրեք ձեր հարցը՝ առանց տեղաշարժվելու։</li>
+        <li data-i18n="consultationModalLi2">Ստացեք պատասխան և մասնագիտական ուղղորդում։</li>
+        <li data-i18n="consultationModalLi3">Անհրաժեշտության դեպքում կօգնենք ընտրել համապատասխան մասնագետի Հայաստանում։</li>
       </ul>
-      <button class="consultation-info-action" type="button" onclick="closeModal('consultationInfoModal'); openPatientRequest();">Ուղարկել հարցում</button>
+      <button class="consultation-info-action" type="button" onclick="closeModal('consultationInfoModal'); openPatientRequest();" data-i18n="consultationModalAction">Ուղարկել հարցում</button>
     </div>
   </div>
 
@@ -2820,7 +2820,14 @@ partnersNext: "Հաջորդը",
         onlineConsultationBottom: "Խորհրդատվություն՝ առցանց",
         onlineConsultationBannerTitle: "Օնլայն խորհրդատվություն աշխարհի ցանկացած կետից",
         consultationMore: "Ավելին",
-        servicesTitle: "Առաջարկվող ծառայություններ",
+                consultationModalTitle: "Օնլայն խորհրդատվություն աշխարհի ցանկացած կետից",
+        consultationModalP1: "Անկախ նրանից՝ Հայաստանում եք, թե աշխարհի մեկ այլ երկրում, կարող եք կապվել Dental Armenia-ի հետ և ներկայացնել ձեզ անհանգստացնող հարցերը։",
+        consultationModalP2: "Մեր մասնագետները կծանոթանան ձեր հարցմանը, կտրամադրեն նախնական ուղղորդում և կօգնեն կողմնորոշվել՝ ինչ մասնագետի կամ կլինիկայի կարող եք դիմել։",
+        consultationModalLi1: "Ներկայացրեք ձեր հարցը՝ առանց տեղաշարժվելու։",
+        consultationModalLi2: "Ստացեք պատասխան և մասնագիտական ուղղորդում։",
+        consultationModalLi3: "Անհրաժեշտության դեպքում կօգնենք ընտրել համապատասխան մասնագետի Հայաստանում։",
+        consultationModalAction: "Ուղարկել հարցում",
+servicesTitle: "Առաջարկվող ծառայություններ",
         therapyTitle: "Թերապևտիկ ստոմատոլոգիա",
         therapyText: "Ատամների բուժում, կարիեսի բուժում և պլոմբավորում։",
         orthopedicsTitle: "Օրթոպեդիա",
@@ -3038,7 +3045,14 @@ partnersNext: "Вперёд",
         onlineConsultationBottom: "Консультация онлайн",
         onlineConsultationBannerTitle: "Онлайн-консультация из любой точки мира",
         consultationMore: "Подробнее",
-        servicesTitle: "Рекомендуемые услуги",
+                consultationModalTitle: "Онлайн-консультация из любой точки мира",
+        consultationModalP1: "Независимо от того, находитесь ли вы в Армении или в другой стране, вы можете связаться с Dental Armenia и рассказать о вопросах, которые вас беспокоят.",
+        consultationModalP2: "Наши специалисты ознакомятся с вашим обращением, предоставят предварительные рекомендации и помогут определить, к какому специалисту или в какую клинику можно обратиться.",
+        consultationModalLi1: "Опишите свой вопрос, не выходя из дома.",
+        consultationModalLi2: "Получите ответ и профессиональную рекомендацию.",
+        consultationModalLi3: "При необходимости поможем выбрать подходящего специалиста в Армении.",
+        consultationModalAction: "Отправить запрос",
+servicesTitle: "Рекомендуемые услуги",
         therapyTitle: "Терапевтическая стоматология",
         therapyText: "Лечение зубов, кариеса и установка пломб.",
         orthopedicsTitle: "Ортопедия",
@@ -3258,7 +3272,14 @@ partnersNext: "Next",
         onlineConsultationBottom: "Consultation online",
         onlineConsultationBannerTitle: "Online consultation from anywhere in the world",
         consultationMore: "Learn more",
-        servicesTitle: "Recommended services",
+                consultationModalTitle: "Online consultation from anywhere in the world",
+        consultationModalP1: "Whether you are in Armenia or another country, you can contact Dental Armenia and tell us about the questions or concerns you have.",
+        consultationModalP2: "Our specialists will review your request, provide initial guidance, and help you decide which specialist or clinic may be suitable.",
+        consultationModalLi1: "Share your question without having to travel.",
+        consultationModalLi2: "Receive a response and professional guidance.",
+        consultationModalLi3: "If needed, we will help you choose a suitable specialist in Armenia.",
+        consultationModalAction: "Send a request",
+servicesTitle: "Recommended services",
         therapyTitle: "General dentistry",
         therapyText: "Dental treatment, cavity treatment and fillings.",
         orthopedicsTitle: "Prosthodontics",
