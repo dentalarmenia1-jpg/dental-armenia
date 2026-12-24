@@ -1143,9 +1143,16 @@
     }
 
     #about {
-      padding: 52px 0 58px;
+      min-height: 58vh;
+      padding: 100px 0 110px;
+      display: flex;
+      align-items: center;
       background: #1b5c53;
       color: #ffffff;
+    }
+
+    #about > .container {
+      width: 100%;
     }
 
     #about .section-heading h2,
@@ -2348,6 +2355,18 @@ document.addEventListener("DOMContentLoaded", function () {
       <!-- CONTACT -->
     
 
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">🦷 Dental Armenia</div>
+           <a href="https://dentalarmenia.com/privacy-policy.html" id="privacyPolicyLink" class="privacy-link" data-i18n="privacyLink">Գաղտնիության քաղաքականություն</a>
+      <div class="footer-note">
+        <span data-i18n="footerText">Ատամնաբույժ գտնելու հարցում Հայաստանում</span>
+        · © <span id="year"></span>
+      </div>
+    </div>
+  </footer>
+
     <!-- ABOUT -->
     <section class="section" id="about">
       <div class="container">
@@ -2365,17 +2384,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   </main>
 
-  <!-- FOOTER -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">🦷 Dental Armenia</div>
-           <a href="https://dentalarmenia.com/privacy-policy.html" id="privacyPolicyLink" class="privacy-link" data-i18n="privacyLink">Գաղտնիության քաղաքականություն</a>
-      <div class="footer-note">
-        <span data-i18n="footerText">Ատամնաբույժ գտնելու հարցում Հայաստանում</span>
-        · © <span id="year"></span>
-      </div>
-    </div>
-  </footer>
+
    <div class="sticky-contact">
   <a class="sticky-call" href="tel:+37455466266" data-i18n="stickyCall">📞 Զանգել</a>
   <a class="sticky-whatsapp" href="https://wa.me/37455466266" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
