@@ -855,6 +855,55 @@
       font-weight: 600;
     }
 
+    .consultation-more-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 16px;
+      min-height: 40px;
+      padding: 9px 22px;
+      border: 0;
+      border-radius: 999px;
+      color: #fff;
+      background: #1769a6;
+      box-shadow: 0 5px 16px rgba(23, 75, 120, .22);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .consultation-more-button:hover {
+      background: #104f80;
+      transform: translateY(-2px);
+    }
+
+    .consultation-info-content p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .consultation-info-content ul {
+      margin: 0 0 22px;
+      padding-left: 22px;
+      line-height: 1.7;
+    }
+
+    .consultation-info-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 11px 20px;
+      border: 0;
+      border-radius: 12px;
+      color: #fff;
+      background: var(--primary);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
     @media (hover: hover) {
       .online-consultation-heading:hover {
         transform: translateY(-3px);
@@ -883,6 +932,12 @@
       .consultation-image-copy p {
         font-size: clamp(9px, 2vw, 13px);
         line-height: 1.35;
+      }
+      .consultation-more-button {
+        margin-top: 7px;
+        min-height: 28px;
+        padding: 5px 12px;
+        font-size: 10px;
       }
     }
 
@@ -2055,6 +2110,7 @@ body.modal-open .sticky-contact { display: none; }
           <span class="consultation-image-label">ՕՆԼԱՅՆ</span>
           <h3>Խորհրդատվություն աշխարհի ցանկացած կետից</h3>
           <p>Կապնվեք մեզ հետ, և մեր մասնագետները կպատասխանեն ձեզ անհանգստացնող հարցերին։</p>
+          <button class="consultation-more-button" type="button" onclick="openModal('consultationInfoModal')">Ավելին</button>
         </div>
       </div>
       <div class="top-offers-bottom-divider" aria-hidden="true"></div>
@@ -2391,6 +2447,34 @@ document.addEventListener("DOMContentLoaded", function () {
   <a class="sticky-whatsapp" href="https://wa.me/37455466266" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
   <a class="sticky-telegram" href="https://t.me/dentalarmenia1" target="_blank" rel="noopener noreferrer">✈️ Telegram</a>
 </div>
+
+  <!-- ONLINE CONSULTATION DETAILS MODAL -->
+  <div
+    class="modal"
+    id="consultationInfoModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="consultationInfoTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-content consultation-info-content">
+      <button
+        type="button"
+        class="modal-close"
+        onclick="closeModal('consultationInfoModal')"
+        aria-label="Փակել"
+      >×</button>
+      <h2 id="consultationInfoTitle">Օնլայն խորհրդատվություն աշխարհի ցանկացած կետից</h2>
+      <p>Անկախ նրանից՝ Հայաստանում եք, թե աշխարհի մեկ այլ երկրում, կարող եք կապվել Dental Armenia-ի հետ և ներկայացնել ձեզ անհանգստացնող հարցերը։</p>
+      <p>Մեր մասնագետները կծանոթանան ձեր հարցմանը, կտրամադրեն նախնական ուղղորդում և կօգնեն կողմնորոշվել՝ ինչ մասնագետի կամ կլինիկայի կարող եք դիմել։</p>
+      <ul>
+        <li>Ներկայացրեք ձեր հարցը՝ առանց տեղաշարժվելու։</li>
+        <li>Ստացեք պատասխան և մասնագիտական ուղղորդում։</li>
+        <li>Անհրաժեշտության դեպքում կօգնենք ընտրել համապատասխան մասնագետի Հայաստանում։</li>
+      </ul>
+      <button class="consultation-info-action" type="button" onclick="closeModal('consultationInfoModal'); openPatientRequest();">Ուղարկել հարցում</button>
+    </div>
+  </div>
 
   <!-- PATIENT REQUEST MODAL -->
   <div
