@@ -3,12 +3,8 @@ window.PARTNERS = [
   {
     name: { hy: "Տիգրան Հունանյան", ru: "Тигран Унанян", en: "Tigran Hunanyan" },
     specialty: { hy: "Օրթոպեդիա", ru: "Ортопедия", en: "Orthopedics" },
-    city: { hy: "Երևան", ru: "Ереван", en: "Yerevan" },
-    bio: {
-      hy: "Կլինիկա՝ Լուսե Դենտ · Հասցե՝ Ավետ Ավետիսյան 1/1 · Տարածք՝ Բաղրամյան",
-      ru: "Клиника: Люсе Дент · Адрес: Авет Аветисян 1/1 · Район: Баграмян",
-      en: "Clinic: Luse Dent · Address: Avet Avetisyan 1/1 · Area: Bagramyan"
-    },
+    city: { hy: "Քաղաք Երևան", ru: "Город Ереван", en: "City of Yerevan" },
+    bio: { hy: "", ru: "", en: "" },
     photo: "doctors/tigran-hunanyan.webp"
   },
   {
