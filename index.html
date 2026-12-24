@@ -786,13 +786,105 @@
 
     .online-consultation-heading {
       margin-top: 28px;
+      width: min(100%, 360px);
+      aspect-ratio: 1 / 1;
+      box-sizing: border-box;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      padding: 30px;
+      border: 1px solid #c9ddf4;
+      border-radius: 26px;
+      background: linear-gradient(145deg, #ffffff 0%, #f1f7ff 58%, #e5f0ff 100%);
+      box-shadow: 0 18px 45px rgba(35, 92, 155, .13);
+    }
+
+    .online-consultation-heading::after {
+      content: "";
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      right: -72px;
+      top: -76px;
+      border-radius: 50%;
+      background: rgba(76, 145, 220, .10);
+      pointer-events: none;
+    }
+
+    .online-consultation-heading .consultation-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .online-consultation-heading .consultation-icon {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      color: #1764ad;
+      background: #e1efff;
+      font-size: 28px;
+    }
+
+    .online-consultation-heading .consultation-tag {
+      padding: 7px 12px;
+      border-radius: 999px;
+      color: #1764ad;
+      background: #e1efff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .08em;
+    }
+
+    .online-consultation-heading .consultation-copy {
+      position: relative;
+      z-index: 1;
     }
 
     .online-consultation-heading h3 {
-      margin: 0;
+      margin: 0 0 14px;
+      color: #173a5c;
       text-align: left;
-      font-size: clamp(20px, 2.5vw, 26px);
-      line-height: 1.35;
+      font-size: clamp(21px, 2.5vw, 26px);
+      line-height: 1.25;
+      font-weight: 800;
+    }
+
+    .online-consultation-heading p {
+      margin: 0;
+      color: #526b84;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .online-consultation-heading .consultation-bottom {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #1764ad;
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .online-consultation-heading .consultation-bottom::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #3688d8;
+      box-shadow: 0 0 0 5px rgba(54, 136, 216, .12);
+    }
+
+    @media (max-width: 480px) {
+      .online-consultation-heading { padding: 24px; border-radius: 22px; }
     }
 
     /* HOW IT WORKS */
@@ -1948,7 +2040,15 @@ body.modal-open .sticky-contact { display: none; }
     <div class="container top-offers-title">
       <h2>Թոփ առաջարկներ</h2>
       <div class="online-consultation-heading">
-        <h3>Օնլայն խորհրդատվություն</h3>
+        <div class="consultation-top">
+          <div class="consultation-icon" aria-hidden="true">✦</div>
+          <span class="consultation-tag">ONLINE</span>
+        </div>
+        <div class="consultation-copy">
+          <h3>Օնլայն խորհրդատվություն</h3>
+          <p>Նկարագրեք ձեր հարցը, և Dental Armenia-ի թիմը կկապվի ձեզ հետ՝ օգնելով կողմնորոշվել համապատասխան մասնագետի ընտրության հարցում։</p>
+        </div>
+        <div class="consultation-bottom">Խորհրդատվություն՝ առցանց</div>
       </div>
     </div>
 
