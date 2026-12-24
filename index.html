@@ -1657,7 +1657,8 @@
     .review-author small { display: block; color: var(--muted); font-size: 12px; }
     .review-phone-note { margin: -5px 0 14px; color: var(--muted); font-size: 12px; }
     .review-date { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
-    .reviews-actions { display: flex; justify-content: center; margin-top: 28px; }
+    .reviews-actions { position: relative; display: flex; justify-content: center; margin-top: 28px; padding-bottom: 3mm; }
+    .reviews-actions::after { content: ""; position: absolute; right: 0; bottom: 0; left: 0; border-top: 1px solid var(--border); pointer-events: none; }
     .reviews-empty { margin: 0 0 4px; color: var(--muted); text-align: center; }
     .star-rating { position: relative; display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 4px; }
     .form-group .star-rating input { position: absolute; width: 1px; min-height: 0; height: 1px; padding: 0; border: 0; opacity: 0; }
