@@ -2453,7 +2453,7 @@ document.addEventListener("DOMContentLoaded", function () {
         <li data-i18n="consultationModalLi2">Ստացեք պատասխան և մասնագիտական ուղղորդում։</li>
         <li data-i18n="consultationModalLi3">Անհրաժեշտության դեպքում կօգնենք ընտրել համապատասխան մասնագետի Հայաստանում։</li>
       </ul>
-      <button class="consultation-info-action" type="button" onclick="closeModal('consultationInfoModal'); openPatientRequest();" data-i18n="consultationModalAction">Ուղարկել հարցում</button>
+      <button class="consultation-info-action" type="button" onclick="closeModal('consultationInfoModal'); openPatientRequest('onlineConsultation');" data-i18n="consultationModalAction">Ուղարկել հարցում</button>
     </div>
   </div>
 
@@ -2529,6 +2529,7 @@ document.addEventListener("DOMContentLoaded", function () {
           <label for="patientService" data-i18n="labelService">Անհրաժեշտ ծառայություն</label>
           <select id="patientService" name="service" required>
             <option value="" data-i18n="chooseService">Ընտրեք ծառայությունը</option>
+            <option value="Օնլայն խորհրդատվություն" data-i18n="optionOnlineConsultation">Օնլայն խորհրդատվություն</option>
             <option value="Թերապիա" data-i18n="optionTherapy">Թերապիա</option>
             <option value="Օրթոպեդիա" data-i18n="optionOrthopedics">Օրթոպեդիա</option>
             <option value="Վիրաբուժություն" data-i18n="optionSurgery">Վիրաբուժություն</option>
@@ -2972,6 +2973,7 @@ dentistMoreFreeTitle: "Անվճար գրանցում",
         optionCleaning: "Ատամների մաքրում",
         optionWhitening: "Ատամների սպիտակեցում",
         optionOther: "Այլ",
+        optionOnlineConsultation: "Օնլայն խորհրդատվություն",
         optionGeneral: "Ընդհանուր ստոմատոլոգիա",
 
         patientSubmit: "Ուղարկել հայտը",
@@ -3198,6 +3200,7 @@ dentistMoreFreeTitle: "Бесплатная регистрация",
         optionCleaning: "Чистка зубов",
         optionWhitening: "Отбеливание зубов",
         optionOther: "Другое",
+        optionOnlineConsultation: "Онлайн-консультация",
         optionGeneral: "Общая стоматология",
 
         patientSubmit: "Отправить заявку",
@@ -3429,6 +3432,7 @@ dentistMoreFreeTitle: "Free registration",
         optionCleaning: "Teeth cleaning",
         optionWhitening: "Teeth whitening",
         optionOther: "Other",
+        optionOnlineConsultation: "Online consultation",
         optionGeneral: "General dentistry",
 
         patientSubmit: "Submit request",
@@ -3794,6 +3798,7 @@ function toggleAboutCard(cardId) {
 
       if (serviceKey) {
         const serviceMap = {
+          onlineConsultation: "Օնլայն խորհրդատվություն",
           therapy: "Թերապիա",
           orthopedics: "Օրթոպեդիա",
           surgery: "Վիրաբուժություն",
