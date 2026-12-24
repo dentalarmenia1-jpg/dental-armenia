@@ -2379,6 +2379,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
   </main>
 
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">Dental Armenia</div>
+      <div class="footer-note">
+        <a class="privacy-link" id="footerPrivacyLink" href="/privacy-policy.html" data-i18n="privacyLink">Գաղտնիության քաղաքականություն</a>
+      </div>
+    </div>
+  </footer>
 
    <div class="sticky-contact">
   <a class="sticky-call" href="tel:+37455466266" data-i18n="stickyCall">📞 Զանգել</a>
@@ -3538,6 +3546,16 @@ const blogLink = document.getElementById("navBlog");
 
 if (blogLink) {
   blogLink.href = blogLinks[language];
+}
+
+const privacyPages = {
+  hy: "/privacy-policy.html",
+  ru: "/privacy-policy-ru.html",
+  en: "/privacy-policy-en.html"
+};
+const footerPrivacyLink = document.getElementById("footerPrivacyLink");
+if (footerPrivacyLink) {
+  footerPrivacyLink.href = privacyPages[language] || privacyPages.hy;
 }
 
 const serviceDetailPages = {
