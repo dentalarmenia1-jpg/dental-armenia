@@ -698,16 +698,19 @@
    
 .service-image-wrap {
   position: relative;
-  height: 240px;
+  width: 100%;
+  height: 300px;
   overflow: hidden;
   background: transparent;
 }
 
    
 .service-image {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: center;
   transition: transform 0.35s ease;
 }
 
@@ -1274,7 +1277,7 @@
       }
 
       .service-image-wrap {
-        height: 120px;
+        height: 190px;
       }
 
       .service-card p {
@@ -1374,7 +1377,7 @@
       }
 
           .service-image-wrap {
-        height: 100px;
+        height: 170px;
       }
     }
 
