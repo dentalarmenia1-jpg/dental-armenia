@@ -811,22 +811,44 @@
       justify-content: space-between;
       overflow: hidden;
       padding: 38px;
-      border: 1px solid #b9d4f1;
-      border-radius: 28px;
-      background: linear-gradient(145deg, #ffffff 0%, #f1f7ff 58%, #e5f0ff 100%);
-      box-shadow: 0 18px 45px rgba(35, 92, 155, .13);
+      border: 1px solid rgba(111, 164, 218, .42);
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(112, 174, 235, .20), transparent 36%),
+        linear-gradient(145deg, #ffffff 0%, #f5f9ff 48%, #e8f2ff 100%);
+      box-shadow: 0 20px 48px rgba(35, 92, 155, .15), inset 0 1px 0 rgba(255,255,255,.95);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .online-consultation-heading::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 38px;
+      right: 38px;
+      height: 4px;
+      border-radius: 0 0 8px 8px;
+      background: linear-gradient(90deg, #4b91d5, #9bc8f4, #4b91d5);
     }
 
     .online-consultation-heading::after {
       content: "";
       position: absolute;
-      width: 190px;
-      height: 190px;
-      right: -72px;
-      top: -76px;
+      width: 230px;
+      height: 230px;
+      right: -92px;
+      top: -100px;
+      border: 1px solid rgba(76, 145, 220, .15);
       border-radius: 50%;
-      background: rgba(76, 145, 220, .10);
+      box-shadow: 0 0 0 18px rgba(76, 145, 220, .045), 0 0 0 38px rgba(76, 145, 220, .035);
       pointer-events: none;
+    }
+
+    @media (hover: hover) {
+      .online-consultation-heading:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 26px 56px rgba(35, 92, 155, .19), inset 0 1px 0 rgba(255,255,255,.95);
+      }
     }
 
     .online-consultation-heading .consultation-top {
@@ -838,21 +860,24 @@
     }
 
     .online-consultation-heading .consultation-icon {
-      width: 58px;
-      height: 58px;
+      width: 66px;
+      height: 66px;
       display: grid;
       place-items: center;
-      border-radius: 18px;
+      border: 1px solid rgba(83, 145, 207, .16);
+      border-radius: 21px;
       color: #1764ad;
-      background: #e1efff;
-      font-size: 32px;
+      background: linear-gradient(145deg, #eaf4ff, #d8eaff);
+      box-shadow: 0 8px 18px rgba(50, 112, 176, .10);
+      font-size: 34px;
     }
 
     .online-consultation-heading .consultation-tag {
-      padding: 9px 15px;
+      padding: 10px 16px;
+      border: 1px solid rgba(83, 145, 207, .16);
       border-radius: 999px;
       color: #1764ad;
-      background: #e1efff;
+      background: rgba(225, 239, 255, .82);
       font-size: 13px;
       font-weight: 800;
       letter-spacing: .08em;
@@ -874,18 +899,24 @@
 
     .online-consultation-heading p {
       margin: 0;
-      color: #526b84;
+      max-width: 350px;
+      color: #4d6680;
       font-size: 16px;
-      line-height: 1.7;
+      line-height: 1.75;
     }
 
     .online-consultation-heading .consultation-bottom {
       position: relative;
       z-index: 1;
-      display: flex;
+      display: inline-flex;
+      align-self: flex-start;
       align-items: center;
-      gap: 9px;
-      color: #1764ad;
+      gap: 11px;
+      padding: 12px 16px;
+      border: 1px solid rgba(83, 145, 207, .18);
+      border-radius: 14px;
+      color: #155b9d;
+      background: rgba(255, 255, 255, .72);
       font-size: 15px;
       font-weight: 750;
     }
@@ -903,8 +934,8 @@
       .online-consultation-heading {
         width: 100%;
         aspect-ratio: 1 / 1;
-        padding: 24px;
-        border-radius: 22px;
+        padding: 26px;
+        border-radius: 24px;
       }
       .top-offers-title h2 { font-size: clamp(28px, 7vw, 34px); }
       .online-consultation-heading h3 { font-size: 25px; }
