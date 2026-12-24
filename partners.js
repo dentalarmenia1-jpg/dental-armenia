@@ -8,9 +8,9 @@ window.PARTNERS = [
     photo: "doctors/tigran-hunanyan.webp"
   },
   {
-    name: { hy: "Էլեն Պրոշյան", ru: "Элен Прошян", en: "Elen Proshyan" },
-    specialty: { hy: "", ru: "", en: "" },
-    city: { hy: "Երևան", ru: "Ереван", en: "Yerevan" },
+    name: { hy: "Էլեն Պռոշյան", ru: "Элен Прошян", en: "Elen Proshyan" },
+    specialty: { hy: "Թերապիա", ru: "Терапия", en: "Therapy" },
+    city: { hy: "Քաղաք Երևան · 01.11.2026", ru: "Город Ереван · 01.11.2026", en: "City of Yerevan · 01.11.2026" },
     bio: { hy: "", ru: "", en: "" },
     photo: "doctors/elen-proshyan.webp"
   },
