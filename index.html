@@ -2525,7 +2525,7 @@ document.addEventListener("DOMContentLoaded", function () {
           >
         </div>
 
-        <div class="form-group">
+        <div class="form-group" id="patientServiceGroup">
           <label for="patientService" data-i18n="labelService">Անհրաժեշտ ծառայություն</label>
           <select id="patientService" name="service" required>
             <option value="" data-i18n="chooseService">Ընտրեք ծառայությունը</option>
@@ -3794,11 +3794,17 @@ function toggleAboutCard(cardId) {
     }
 
     function openPatientRequest(serviceKey) {
-      openModal("patientModal");
+      const serviceSelect = document.getElementById("patientService");
+      const serviceGroup = document.getElementById("patientServiceGroup");
+      const isOnlineConsultation = serviceKey === "onlineConsultation";
 
-      if (serviceKey) {
+      // Օնլայն խորհրդատվության հայտի դեպքում ծառայության ընտրությունը թաքցնում ենք,
+      // իսկ արժեքը ֆիքսում ենք, որպեսզի հայտը գրանցվի ճիշտ տեսակով։
+      if (serviceGroup) serviceGroup.hidden = isOnlineConsultation;
+      if (isOnlineConsultation && serviceSelect) {
+        serviceSelect.value = "Օնլայն խորհրդատվություն";
+      } else if (serviceSelect && serviceKey) {
         const serviceMap = {
-          onlineConsultation: "Օնլայն խորհրդատվություն",
           therapy: "Թերապիա",
           orthopedics: "Օրթոպեդիա",
           surgery: "Վիրաբուժություն",
@@ -3807,12 +3813,10 @@ function toggleAboutCard(cardId) {
           orthodontics: "Օրթոդոնտիա",
           hygiene: "Ատամների մաքրում"
         };
-
-        const serviceSelect = document.getElementById("patientService");
-        if (serviceMap[serviceKey]) {
-          serviceSelect.value = serviceMap[serviceKey];
-        }
+        if (serviceMap[serviceKey]) serviceSelect.value = serviceMap[serviceKey];
       }
+
+      openModal("patientModal");
     }
 
     function openDoctorRegistration() {
