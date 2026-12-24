@@ -861,10 +861,14 @@
     }
 
     .consultation-more-button {
+      position: absolute;
+      left: 4.5%;
+      bottom: 5%;
+      z-index: 3;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-top: 16px;
+      margin: 0;
       min-height: 40px;
       padding: 9px 22px;
       border: 0;
@@ -939,7 +943,8 @@
         line-height: 1.35;
       }
       .consultation-more-button {
-        margin-top: 7px;
+        left: 4%;
+        bottom: 4%;
         min-height: 28px;
         padding: 5px 12px;
         font-size: 10px;
@@ -2115,8 +2120,8 @@ body.modal-open .sticky-contact { display: none; }
         <div class="consultation-image-copy">
           <h3>Խորհրդատվություն աշխարհի ցանկացած կետից</h3>
           <p>Կապնվեք մեզ հետ, և մեր մասնագետները կպատասխանեն ձեզ անհանգստացնող հարցերին։</p>
-          <button class="consultation-more-button" type="button" onclick="openModal('consultationInfoModal')">Ավելին</button>
         </div>
+        <button class="consultation-more-button" type="button" onclick="openModal('consultationInfoModal')">Ավելին</button>
       </div>
       <div class="top-offers-bottom-divider" aria-hidden="true"></div>
     </div>
