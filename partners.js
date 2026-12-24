@@ -37,8 +37,8 @@ window.PARTNERS = [
   },
   {
     name: { hy: "Արթուր Սիմոնյան", ru: "Артур Симонян", en: "Artur Simonyan" },
-    specialty: { hy: "", ru: "", en: "" },
-    city: { hy: "Երևան", ru: "Ереван", en: "Yerevan" },
+    specialty: { hy: "Օրթոպեդիա", ru: "Ортопедия", en: "Orthopedics" },
+    city: { hy: "Քաղաք Երևան · 06.11.2026", ru: "Город Ереван · 06.11.2026", en: "City of Yerevan · 06.11.2026" },
     bio: { hy: "", ru: "", en: "" },
     photo: "doctors/artur-simonyan.webp"
   },
