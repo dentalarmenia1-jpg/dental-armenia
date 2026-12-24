@@ -830,8 +830,13 @@
     }
 
     .consultation-image-label {
+      position: absolute;
+      z-index: 2;
+      top: 50%;
+      left: 70%;
+      transform: translate(-50%, -50%);
       display: inline-block;
-      margin-bottom: 13px;
+      margin: 0;
       padding: 6px 15px;
       border-radius: 999px;
       color: #fff;
@@ -2106,8 +2111,8 @@ body.modal-open .sticky-contact { display: none; }
           loading="lazy"
           decoding="async"
         >
+        <span class="consultation-image-label">ՕՆԼԱՅՆ</span>
         <div class="consultation-image-copy">
-          <span class="consultation-image-label">ՕՆԼԱՅՆ</span>
           <h3>Խորհրդատվություն աշխարհի ցանկացած կետից</h3>
           <p>Կապնվեք մեզ հետ, և մեր մասնագետները կպատասխանեն ձեզ անհանգստացնող հարցերին։</p>
           <button class="consultation-more-button" type="button" onclick="openModal('consultationInfoModal')">Ավելին</button>
