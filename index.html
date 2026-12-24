@@ -682,7 +682,7 @@
     .services-slider .service-card {
       overflow: hidden;
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 18px;
       background: var(--surface);
       box-shadow: var(--shadow);
       transition:
@@ -701,8 +701,8 @@
   width: 100%;
   height: 250px;
   overflow: hidden;
-  border-radius: 9px !important;
-  clip-path: inset(0 round 9px);
+  border-radius: 18px 18px 0 0 !important;
+  clip-path: inset(0 round 18px 18px 0 0);
   background: transparent;
 }
 
@@ -711,7 +711,7 @@
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: 9px !important;
+  border-radius: 18px 18px 0 0 !important;
   object-fit: contain;
   object-position: center;
   transition: transform 0.35s ease;
