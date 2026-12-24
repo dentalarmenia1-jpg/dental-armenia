@@ -44,8 +44,8 @@ window.PARTNERS = [
   },
   {
     name: { hy: "Համլետ Նահապետյան", ru: "Гамлет Нахапетян", en: "Hamlet Nahapetyan" },
-    specialty: { hy: "", ru: "", en: "" },
-    city: { hy: "Երևան", ru: "Ереван", en: "Yerevan" },
+    specialty: { hy: "Օրթոպեդիա", ru: "Ортопедия", en: "Orthopedics" },
+    city: { hy: "Քաղաք Երևան · 08.11.2026", ru: "Город Ереван · 08.11.2026", en: "City of Yerevan · 08.11.2026" },
     bio: { hy: "", ru: "", en: "" },
     photo: "doctors/hamlet-nahapetyan.webp"
   },
