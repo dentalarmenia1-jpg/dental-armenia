@@ -102,6 +102,16 @@
   style.id = "da-utility-bar-style";
   style.textContent = css;
   document.head.appendChild(style);
+  // On the homepage, open the patient form in place instead of reloading the page.
+  const requestLink = bar.querySelector(".da-request");
+  if (isHome && requestLink) {
+    requestLink.addEventListener("click", function(event) {
+      if (typeof window.openPatientRequest === "function") {
+        event.preventDefault();
+        window.openPatientRequest();
+      }
+    });
+  }
   document.body.insertBefore(bar, document.body.firstChild);
 
   // Compact site search: desktop before the first navigation link,
