@@ -1,0 +1,80 @@
+/* DENTAL ARMENIA — ISOLATED NEW YEAR DECORATION BLOCK
+   Remove the two da-holiday references from index.html and delete these files to uninstall. */
+#da-holiday-decor {
+  position: fixed;
+  inset: 0;
+  z-index: 101;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint;
+}
+#da-holiday-decor .da-garland {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 34px;
+  opacity: .98;
+  background:
+    radial-gradient(ellipse at 5% 0%, transparent 0 24px, #8b2434 25px 27px, transparent 28px) 0 0 / 190px 34px repeat-x;
+}
+#da-holiday-decor .da-garland::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle, #ffe6a1 0 3px, #b77b28 3.5px 4.5px, transparent 5px) 12px 19px / 42px 30px repeat-x,
+    radial-gradient(circle, #c43b42 0 4px, #7f202b 4.5px 5.5px, transparent 6px) 32px 24px / 84px 30px repeat-x,
+    radial-gradient(circle, #f5f0d7 0 3px, #b89a5b 3.5px 4.5px, transparent 5px) 53px 16px / 126px 30px repeat-x;
+  filter: drop-shadow(0 1px 3px rgba(93, 47, 20, .25));
+}
+#da-holiday-decor .da-corner {
+  position: absolute;
+  top: 86px;
+  width: 74px;
+  height: 118px;
+  opacity: .82;
+}
+#da-holiday-decor .da-corner-left { left: 0; }
+#da-holiday-decor .da-corner-right { right: 0; transform: scaleX(-1); }
+#da-holiday-decor .da-corner::before {
+  content: "✦";
+  position: absolute;
+  top: 4px;
+  left: 10px;
+  color: #c69a4d;
+  font-size: 25px;
+  text-shadow: 0 1px 5px rgba(145, 91, 34, .25);
+}
+#da-holiday-decor .da-corner::after {
+  content: "❄";
+  position: absolute;
+  top: 43px;
+  left: 26px;
+  color: #b43b42;
+  font-size: 22px;
+  text-shadow: 0 1px 5px rgba(145, 35, 45, .18);
+}
+#da-holiday-decor .da-flake {
+  position: absolute;
+  top: -24px;
+  color: #c7a45e;
+  font-family: Georgia, serif;
+  line-height: 1;
+  text-shadow: 0 1px 5px rgba(120, 84, 35, .18);
+  animation: da-holiday-fall linear infinite;
+}
+@keyframes da-holiday-fall {
+  from { transform: translate3d(0, -4vh, 0) rotate(0deg); }
+  to { transform: translate3d(22px, 108vh, 0) rotate(240deg); }
+}
+@media (max-width: 760px) {
+  #da-holiday-decor .da-garland { height: 27px; }
+  #da-holiday-decor .da-corner { top: 78px; width: 42px; height: 76px; opacity: .55; }
+  #da-holiday-decor .da-corner::before { font-size: 18px; left: 4px; }
+  #da-holiday-decor .da-corner::after { font-size: 16px; left: 15px; top: 34px; }
+  #da-holiday-decor .da-flake { opacity: .38 !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #da-holiday-decor .da-flake { display: none; }
+}
