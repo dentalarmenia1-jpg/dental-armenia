@@ -3852,6 +3852,8 @@ function toggleAboutCard(cardId) {
 
       openModal("patientModal");
     }
+    // Expose the request opener so the shared top utility bar can open the modal directly.
+    window.openPatientRequest = openPatientRequest;
 
     function openDoctorRegistration() {
       openModal("doctorModal");
