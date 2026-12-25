@@ -2295,7 +2295,7 @@ body.modal-open .sticky-contact { display: none; }
   .about-more>div{padding-top:14px}
   .about-faq-text{position:relative;padding-bottom:8mm;margin-bottom:8mm}
   .about-faq-text::after,.faq-list::after{content:"";position:absolute;bottom:0;left:50%;width:min(1160px,calc(100% - 40px));border-top:1px solid var(--border);transform:translateX(-50%);pointer-events:none}
-  .faq-list{position:relative;max-width:820px;margin:0 auto;padding-bottom:8mm;margin-bottom:8mm}
+  .faq-list{position:relative;max-width:820px;margin:0 auto;padding-bottom:8mm;margin-bottom:0}
   
   .faq-list details{margin-top:10px;padding:16px 18px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
   .faq-list summary{display:flex;justify-content:space-between;gap:12px;font-weight:700;cursor:pointer;list-style:none}
@@ -2332,6 +2332,8 @@ body.modal-open .sticky-contact { display: none; }
     </div>
   </div>
 </section>
+
+  <div class="language-notice"><span data-i18n="languageNoticeGreeting" style="display:block;margin-bottom:6px;">Հարգելի այցելու</span><span data-i18n="languageNoticeText">Կայքում ցանկացած խնդիր հայտնաբերելիս խնդրում ենք տեղեկացնել․ մեր մասնագետները կգտնեն պատճառը և կվերացնեն խնդիրը։</span></div>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -2381,8 +2383,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
   </main>
-
-  <div class="language-notice"><span data-i18n="languageNoticeGreeting" style="display:block;margin-bottom:6px;">Հարգելի այցելու</span><span data-i18n="languageNoticeText">Կայքում ցանկացած խնդիր հայտնաբերելիս խնդրում ենք տեղեկացնել․ մեր մասնագետները կգտնեն պատճառը և կվերացնեն խնդիրը։</span></div>
 
   <footer class="site-footer">
     <div class="container footer-inner">
