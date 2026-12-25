@@ -3629,6 +3629,18 @@ document.querySelectorAll(".service-more").forEach((link) => {
         }
       });
 
+      // «Մեր մասին» բաժինը թարմացնում ենք նաև առանձին՝
+      // լեզվի ընտրությունից անմիջապես հետո։
+      const aboutSection = document.querySelector("#about");
+      const aboutContainer = aboutSection && aboutSection.closest("#faq");
+      if (aboutContainer) {
+        aboutContainer.querySelectorAll("[data-i18n]").forEach((element) => {
+          const key = element.getAttribute("data-i18n");
+          const value = translations[language][key];
+          if (typeof value === "string") element.textContent = value;
+        });
+      }
+
       document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
         const key = element.getAttribute("data-i18n-placeholder");
         const value = translations[language][key];
