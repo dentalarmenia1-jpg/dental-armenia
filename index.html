@@ -1253,6 +1253,10 @@
     }
 
     .language-notice{margin:0;padding:30px 24px;background:#1b5c53;color:#fff;text-align:center;font-size:16px;line-height:1.75;font-weight:600}
+    .notice-sections{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;max-width:1160px;margin:24px auto 0;border-top:1px solid rgba(255,255,255,.35);padding-top:18px}
+    .notice-sections>div{padding:8px 14px;font-weight:700}
+    .notice-sections>div+div{border-left:1px solid rgba(255,255,255,.35)}
+    @media(max-width:640px){.notice-sections{grid-template-columns:repeat(2,minmax(0,1fr))}.notice-sections>div:nth-child(3){border-left:0}.notice-sections>div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.35)}}
 
     /* FOOTER */
 
@@ -2337,7 +2341,7 @@ body.modal-open .sticky-contact { display: none; }
   </div>
 </section>
 
-  <div class="language-notice"><span data-i18n="languageNoticeGreeting" style="display:block;margin-bottom:6px;">Հարգելի այցելու</span><span data-i18n="languageNoticeText">Կայքում ցանկացած խնդիր հայտնաբերելիս խնդրում ենք տեղեկացնել․ մեր մասնագետները կգտնեն պատճառը և կվերացնեն խնդիրը։</span></div>
+  <div class="language-notice"><span data-i18n="languageNoticeGreeting" style="display:block;margin-bottom:6px;">Հարգելի այցելու</span><span data-i18n="languageNoticeText">Կայքում ցանկացած խնդիր հայտնաբերելիս խնդրում ենք տեղեկացնել․ մեր մասնագետները կգտնեն պատճառը և կվերացնեն խնդիրը։</span><div class="notice-sections"><div data-i18n="noticeMain">Հիմնական</div><div data-i18n="noticeOther">Այլ տեղեկություններ</div><div data-i18n="noticeWork">Աշխատանք</div><div data-i18n="noticeData">Տվյալներ</div></div></div>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -2354,7 +2358,7 @@ body.modal-open .sticky-contact { display: none; }
 document.addEventListener("DOMContentLoaded", function () {
   if (typeof translations === "undefined") return;
   Object.assign(translations.hy, {
-    faqEyebrow:"FAQ", faqTitle:"Հաճախ տրվող հարցեր",
+    faqEyebrow:"FAQ", faqTitle:"Հաճախ տրվող հարցեր", noticeMain:"Հիմնական", noticeOther:"Այլ տեղեկություններ", noticeWork:"Աշխատանք", noticeData:"Տվյալներ",
     faq1q:"Ինչպե՞ս եք աշխատում։", faq1a:"Դուք ընտրում եք ծառայությունը և ուղարկում հայտ։ Մենք կապնվում ենք ձեզ հետ, պարզում ենք ձեր իրավիճակը և օգնում ենք գտնել համապատասխան ատամնաբույժ։ Բուժման վերաբերյալ որոշումներն ընդունում է բժիշկը։",
     faq2q:"Որքա՞ն արժե իմպլանտը։", faq2a:"Արժեքը կախված է կոնկրետ դեպքից, ընտրված մասնագետից և օգտագործվող նյութերից։ Մանրամասները կճշտվեն զրույցի ընթացքում։",
     faq3q:"Ցավո՞ւմ է ատամի հեռացումը։", faq3a:"Զգացողությունները անհատական են։ Նման միջամտությունները սովորաբար կատարվում են տեղային անզգայացմամբ, իսկ մանրամասները բժիշկը կբացատրի ձեզ նախապես։",
@@ -2362,7 +2366,7 @@ document.addEventListener("DOMContentLoaded", function () {
     faq5q:"Ի՞նչ է լինում հայտ ուղարկելուց հետո։", faq5a:"Մենք կապնվում ենք ձեզ հետ նշված հեռախոսահամարով՝ ձեր իրավիճակը պարզելու և հաջորդ քայլերը քննարկելու համար։"
   });
   Object.assign(translations.ru, {
-    faqEyebrow:"FAQ", faqTitle:"Частые вопросы",
+    faqEyebrow:"FAQ", faqTitle:"Частые вопросы", noticeMain:"Основное", noticeOther:"Другая информация", noticeWork:"Работа", noticeData:"Данные",
     faq1q:"Как вы работаете?", faq1a:"Вы выбираете услугу и отправляете заявку. Мы связываемся с вами, уточняем вашу ситуацию и помогаем найти подходящего стоматолога. Решения о лечении принимает врач.",
     faq2q:"Сколько стоит имплант?", faq2a:"Стоимость зависит от конкретного случая, выбранного специалиста и используемых материалов. Подробности уточняются в разговоре.",
     faq3q:"Больно ли удалять зуб?", faq3a:"Ощущения индивидуальны. Подобные вмешательства обычно проводят под местной анестезией, а подробности врач объяснит вам заранее.",
@@ -2370,7 +2374,7 @@ document.addEventListener("DOMContentLoaded", function () {
     faq5q:"Что происходит после отправки заявки?", faq5a:"Мы связываемся с вами по указанному номеру, чтобы уточнить ситуацию и обсудить дальнейшие шаги."
   });
   Object.assign(translations.en, {
-    faqEyebrow:"FAQ", faqTitle:"Frequently asked questions",
+    faqEyebrow:"FAQ", faqTitle:"Frequently asked questions", noticeMain:"Main", noticeOther:"Other information", noticeWork:"Work", noticeData:"Data",
     faq1q:"How do you work?", faq1a:"You choose a service and send a request. We contact you, learn about your situation and help you find a suitable dentist. Treatment decisions are made by the doctor.",
     faq2q:"How much does an implant cost?", faq2a:"The cost depends on the specific case, the chosen specialist and the materials used. Details are clarified during the conversation.",
     faq3q:"Does tooth extraction hurt?", faq3a:"Sensations are individual. Such procedures are usually done under local anesthesia, and the doctor will explain the details to you in advance.",
