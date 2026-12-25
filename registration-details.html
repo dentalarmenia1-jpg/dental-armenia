@@ -23,10 +23,6 @@ button{font:inherit;cursor:pointer}
 .brand-text{display:flex;flex-direction:column;line-height:1.25}
 .brand-name{font-size:19px;font-weight:800;letter-spacing:-.4px}
 .brand-subtitle{margin-top:4px;color:var(--muted);font-size:11px}
-.language-switcher{display:flex;align-items:center;gap:6px;padding:5px 7px;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:var(--primary-dark);box-shadow:0 5px 14px rgba(27,92,83,.16)}
-.language-switcher button{display:grid;width:38px;height:36px;place-items:center;padding:4px;border:1px solid transparent;border-radius:10px;background:transparent;opacity:.7;transition:.2s ease}
-.language-switcher button:hover,.language-switcher button.active{background:var(--primary-light);border-color:var(--border);opacity:1}
-.language-switcher img{width:25px;height:19px;border-radius:3px;object-fit:cover}
 main{padding:64px 0 76px}
 .panel{width:min(900px,calc(100% - 40px));margin:0 auto;padding:clamp(24px,5vw,44px);border:1px solid var(--border);border-radius:22px;background:#fff;box-shadow:var(--shadow)}
 .eyebrow{display:inline-block;margin-bottom:12px;color:var(--primary);font-size:13px;font-weight:800;letter-spacing:1px}
@@ -39,8 +35,8 @@ li:before{content:"✓";position:absolute;left:0;top:0;color:var(--primary);font
 .actions{margin-top:28px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border:1px solid transparent;border-radius:12px;background:var(--primary-light);color:var(--primary-dark);font-weight:700;transition:background .2s ease,transform .2s ease,box-shadow .2s ease}
 .btn:hover{background:#cce5dc;transform:translateY(-2px)}
-@media(max-width:600px){.container{width:calc(100% - 24px)}.header-inner{min-height:68px;gap:10px;padding:6px 12px;margin:6px auto}.brand{gap:8px}.brand-logo{width:54px;height:54px;flex-basis:48px}.brand-name{font-size:16px}.brand-subtitle{font-size:10px}.language-switcher{gap:2px;padding:4px}.language-switcher button{width:32px;height:32px;padding:3px}.language-switcher img{width:23px;height:17px}main{padding:38px 0 52px}.panel{width:calc(100% - 24px)}}
-@media(max-width:360px){.brand-subtitle{display:none}.brand-logo{width:48px;height:48px;flex-basis:44px}.brand-name{font-size:15px}.language-switcher button{width:29px}}
+@media(max-width:600px){.container{width:calc(100% - 24px)}.header-inner{min-height:68px;gap:10px;padding:6px 12px;margin:6px auto}.brand{gap:8px}.brand-logo{width:54px;height:54px;flex-basis:48px}.brand-name{font-size:16px}.brand-subtitle{font-size:10px}main{padding:38px 0 52px}.panel{width:calc(100% - 24px)}}
+@media(max-width:360px){.brand-subtitle{display:none}.brand-logo{width:48px;height:48px;flex-basis:44px}.brand-name{font-size:15px}}
 </style>
 </head>
 <body>
@@ -49,11 +45,6 @@ li:before{content:"✓";position:absolute;left:0;top:0;color:var(--primary);font
 <img class="brand-logo" src="/logo.webp" alt="Dental Armenia logo" width="58" height="58">
 <span class="brand-text"><span class="brand-name">Dental Armenia</span><span class="brand-subtitle">Ատամնաբույժ գտնելն անվճար է</span></span>
 </a>
-<div class="language-switcher" aria-label="Choose language">
-<button type="button" data-lang="hy" class="active" aria-label="Հայերեն" title="Հայերեն"><img src="/armenia.webp" alt="Հայերեն" width="25" height="19"></button>
-<button type="button" data-lang="ru" aria-label="Русский" title="Русский"><img src="/russia.jpg" alt="Русский" width="25" height="19"></button>
-<button type="button" data-lang="en" aria-label="English" title="English"><img src="/usa.webp" alt="English" width="25" height="19"></button>
-</div>
 </div></header>
 <main><div class="wrap"><article class="panel" id="details" aria-live="polite">
 <div class="eyebrow" id="details-eyebrow">ՊԱՑԻԵՆՏԻ ՀԱՅՏ</div>
