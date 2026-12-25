@@ -1263,10 +1263,11 @@
 
     .site-footer {
       position: relative;
-      margin-top: 70px;
+      margin-top: 0;
       padding: 28px 0;
       border-top: 0;
-      background: #edf3fa;
+      background: #1b5c53;
+      color: #fff;
     }
 
     .site-footer::before {
@@ -1275,7 +1276,7 @@
       top: 0;
       left: 50%;
       width: min(1160px, calc(100% - 40px));
-      border-top: 1px solid var(--border);
+      border-top: 1px solid rgba(255,255,255,.35);
       transform: translateX(-50%);
       pointer-events: none;
     }
@@ -1292,10 +1293,12 @@
     }
 
     .footer-note {
-      color: var(--muted);
+      color: rgba(255,255,255,.9);
       font-size: 12px;
       text-align: right;
     }
+
+    .privacy-link{color:inherit}
 
     /* MODALS */
 
