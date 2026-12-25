@@ -69,24 +69,24 @@ const copy={
 hy:{
 patient:{eyebrow:"ՊԱՑԻԵՆՏԻ ՀԱՅՏ",title:"Ինչպե՞ս ուղարկել պացիենտի հայտ",lead:"Ուղարկեք հայտը Dental Armenia-ին, և մենք անձամբ կկապվենք ձեզ հետ՝ հասկանալու ձեր կարիքներն ու օգնելու ընտրել համապատասխան մասնագետ։",steps:["Լրացրեք անունը, հեռախոսահամարը և քաղաքը։","Ընտրեք անհրաժեշտ ատամնաբուժական ծառայությունը և ցանկության դեպքում ավելացրեք մեկնաբանություն։","Մենք կկապվենք ձեզ հետ, կճշտենք մանրամասները և կօգնենք ընտրել համապատասխան բժիշկ կամ կլինիկա։","Ձեր համաձայնությամբ հայտը կփոխանցվի համապատասխան մասնագետին։"],note:"Մասնագետ գտնելու ծառայությունն անվճար է։ Բուժման արժեքը որոշում է ընտրված բժիշկը կամ կլինիկան։"},
 doctor:{eyebrow:"ԲԺՇԿԻ ԳՐԱՆՑՈՒՄ",title:"Ինչպե՞ս գրանցվել որպես բժիշկ",lead:"Եթե ատամնաբույժ եք կամ ներկայացնում եք կլինիկա, կարող եք հայտ ուղարկել՝ Dental Armenia-ի հետ համագործակցությունը քննարկելու համար։",steps:["Նշեք ձեր անունը, հեռախոսահամարը և քաղաքը։","Ընտրեք մասնագիտացումը և լրացրեք կլինիկայի հասցեն։","Անհրաժեշտության դեպքում նշեք աշխատավայրի կամ կլինիկայի անվանումը և հավելյալ տեղեկություն։","Մենք կկապվենք ձեզ հետ՝ քննարկելու համագործակցության, մասնագետի ներկայացման և գրանցման հաջորդ քայլերը։"],note:"Հայտի ուղարկումը դեռ չի նշանակում ավտոմատ գրանցում․ մանրամասները կհամաձայնեցվեն Dental Armenia-ի հետ կապից հետո։"},
-back:"Գլխավոր էջ",request:"Ուղարկել հայտ"
+back:"Գլխավոր էջ",request:"Ուղարկել հայտ",subtitle:"Ատամնաբույժ գտնելն անվճար է"
 },
 ru:{
 patient:{eyebrow:"ЗАЯВКА ПАЦИЕНТА",title:"Как отправить заявку пациента",lead:"Отправьте заявку в Dental Armenia, и мы лично свяжемся с вами, чтобы понять ваши потребности и помочь выбрать подходящего специалиста.",steps:["Укажите имя, номер телефона и город.","Выберите необходимую стоматологическую услугу и при желании добавьте комментарий.","Мы свяжемся с вами, уточним детали и поможем выбрать подходящего врача или клинику.","С вашего согласия заявка будет передана соответствующему специалисту."],note:"Помощь в поиске специалиста бесплатна. Стоимость лечения определяет выбранный врач или клиника."},
 doctor:{eyebrow:"РЕГИСТРАЦИЯ ВРАЧА",title:"Как зарегистрироваться в качестве врача",lead:"Если вы стоматолог или представляете клинику, отправьте заявку, чтобы обсудить сотрудничество с Dental Armenia.",steps:["Укажите имя, номер телефона и город.","Выберите специализацию и укажите адрес клиники.","При необходимости укажите место работы или название клиники и дополнительную информацию.","Мы свяжемся с вами, чтобы обсудить сотрудничество, представление специалиста и дальнейшие шаги регистрации."],note:"Отправка заявки не означает автоматическую регистрацию. Детали будут согласованы после связи с Dental Armenia."},
-back:"Главная страница",request:"Оставить заявку"
+back:"Главная страница",request:"Оставить заявку",subtitle:"Найти стоматолога — бесплатно"
 },
 en:{
 patient:{eyebrow:"PATIENT REQUEST",title:"How to submit a patient request",lead:"Send your request to Dental Armenia. We will contact you personally to understand your needs and help you choose a suitable specialist.",steps:["Enter your name, phone number and city.","Choose the dental service you need and add a comment if you wish.","We will contact you, clarify the details and help you choose a suitable dentist or clinic.","With your consent, your request will be forwarded to the relevant specialist."],note:"Our help with finding a specialist is free. The selected dentist or clinic determines the treatment cost."},
 doctor:{eyebrow:"DOCTOR REGISTRATION",title:"How to register as a dentist",lead:"If you are a dentist or represent a clinic, you can submit a request to discuss cooperation with Dental Armenia.",steps:["Enter your name, phone number and city.","Choose your specialty and provide the clinic address.","If necessary, add your workplace or clinic name and any additional information.","We will contact you to discuss cooperation, presenting the specialist and the next registration steps."],note:"Submitting a request does not mean automatic registration. The details will be agreed after Dental Armenia contacts you."},
-back:"Home",request:"Send a request"
+back:"Home",request:"Send a request",subtitle:"Finding a dentist is free"
 }
 };
 const params=new URLSearchParams(location.search);
 let type=params.get("type")==="doctor"?"doctor":"patient";
-let lang=["hy","ru","en"].includes(params.get("lang"))?params.get("lang"):"hy";
+let savedLang="hy";try{savedLang=localStorage.getItem("da_language")||"hy"}catch(e){}\nlet lang=["hy","ru","en"].includes(params.get("lang"))?params.get("lang"): (["hy","ru","en"].includes(savedLang)?savedLang:"hy");
 function render(){
-const t=copy[lang][type];document.documentElement.lang=lang;
+const t=copy[lang][type];document.documentElement.lang=lang;\ndocument.querySelector(".brand-subtitle").textContent=copy[lang].subtitle;
 document.title=t.title+" | Dental Armenia";
 document.getElementById("details-eyebrow").textContent=t.eyebrow;
 document.getElementById("details-title").textContent=t.title;
