@@ -75,8 +75,6 @@
     '.site-header .brand-logo{width:72px!important;height:72px!important;flex:0 0 72px!important;object-fit:contain!important}',
     '.site-header .brand{position:relative!important}',
     '.site-header .brand-name,.site-header .main-nav a,.site-header .menu-toggle{color:#173d2d!important}',
-    '.site-header .brand-name::after{content:"🎄";display:inline-block;margin-left:calc(9px + 8mm);font-size:1.2em;line-height:1;vertical-align:baseline}',
-    '@media(max-width:760px){.site-header .brand-name::after{margin-left:calc(7px + 13mm);font-size:1.15em;transform:translateX(5mm)}}',
     '.site-header .brand-subtitle{display:block!important;color:#526b5d!important;margin-top:2px!important;font-size:11px!important;font-weight:500!important;line-height:1.2!important;letter-spacing:0!important}',
     '.site-header .main-nav a:hover{color:#8a6b3f!important}',
     '.site-header .da-site-search{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;margin:0;padding:0}',
