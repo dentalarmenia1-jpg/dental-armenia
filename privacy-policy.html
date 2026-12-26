@@ -56,7 +56,28 @@
     .lang a[aria-current="page"]{background:var(--primary);color:#fff}
     .bar-right{display:flex;align-items:center;gap:10px}
     @media (max-width:640px){.bar{flex-wrap:wrap}.bar-right{width:100%;justify-content:space-between}}
-  </style>
+  
+/* Dental Armenia shared service-page design */
+:root{--primary:#27796e;--dark:#1b5c53;--bg:#f3f8f6;--surface:#e9f3ef;--text:#203b37;--muted:#49635d;--border:#cddfd8;--shadow:0 10px 30px rgba(33,78,68,.09)}
+body{background:var(--bg);color:var(--text);font-family:"Noto Sans Armenian",Roboto,Arial,sans-serif;line-height:1.7}
+header{background:transparent;border:0;backdrop-filter:none;top:42px}
+.bar{width:min(1080px,calc(100% - 36px));max-width:none;min-height:82px;margin:8px auto;padding:8px 20px;border:1px solid rgba(23,61,45,.22);border-radius:999px;background:#F5F0E6;box-shadow:0 3px 12px rgba(23,61,45,.08)}
+.brand img{width:60px;height:60px}
+main{width:min(1080px,calc(100% - 36px));max-width:none;margin:0 auto;padding:48px 28px 56px;border:1px solid var(--border);border-radius:20px;background:#fff;box-shadow:var(--shadow)}
+h1{font-size:clamp(30px,4.5vw,44px);line-height:1.2;margin:0 0 12px;color:var(--text)}
+h2{font-size:clamp(22px,3vw,29px);line-height:1.3;margin:34px 0 12px;color:var(--text);scroll-margin-top:100px}
+h3{font-size:18px;margin:22px 0 8px}
+.meta{color:var(--muted);font-size:13px;margin-bottom:24px}
+.toc{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px 24px;margin:24px 0}
+table{border-color:var(--border);border-radius:14px}
+th{background:var(--surface)}
+.note{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px 22px}
+.contact-box{background:linear-gradient(135deg,var(--dark),var(--primary));border-radius:20px;padding:28px}
+footer{background:#e9f3ef;border-top:1px solid var(--border)}
+.footer-inner{max-width:1080px}
+@media(max-width:760px){.bar{width:calc(100% - 24px);min-height:70px;padding:6px 12px;gap:8px;background:#F4EAD7}.brand img{width:52px;height:52px}main{width:calc(100% - 24px);padding:28px 18px 36px}.toc ol{columns:1}.bar-right{width:auto;gap:6px;flex-wrap:wrap}.back{padding:7px 10px;font-size:13px}}
+
+</style>
   <script src="/consent.js" defer></script>
   <script src="/utility-bar.js" defer></script>
 </head>
