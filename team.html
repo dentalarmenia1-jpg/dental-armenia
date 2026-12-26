@@ -143,7 +143,10 @@ footer{border-top:1px solid var(--border);padding:28px 0;background:#e9f3ef;colo
 @media(max-width:760px){.team-title-wrap{padding-top:33mm}}
 
 /* Founder profile */
-.founder-card{max-width:560px;margin:calc(8px + 4mm) 0 30px;padding:clamp(17px,2.5vw,24px);border:1px solid #d8e4d9;border-radius:22px;background:linear-gradient(135deg,#fff 0%,#f5f1e8 100%);box-shadow:0 12px 32px rgba(23,61,45,.08)}
+.team-cards{display:grid;grid-template-columns:repeat(2,minmax(0,560px));gap:18px;align-items:start;margin-top:calc(8px + 4mm)}
+.founder-card{max-width:560px;margin:0;padding:clamp(17px,2.5vw,24px);border:1px solid #d8e4d9;border-radius:22px;background:linear-gradient(135deg,#fff 0%,#f5f1e8 100%);box-shadow:0 12px 32px rgba(23,61,45,.08)}
+.assistant-card{min-height:100%}
+@media(max-width:760px){.team-cards{grid-template-columns:minmax(0,560px)}}
 .founder-top{display:block}
 .founder-eyebrow{margin:0 0 5px;color:#8a6b3f;font-size:13px;font-weight:800;letter-spacing:.03em}
 .founder-name{margin:0;color:#173D2D;font-size:clamp(21px,2.8vw,26px);font-weight:800;line-height:1.25}
@@ -156,7 +159,7 @@ footer{border-top:1px solid var(--border);padding:28px 0;background:#e9f3ef;colo
 .founder-more summary:hover{background:#1b5c53}
 .founder-more-content{padding:10px 2px 0;color:#49635d;line-height:1.75}
 .founder-more-content p{margin:0 0 10px}
-@media(max-width:520px){.founder-card{margin-top:calc(4px + 4mm);padding:17px}}
+@media(max-width:520px){.team-cards{margin-top:calc(4px + 4mm)}.founder-card{padding:17px}}
 
 </style>
   <script src="/consent.js" defer></script>
@@ -186,6 +189,7 @@ footer{border-top:1px solid var(--border);padding:28px 0;background:#e9f3ef;colo
 
 <main class="container team-title-wrap">
 <h1 class="team-title">Աշխատակազմ</h1>
+<div class="team-cards">
 <section class="founder-card" aria-labelledby="founder-name">
   <div class="founder-top">
     <div class="founder-info">
@@ -203,6 +207,16 @@ footer{border-top:1px solid var(--border);padding:28px 0;background:#e9f3ef;colo
     </div>
   </details>
 </section>
+<section class="founder-card assistant-card" aria-labelledby="assistant-name">
+  <div class="founder-top">
+    <div class="founder-info">
+      <p class="founder-eyebrow">Տնօրենի օգնական</p>
+      <h2 class="founder-name" id="assistant-name">Ա. Գյուրջյան</h2>
+      <p class="founder-profession">Տնտեսագետ</p>
+    </div>
+  </div>
+</section>
+</div>
 </main>
 <footer><div class="container">© 2026 Dental Armenia · <a href="tel:+37455466266">+374 55 466266</a> · <a href="mailto:dentalarmenia1@gmail.com">dentalarmenia1@gmail.com</a></div></footer>
 </body>
