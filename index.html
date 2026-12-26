@@ -4436,9 +4436,9 @@ window.openRegistrationDetails = function(type) {
     })();
   </script>
 
-  <!-- Standalone deep-link handler: opens the requested form after all page scripts load. -->
+  <!-- Open requested registration form only after the page and language handlers are ready. -->
   <script>
-    (function () {
+    document.addEventListener("DOMContentLoaded", function () {
       const params = new URLSearchParams(window.location.search);
       const openPatient = params.get("openRequest") === "1";
       const openDoctor = params.get("openDoctor") === "1";
@@ -4483,7 +4483,7 @@ window.openRegistrationDetails = function(type) {
 
       window.history.replaceState({}, document.title,
         window.location.pathname + window.location.hash);
-    })();
+    }, { once: true });
   </script>
 </body>
 </html>
