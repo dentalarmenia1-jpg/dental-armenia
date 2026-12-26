@@ -99,7 +99,7 @@ document.getElementById("details-title").textContent=t.title;
 document.getElementById("details-lead").textContent=t.lead;
 const steps=document.getElementById("details-steps");
 steps.replaceChildren();
-steps.classList.toggle("numbered-steps",type==="patient"&&lang==="hy");
+steps.classList.toggle("numbered-steps",type==="doctor"||(type==="patient"&&lang==="hy"));
 t.steps.forEach(function(step){const item=document.createElement("li");if(typeof step==="string"){item.textContent=step;}else{const label=document.createElement("strong");label.textContent=step.label+" ";const detail=document.createTextNode(step.detail);item.append(label,detail);}steps.appendChild(item);});
 document.getElementById("details-note").textContent=t.note;
 let closing=document.getElementById("details-closing");if(!closing){closing=document.createElement("p");closing.id="details-closing";closing.className="closing";document.querySelector(".actions").before(closing);}closing.textContent=type==="patient"&&lang==="hy"?"Մի հետաձգեք Ձեր ժպիտի մասին հոգ տանելը։ Ուղարկեք հայտը, իսկ մնացած հարցերում մենք կօգնենք Ձեզ։":"";
