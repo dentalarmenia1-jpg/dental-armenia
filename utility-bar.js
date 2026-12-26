@@ -176,7 +176,7 @@
   }
 
   // Shared homepage footer section, contact actions and online assistant on every inner page.
-  if (!isHomepage) {
+  if (!isHome) {
     const footerCopy = {
       hy: {
         greeting:"Հարգելի այցելու,", notice:"Կայքում ցանկացած խնդիր հայտնաբերելիս խնդրում ենք տեղեկացնել․ մեր մասնագետները կգտնեն պատճառը և կվերացնեն խնդիրը։",
