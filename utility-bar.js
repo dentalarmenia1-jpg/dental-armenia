@@ -78,7 +78,7 @@
     '.site-header .brand-subtitle{display:block!important;color:#526b5d!important;margin-top:2px!important;font-size:11px!important;font-weight:500!important;line-height:1.2!important;letter-spacing:0!important}',
     '.site-header .main-nav a:hover{color:#8a6b3f!important}',
     '.site-header .da-site-search{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;margin:0;padding:0}',
-    '.site-header .da-search-tree{display:inline-grid;place-items:center;width:20px;height:24px;flex:0 0 20px;margin-right:5mm;color:#1b5c35;line-height:1}',
+    '.site-header .da-search-tree{display:inline-grid;place-items:center;width:20px;height:24px;flex:0 0 20px;margin-right:4mm;color:#1b5c35;line-height:1}',
     '.site-header .da-search-tree svg{display:block;width:20px;height:24px;overflow:visible}',
     '.site-header .da-search-toggle{display:grid;place-items:center;width:32px;height:32px;padding:5px;border:0;border-radius:50%;background:transparent;color:#173d2d;cursor:pointer;touch-action:manipulation}',
     '.site-header .da-search-toggle:hover{background:rgba(23,61,45,.08)}.site-header .da-search-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}',
