@@ -78,7 +78,6 @@
     '.site-header .brand-subtitle{display:block!important;color:#526b5d!important;margin-top:2px!important;font-size:11px!important;font-weight:500!important;line-height:1.2!important;letter-spacing:0!important}',
     '.site-header .main-nav a:hover{color:#8a6b3f!important}',
     '.site-header .da-site-search{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;margin:0;padding:0}',
-    '.site-header .da-search-tree{display:inline-flex!important;align-items:center;justify-content:center;width:24px;height:30px;flex:0 0 24px;margin-right:3.5mm;font-family:Arial,sans-serif;font-size:21px;line-height:1;visibility:visible!important;opacity:1!important;position:relative;z-index:2}',
     '.site-header .da-search-toggle{display:grid;place-items:center;width:32px;height:32px;padding:5px;border:0;border-radius:50%;background:transparent;color:#173d2d;cursor:pointer;touch-action:manipulation}',
     '.site-header .da-search-toggle:hover{background:rgba(23,61,45,.08)}.site-header .da-search-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}',
     '.site-header .da-search-input{display:none;width:0;min-width:0;height:32px;padding:0;border:0;border-bottom:1px solid rgba(23,61,45,.45);border-radius:0;background:transparent;color:#173d2d;font:500 12px Arial,sans-serif;outline:none}',
@@ -129,7 +128,6 @@
     searchForm.className = "da-site-search";
     searchForm.setAttribute("role", "search");
     searchForm.innerHTML =
-      '<span class="da-search-tree" aria-hidden="true">🎄</span>' +
       '<button class="da-search-toggle" type="button" aria-label="' + searchText.label + '" aria-expanded="false" title="' + searchText.label + '">' +
         '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"></circle><path d="m16 16 5 5"></path></svg>' +
       '</button>' +
