@@ -78,6 +78,8 @@
     '.site-header .brand-subtitle{display:block!important;color:#526b5d!important;margin-top:2px!important;font-size:11px!important;font-weight:500!important;line-height:1.2!important;letter-spacing:0!important}',
     '.site-header .main-nav a:hover{color:#8a6b3f!important}',
     '.site-header .da-site-search{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;margin:0;padding:0}',
+    '.site-header .da-search-tree{display:inline-grid;place-items:center;width:20px;height:24px;flex:0 0 20px;margin-right:5mm;color:#1b5c35;line-height:1}',
+    '.site-header .da-search-tree svg{display:block;width:20px;height:24px;overflow:visible}',
     '.site-header .da-search-toggle{display:grid;place-items:center;width:32px;height:32px;padding:5px;border:0;border-radius:50%;background:transparent;color:#173d2d;cursor:pointer;touch-action:manipulation}',
     '.site-header .da-search-toggle:hover{background:rgba(23,61,45,.08)}.site-header .da-search-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}',
     '.site-header .da-search-input{display:none;width:0;min-width:0;height:32px;padding:0;border:0;border-bottom:1px solid rgba(23,61,45,.45);border-radius:0;background:transparent;color:#173d2d;font:500 12px Arial,sans-serif;outline:none}',
@@ -128,6 +130,7 @@
     searchForm.className = "da-site-search";
     searchForm.setAttribute("role", "search");
     searchForm.innerHTML =
+      '<span class="da-search-tree" aria-hidden="true"><svg viewBox="0 0 24 28" xmlns="http://www.w3.org/2000/svg"><path d="M12 1.5 14 5h-4z" fill="#c89b35"/><path d="M12 4 4 14h4l-3 4h5l-2 5h8l-2-5h5l-3-4h4z" fill="currentColor"/><path d="M10.5 23h3v3h-3z" fill="#8a6337"/><circle cx="8" cy="14" r="1" fill="#d8b45b"/><circle cx="15.5" cy="18" r="1" fill="#d8b45b"/></svg></span>' +
       '<button class="da-search-toggle" type="button" aria-label="' + searchText.label + '" aria-expanded="false" title="' + searchText.label + '">' +
         '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"></circle><path d="m16 16 5 5"></path></svg>' +
       '</button>' +
