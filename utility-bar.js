@@ -20,6 +20,10 @@
   function languageUrl(target) {
     let path = location.pathname;
     if (path === "/" || path === "/index.html") return "/?lang=" + target;
+    if (path === "/registration-details.html") {
+      const type = params.get("type") === "doctor" ? "doctor" : "patient";
+      return "/registration-details.html?type=" + type + "&lang=" + target;
+    }
     const blog = path.match(/^\/blog\/(ru\/|en\/)?(.*)$/);
     if (blog) return target === "hy" ? "/blog/" + blog[2] : "/blog/" + target + "/" + blog[2];
     path = path.replace(/-(ru|en)(\.html)?$/, "$2");
@@ -180,20 +184,20 @@
     const footerCopy = {
       hy: {
         greeting:"Հարգելի այցելու,", notice:"Կայքում ցանկացած խնդիր հայտնաբերելիս խնդրում ենք տեղեկացնել․ մեր մասնագետները կգտնեն պատճառը և կվերացնեն խնդիրը։",
-        main:"Հիմնական", about:"Մեր մասին", doctors:"Մեր բժիշկները", register:"Ինչպես գրանցվել", achievements:"Մեր ձեռքբերումները", facts:"Էական փաստեր", hygiene:"Հիգիենա", ethics:"Էթիկայի կանոններ", team:"Մեր աշխատակազմը", assistant:"Օգնական", top:"Թոփ առաջարկ",
-        other:"Այլ տեղեկատվություն", tourism:"Տուրիզմ", news:"Նորություններ", cooperation:"Համագործակցության առաջարկ", legal:"Իրավական ակտեր", rights:"Հաճախորդների իրավունքները", claim:"Կարծիքի/բողոքի օնլայն հայտ", useful:"Օգտակար հղումներ", finance:"Ֆինանսական անվտանգության խորհուրդներ",
+        main:"Հիմնական բաժիններ", about:"Մեր մասին", doctors:"Մեր բժիշկները", register:"Ինչպես գրանցվել", achievements:"Մեր ձեռքբերումները", facts:"Էական փաստեր", hygiene:"Հիգիենա", ethics:"Էթիկայի կանոններ", team:"Մեր աշխատակազմը", assistant:"Օգնական", top:"Հատուկ առաջարկներ",
+        other:"Այլ տեղեկատվություն", tourism:"Ատամնաբուժական տուրիզմ", news:"Նորություններ", cooperation:"Համագործակցության առաջարկ", legal:"Իրավական տեղեկատվություն", rights:"Պացիենտների իրավունքները", claim:"Կարծիքի/բողոքի օնլայն հայտ", useful:"Օգտակար հղումներ", finance:"Ֆինանսական անվտանգության խորհուրդներ",
         work:"Աշխատանք", why:"Ինչու մեզ հետ", vacancies:"Աշխատատեղեր", mothers:"Մայրերի համար", education:"Կրթություն", data:"Տվյալներ", call:"📞 Զանգել", whatsapp:"💬 WhatsApp", telegram:"✈️ Telegram"
       },
       ru: {
         greeting:"Уважаемый пользователь,", notice:"Если вы обнаружите какие-либо проблемы на сайте, пожалуйста, сообщите нам. Наши специалисты выяснят причину и устранят проблему.",
-        main:"Основное", about:"О нас", doctors:"Наши врачи", register:"Как зарегистрироваться", achievements:"Наши достижения", facts:"Важные факты", hygiene:"Гигиена", ethics:"Правила этики", team:"Наша команда", assistant:"Помощник", top:"Топ-предложение",
-        other:"Другая информация", tourism:"Туризм", news:"Новости", cooperation:"Предложение о сотрудничестве", legal:"Правовые акты", rights:"Права клиентов", claim:"Онлайн-заявка для отзыва/жалобы", useful:"Полезные ссылки", finance:"Советы по финансовой безопасности",
+        main:"Основные разделы", about:"О нас", doctors:"Наши врачи", register:"Как зарегистрироваться", achievements:"Наши достижения", facts:"Важные факты", hygiene:"Гигиена", ethics:"Правила этики", team:"Наша команда", assistant:"Помощник", top:"Специальные предложения",
+        other:"Другая информация", tourism:"Стоматологический туризм", news:"Новости", cooperation:"Предложение о сотрудничестве", legal:"Правовая информация", rights:"Права пациентов", claim:"Онлайн-заявка для отзыва/жалобы", useful:"Полезные ссылки", finance:"Советы по финансовой безопасности",
         work:"Работа", why:"Почему с нами", vacancies:"Вакансии", mothers:"Для матерей", education:"Образование", data:"Данные", call:"📞 Позвонить", whatsapp:"💬 WhatsApp", telegram:"✈️ Telegram"
       },
       en: {
         greeting:"Dear user,", notice:"If you notice any issues on the website, please let us know. Our specialists will identify the cause and resolve the problem.",
-        main:"Main", about:"About us", doctors:"Our doctors", register:"How to register", achievements:"Our achievements", facts:"Key facts", hygiene:"Hygiene", ethics:"Code of ethics", team:"Our team", assistant:"Assistant", top:"Top offer",
-        other:"Other information", tourism:"Tourism", news:"News", cooperation:"Cooperation proposal", legal:"Legal acts", rights:"Customer rights", claim:"Online feedback/complaint form", useful:"Useful links", finance:"Financial security tips",
+        main:"Main sections", about:"About us", doctors:"Our doctors", register:"How to register", achievements:"Our achievements", facts:"Key facts", hygiene:"Hygiene", ethics:"Code of ethics", team:"Our team", assistant:"Assistant", top:"Special offers",
+        other:"Other information", tourism:"Dental tourism", news:"News", cooperation:"Cooperation proposal", legal:"Legal information", rights:"Patient rights", claim:"Online feedback/complaint form", useful:"Useful links", finance:"Financial security tips",
         work:"Work", why:"Why work with us", vacancies:"Job vacancies", mothers:"For mothers", education:"Education", data:"Data", call:"📞 Call us", whatsapp:"💬 WhatsApp", telegram:"✈️ Telegram"
       }
     }[lang];
