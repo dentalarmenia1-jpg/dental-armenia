@@ -89,9 +89,11 @@ back:"Home",request:"Send a request",subtitle:"Finding a dentist is free"
 };
 const params=new URLSearchParams(location.search);
 let type=params.get("type")==="doctor"?"doctor":"patient";
-let savedLang="hy";try{savedLang=localStorage.getItem("da_language")||"hy"}catch(e){}\nlet lang=["hy","ru","en"].includes(params.get("lang"))?params.get("lang"): (["hy","ru","en"].includes(savedLang)?savedLang:"hy");
+let savedLang="hy";try{savedLang=localStorage.getItem("da_language")||"hy"}catch(e){}
+let lang=["hy","ru","en"].includes(params.get("lang"))?params.get("lang"): (["hy","ru","en"].includes(savedLang)?savedLang:"hy");
 function render(){
-const t=copy[lang][type];document.documentElement.lang=lang;\ndocument.querySelector(".brand-subtitle").textContent=copy[lang].subtitle;
+const t=copy[lang][type];document.documentElement.lang=lang;
+document.querySelector(".brand-subtitle").textContent=copy[lang].subtitle;
 document.title=t.title+" | Dental Armenia";
 document.getElementById("details-eyebrow").textContent=t.eyebrow;
 document.getElementById("details-title").textContent=t.title;
