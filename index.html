@@ -3822,7 +3822,7 @@ function toggleAboutCard(cardId) {
 }
 
 
-    let requestReturnUrl = "";
+    window.__daRequestReturnUrl = "";
 
     function closeModal(modalId) {
       const modal = document.getElementById(modalId);
@@ -3836,9 +3836,9 @@ function toggleAboutCard(cardId) {
         document.body.classList.remove("modal-open");
       }
 
-      if ((modalId === "patientModal" || modalId === "doctorModal") && requestReturnUrl) {
-        const destination = requestReturnUrl;
-        requestReturnUrl = "";
+      if ((modalId === "patientModal" || modalId === "doctorModal") && window.__daRequestReturnUrl) {
+        const destination = window.__daRequestReturnUrl;
+        window.__daRequestReturnUrl = "";
         window.location.assign(destination);
       }
     }
@@ -3893,29 +3893,6 @@ function toggleAboutCard(cardId) {
 
     /* Re-apply the language chosen/saved above (previously forced "hy" here, which erased the saved choice). */
     setLanguage(currentLanguage);
-
-    // Open the patient request modal with the requested language and service.
-    const requestParams = new URLSearchParams(window.location.search);
-    const requestedLanguage = requestParams.get("lang");
-    if (requestedLanguage && translations[requestedLanguage]) {
-      setLanguage(requestedLanguage);
-    }
-    if (requestParams.get("openRequest") === "1") {
-      const returnParam = requestParams.get("return") || "";
-      if (returnParam.startsWith("/") && !returnParam.startsWith("//")) {
-        requestReturnUrl = returnParam;
-      }
-      const requestedService = requestParams.get("service") || "";
-      openPatientRequest(requestedService);
-      window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
-    } else if (requestParams.get("openDoctor") === "1") {
-      const returnParam = requestParams.get("return") || "";
-      if (returnParam.startsWith("/") && !returnParam.startsWith("//")) {
-        requestReturnUrl = returnParam;
-      }
-      openDoctorRegistration();
-      window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
-    }
   </script>
 
    
@@ -4456,6 +4433,56 @@ window.openRegistrationDetails = function(type) {
           goTo((currentPage() + 1) % m.pages);
         }, 5500);
       }
+    })();
+  </script>
+
+  <!-- Standalone deep-link handler: opens the requested form after all page scripts load. -->
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const openPatient = params.get("openRequest") === "1";
+      const openDoctor = params.get("openDoctor") === "1";
+      if (!openPatient && !openDoctor) return;
+
+      const language = params.get("lang");
+      if (language && ["hy", "ru", "en"].includes(language) &&
+          typeof window.setLanguage === "function") {
+        window.setLanguage(language);
+      }
+
+      const returnUrl = params.get("return") || "";
+      if (returnUrl.startsWith("/") && !returnUrl.startsWith("//")) {
+        window.__daRequestReturnUrl = returnUrl;
+      }
+
+      const modal = document.getElementById(openDoctor ? "doctorModal" : "patientModal");
+      if (!modal) return;
+
+      if (openPatient) {
+        const service = params.get("service") || "";
+        const serviceSelect = document.getElementById("patientService");
+        if (serviceSelect && service) {
+          const serviceMap = {
+            therapy: "Թերապիա",
+            orthopedics: "Օրթոպեդիա",
+            surgery: "Վիրաբուժություն",
+            implant: "Իմպլանտացիա",
+            pediatric: "Մանկական ստոմատոլոգիա",
+            orthodontics: "Օրթոդոնտիա",
+            hygiene: "Ատամների մաքրում"
+          };
+          if (serviceMap[service]) serviceSelect.value = serviceMap[service];
+        }
+      }
+
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+      const firstInput = modal.querySelector("input:not([type='hidden'])");
+      if (firstInput) window.setTimeout(() => firstInput.focus(), 100);
+
+      window.history.replaceState({}, document.title,
+        window.location.pathname + window.location.hash);
     })();
   </script>
 </body>
