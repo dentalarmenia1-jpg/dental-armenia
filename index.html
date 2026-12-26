@@ -3896,17 +3896,20 @@ function toggleAboutCard(cardId) {
 
     // Open the patient request modal with the requested language and service.
     const requestParams = new URLSearchParams(window.location.search);
+    const requestedLanguage = requestParams.get("lang");
+    if (requestedLanguage && translations[requestedLanguage]) {
+      setLanguage(requestedLanguage);
+    }
     if (requestParams.get("openRequest") === "1") {
       const returnParam = requestParams.get("return") || "";
       if (returnParam.startsWith("/") && !returnParam.startsWith("//")) {
         requestReturnUrl = returnParam;
       }
-      const requestedLanguage = requestParams.get("lang");
-      if (requestedLanguage && translations[requestedLanguage]) {
-        setLanguage(requestedLanguage);
-      }
       const requestedService = requestParams.get("service") || "";
       openPatientRequest(requestedService);
+      window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+    } else if (requestParams.get("openDoctor") === "1") {
+      openDoctorRegistration();
       window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
     }
   </script>
