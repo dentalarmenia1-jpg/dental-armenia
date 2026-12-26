@@ -522,8 +522,18 @@
     titleEl = el("strong", "dac-title"); badgeEl = el("span", "dac-badge");
     ht.appendChild(titleEl); ht.appendChild(badgeEl);
     closeBtn = el("button", "dac-close", "×"); closeBtn.type = "button";
-    closeBtn.addEventListener("click", function () { toggle(false); });
+    closeBtn.setAttribute("aria-label", T().close);
     head.appendChild(ht); head.appendChild(closeBtn);
+
+    /* Handle the close action in capture phase so other page-level click handlers cannot swallow it. */
+    panel.addEventListener("click", function (e) {
+      var target = e.target;
+      var close = target && target.closest ? target.closest(".dac-close") : null;
+      if (!close) return;
+      e.preventDefault();
+      e.stopPropagation();
+      toggle(false);
+    }, true);
 
     noticeEl = el("p", "dac-notice");
     log = el("div", "dac-log"); log.setAttribute("role", "log"); log.setAttribute("aria-live", "polite");
