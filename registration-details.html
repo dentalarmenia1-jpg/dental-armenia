@@ -34,6 +34,10 @@ h1{font-size:clamp(27px,5vw,40px);line-height:1.25;margin:8px 0 18px;color:var(-
 ul{padding:0;list-style:none;display:grid;gap:13px;margin:0 0 26px}
 li{position:relative;padding-left:28px}
 li:before{content:"✓";position:absolute;left:0;top:0;color:var(--primary);font-weight:900}
+#details-steps.numbered-steps{list-style:decimal;padding-left:24px}
+#details-steps.numbered-steps li{padding-left:5px}
+#details-steps.numbered-steps li:before{content:none}
+.closing{margin:22px 0 0;font-weight:700;color:var(--primary-dark)}
 .note{padding:16px 18px;border:1px solid var(--border);border-radius:14px;background:#f5f8fc;color:var(--text);font-weight:600}
 .actions{margin-top:28px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border:1px solid transparent;border-radius:12px;background:var(--primary-light);color:var(--primary-dark);font-weight:700;transition:background .2s ease,transform .2s ease,box-shadow .2s ease}
@@ -67,7 +71,8 @@ li:before{content:"✓";position:absolute;left:0;top:0;color:var(--primary);font
 <script>
 const copy={
 hy:{
-patient:{eyebrow:"ՊԱՑԻԵՆՏԻ ՀԱՅՏ",title:"Ինչպե՞ս ուղարկել պացիենտի հայտ",lead:"Ուղարկեք հայտը Dental Armenia-ին, և մենք անձամբ կկապվենք ձեզ հետ՝ հասկանալու ձեր կարիքներն ու օգնելու ընտրել համապատասխան մասնագետ։",steps:["Լրացրեք անունը, հեռախոսահամարը և քաղաքը։","Ընտրեք անհրաժեշտ ատամնաբուժական ծառայությունը և ցանկության դեպքում ավելացրեք մեկնաբանություն։","Մենք կկապվենք ձեզ հետ, կճշտենք մանրամասները և կօգնենք ընտրել համապատասխան բժիշկ կամ կլինիկա։","Ձեր համաձայնությամբ հայտը կփոխանցվի համապատասխան մասնագետին։"],note:"Մասնագետ գտնելու ծառայությունն անվճար է։ Բուժման արժեքը որոշում է ընտրված բժիշկը կամ կլինիկան։"},
+patient:{eyebrow:"ՊԱՑԻԵՆՏԻ ՀԱՅՏ",title:"Ինչպե՞ս ուղարկել պացիենտի հայտ",lead:"Ատամնաբույժ փնտրո՞ւմ եք։ Սկսեք մեկ պարզ քայլից։
+Ուղարկեք հայտը Dental Armenia-ին։ Մենք անձամբ կկապվենք Ձեզ հետ, կծանոթանանք Ձեր կարիքներին և կօգնենք գտնել Ձեզ համապատասխան ատամնաբույժ կամ կլինիկա։",steps:[{label:"Ներկայացրեք Ձեր տվյալները։",detail:"Լրացրեք անունը, հեռախոսահամարը և քաղաքը։"},{label:"Նշեք՝ ինչ ծառայություն է Ձեզ անհրաժեշտ։",detail:"Ընտրեք ատամնաբուժական ծառայությունը և ցանկության դեպքում ավելացրեք մեկնաբանություն։"},{label:"Ստացեք մեր աջակցությունը։",detail:"Մենք կկապվենք Ձեզ հետ, կճշտենք մանրամասները և կօգնենք գտնել համապատասխան մասնագետ՝ Ձեզ հարմար վայրում։"},{label:"Կատարեք հաջորդ քայլը։",detail:"Ձեր համաձայնությամբ հայտը կփոխանցվի ընտրված մասնագետին։"}],note:"Մասնագետ գտնելու ծառայությունը լիովին անվճար է։ Բուժման արժեքը որոշում է ընտրված բժիշկը կամ կլինիկան։"},
 doctor:{eyebrow:"ԲԺՇԿԻ ԳՐԱՆՑՈՒՄ",title:"Ինչպե՞ս գրանցվել որպես բժիշկ",lead:"Եթե ատամնաբույժ եք կամ ներկայացնում եք կլինիկա, կարող եք հայտ ուղարկել՝ Dental Armenia-ի հետ համագործակցությունը քննարկելու համար։",steps:["Նշեք ձեր անունը, հեռախոսահամարը և քաղաքը։","Ընտրեք մասնագիտացումը և լրացրեք կլինիկայի հասցեն։","Անհրաժեշտության դեպքում նշեք աշխատավայրի կամ կլինիկայի անվանումը և հավելյալ տեղեկություն։","Մենք կկապվենք ձեզ հետ՝ քննարկելու համագործակցության, մասնագետի ներկայացման և գրանցման հաջորդ քայլերը։"],note:"Հայտի ուղարկումը դեռ չի նշանակում ավտոմատ գրանցում․ մանրամասները կհամաձայնեցվեն Dental Armenia-ի հետ կապից հետո։"},
 back:"Գլխավոր էջ",request:"Ուղարկել հայտ",subtitle:"Ատամնաբույժ գտնելն անվճար է"
 },
@@ -93,8 +98,10 @@ document.getElementById("details-title").textContent=t.title;
 document.getElementById("details-lead").textContent=t.lead;
 const steps=document.getElementById("details-steps");
 steps.replaceChildren();
-t.steps.forEach(function(step){const item=document.createElement("li");item.textContent=step;steps.appendChild(item);});
+steps.classList.toggle("numbered-steps",type==="patient"&&lang==="hy");
+t.steps.forEach(function(step){const item=document.createElement("li");if(typeof step==="string"){item.textContent=step;}else{const label=document.createElement("strong");label.textContent=step.label+" ";const detail=document.createTextNode(step.detail);item.append(label,detail);}steps.appendChild(item);});
 document.getElementById("details-note").textContent=t.note;
+let closing=document.getElementById("details-closing");if(!closing){closing=document.createElement("p");closing.id="details-closing";closing.className="closing";document.querySelector(".actions").before(closing);}closing.textContent=type==="patient"&&lang==="hy"?"Մի հետաձգեք Ձեր ժպիտի մասին հոգ տանելը։ Ուղարկեք հայտը, իսկ մնացած հարցերում մենք կօգնենք Ձեզ։":"";
 const bottomRequest=document.getElementById("details-back");bottomRequest.textContent=copy[lang].request;bottomRequest.href="/?openRequest=1&lang="+lang;document.getElementById("details-home").textContent=copy[lang].back;
 document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
 try{localStorage.setItem("da_language",lang)}catch(e){}
