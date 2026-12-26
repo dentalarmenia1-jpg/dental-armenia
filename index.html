@@ -2313,6 +2313,11 @@ body.modal-open .sticky-contact { display: none; }
   .faq-list{position:relative;max-width:820px;margin:0 auto;padding-bottom:8mm;margin-bottom:0}
   
   .faq-list details{margin-top:10px;padding:16px 18px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+  .about-contact{margin-top:18px;padding:16px 18px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+  .about-contact h3{margin:0 0 10px;font-size:18px;color:var(--text)}
+  .about-contact p{margin:7px 0;color:var(--muted);font-size:15px;line-height:1.7}
+  .about-contact a{color:var(--primary);text-decoration:none;font-weight:600}
+  .about-contact a:hover{text-decoration:underline}
   .faq-list summary{display:flex;justify-content:space-between;gap:12px;font-weight:700;cursor:pointer;list-style:none}
   .faq-list summary::-webkit-details-marker{display:none}
   .faq-list summary:after{content:"+";color:var(--primary);font-size:22px;line-height:1}
@@ -2335,6 +2340,22 @@ body.modal-open .sticky-contact { display: none; }
           <p data-i18n="aboutSectionGoal">Մեր նպատակն է Հայաստանում ատամնաբուժական ծառայություններ փնտրող մարդկանց համար հեշտացնել համապատասխան մասնագետ գտնելու գործընթացը՝ առանց միջնորդավճարի պացիենտի կողմից։</p>
         </div>
       </details>
+      <div class="about-contact" aria-label="Dental Armenia contact information">
+        <h3 data-i18n="aboutContactTitle">Կապ մեզ հետ</h3>
+        <p><strong data-i18n="aboutContactPhones">Հեռախոսահամարներ</strong>:
+          <a href="tel:+37455466266">+374 55 466266</a>,
+          <a href="tel:+37433499550">+374 33 499550</a>
+        </p>
+        <p><strong data-i18n="aboutContactEmail">Էլեկտրոնային փոստ</strong>:
+          <a href="mailto:dentalarmenia1@gmail.com">dentalarmenia1@gmail.com</a>
+        </p>
+        <p><strong data-i18n="aboutContactSocial">Սոցիալական ցանցեր և հաղորդագրություններ</strong>:
+          <a href="https://t.me/dentalarmenia1" target="_blank" rel="noopener noreferrer">Telegram</a>,
+          <a href="https://wa.me/37455466266" target="_blank" rel="noopener noreferrer">WhatsApp</a>,
+          <a href="https://www.instagram.com/dentalarmenia" target="_blank" rel="noopener noreferrer">Instagram</a>,
+          <a href="https://www.facebook.com/dentalarmenia24" target="_blank" rel="noopener noreferrer">Facebook</a>
+        </p>
+      </div>
     </div>
     <div class="section-heading">
       <span class="eyebrow" data-i18n="faqEyebrow">FAQ</span>
@@ -2783,6 +2804,7 @@ document.addEventListener("DOMContentLoaded", function () {
         aboutSectionSelection: "Եթե դեռ հստակ չգիտեք՝ որ մասնագետին դիմել, կարող եք նկարագրել ձեզ անհանգստացնող խնդիրը։ Մենք կօգնենք հասկանալ՝ որ ուղղության մասնագետի հետ կապ հաստատել՝ թերապևտիկ ստոմատոլոգ, օրթոպեդ, վիրաբույժ, իմպլանտոլոգ, օրթոդոնտ կամ մանկական ստոմատոլոգ։",
         aboutSectionInternational: "Արտերկրից դիմող պացիենտները կարող են նախապես ներկայացնել իրենց կարիքները և քննարկել Հայաստանում բուժում ստանալու կազմակերպչական հարցերը։ Բուժման ժամկետները, այցերի քանակը և արժեքը կախված են անհատական դեպքից և հաստատվում են բժշկի կողմից։",
         aboutSectionGoal: "Պացիենտի կողմից Dental Armenia-ի միջոցով մասնագետ գտնելու և համապատասխան կլինիկայի հետ կապ հաստատելու ծառայությունն անվճար է։ Բուժման արժեքը, հետազոտությունների անհրաժեշտությունը և բուժման պլանը որոշում է բժիշկը՝ պացիենտի զննումից հետո։ Dental Armenia-ն չի իրականացնում բուժում և չի փոխարինում բժշկական խորհրդատվությանը․ մեր դերը համապատասխան մասնագետի ընտրության հարցում աջակցելն ու կապի գործընթացը հեշտացնելն է։",
+        aboutContactTitle: "Կապ մեզ հետ", aboutContactPhones: "Հեռախոսահամարներ", aboutContactEmail: "Էլեկտրոնային փոստ", aboutContactSocial: "Սոցիալական ցանցեր և հաղորդագրություններ",
         navContact: "Կապ",
           navBlog: "Խորհուրդներ",
           navPartners: "Բժիշկներ",
@@ -3024,6 +3046,7 @@ dentistMoreFreeTitle: "Անվճար գրանցում",
         aboutSectionSelection: "Если вы пока не знаете, к какому специалисту обратиться, опишите проблему, которая вас беспокоит. Мы поможем определить подходящее направление: терапевтическая стоматология, ортопедия, хирургия, имплантология, ортодонтия или детская стоматология.",
         aboutSectionInternational: "Пациенты из других стран могут заранее рассказать о своих потребностях и обсудить организационные вопросы лечения в Армении. Сроки лечения, количество посещений и стоимость зависят от конкретного случая и определяются врачом.",
         aboutSectionGoal: "Подбор специалиста и помощь в установлении контакта через Dental Armenia бесплатны для пациента. Стоимость лечения, необходимость обследований и план лечения определяет врач после осмотра. Dental Armenia не оказывает стоматологическое лечение и не заменяет медицинскую консультацию: наша задача — помочь сориентироваться при выборе специалиста и упростить процесс связи.",
+        aboutContactTitle: "Свяжитесь с нами", aboutContactPhones: "Телефоны", aboutContactEmail: "Электронная почта", aboutContactSocial: "Социальные сети и мессенджеры",
         navContact: "Контакты",
           navBlog: "Советы",
           navPartners: "Врачи",
@@ -3267,6 +3290,7 @@ dentistMoreFreeTitle: "Бесплатная регистрация",
         aboutSectionSelection: "If you are unsure which specialist you need, describe the concern you would like help with. We can help identify the relevant field, such as general dentistry, prosthodontics, oral surgery, implantology, orthodontics or pediatric dentistry.",
         aboutSectionInternational: "Patients contacting us from abroad can share their needs in advance and discuss practical arrangements for receiving dental care in Armenia. Treatment duration, the number of visits and costs depend on the individual case and are determined by the dentist.",
         aboutSectionGoal: "The specialist-matching and contact-assistance service through Dental Armenia is free for patients. The dentist determines treatment costs, the need for examinations and the treatment plan after an examination. Dental Armenia does not provide dental treatment or replace a medical consultation; our role is to help patients navigate their options and make the contact process easier.",
+        aboutContactTitle: "Contact us", aboutContactPhones: "Phone numbers", aboutContactEmail: "Email", aboutContactSocial: "Social media and messaging",
         navContact: "Contact",
           navBlog: "Tips",
           navPartners: "Our dentists",
