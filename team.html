@@ -139,6 +139,39 @@ footer{border-top:1px solid var(--border);padding:28px 0;background:#e9f3ef;colo
 
 <script src="/consent.js" defer></script>
 <script src="/utility-bar.js" defer></script>
+<style>
+/* Founder feature — distinctive editorial layout within the service-page design */
+.founder-section{padding:12px 0 34px}
+.founder-feature{position:relative;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(280px,.88fr);min-height:410px;overflow:hidden;border:1px solid #d8cbb5;border-radius:30px;background:linear-gradient(120deg,#fbf8f1 0%,#f5f0e6 56%,#e9f1eb 100%);box-shadow:0 16px 42px rgba(37,67,52,.10)}
+.founder-copy{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,5vw,58px)}
+.founder-kicker{display:inline-flex;align-items:center;gap:10px;width:max-content;max-width:100%;padding:8px 14px;border:1px solid #d8cbb5;border-radius:999px;background:rgba(255,255,255,.62);color:#526b5d;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.founder-kicker:before{content:"";width:8px;height:8px;border-radius:50%;background:#8a6b3f}
+.founder-title{margin:24px 0 10px;color:#173d2d;font-size:clamp(34px,5vw,56px);font-weight:800;line-height:1.08;letter-spacing:-1.5px}
+.founder-role{margin:0;color:#8a6b3f;font-size:clamp(15px,2vw,19px);font-weight:800;letter-spacing:.02em}
+.founder-description{max-width:570px;margin:24px 0 0;color:#526b5d;font-size:16px;line-height:1.85}
+.founder-art{position:relative;display:grid;place-items:center;min-height:340px;overflow:hidden;background:radial-gradient(circle at 55% 45%,rgba(255,255,255,.9) 0 18%,rgba(255,255,255,.28) 18.5% 19%,transparent 19.5%),linear-gradient(145deg,#e4eee7,#d9e6dd)}
+.founder-art:before,.founder-art:after{content:"";position:absolute;border:1px solid rgba(23,61,45,.16);border-radius:50%;aspect-ratio:1}
+.founder-art:before{width:360px}
+.founder-art:after{width:270px;border-style:dashed}
+.founder-monogram{position:relative;z-index:1;display:grid;place-items:center;width:190px;height:190px;border:1px solid rgba(138,107,63,.42);border-radius:50%;background:linear-gradient(145deg,#fffdf8,#f1e7d5);box-shadow:0 18px 42px rgba(23,61,45,.13);color:#173d2d;font-size:64px;font-weight:800;letter-spacing:-5px}
+.founder-art-label{position:absolute;z-index:2;right:22px;bottom:22px;padding:9px 13px;border:1px solid rgba(23,61,45,.15);border-radius:10px;background:rgba(255,255,255,.72);color:#526b5d;font-size:11px;font-weight:700;letter-spacing:.08em}
+.founder-principle{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:18px;margin-top:20px;padding:24px 28px;border:1px solid #d4e1d8;border-radius:20px;background:#fff;box-shadow:0 8px 24px rgba(33,78,68,.06)}
+.founder-principle-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#e9f3ef;color:#27796e;font-size:22px;font-weight:800}
+.founder-principle h2{margin:0 0 7px;color:#173d2d;font-size:19px}
+.founder-principle p{margin:0;color:#526b5d;line-height:1.8}
+@media(max-width:760px){
+ .founder-section{padding-top:8px}
+ .founder-feature{grid-template-columns:1fr;border-radius:24px}
+ .founder-copy{padding:30px 24px 24px}
+ .founder-title{margin-top:19px;font-size:clamp(36px,10vw,48px)}
+ .founder-description{margin-top:18px;font-size:15px}
+ .founder-art{min-height:245px}
+ .founder-art:before{width:260px}.founder-art:after{width:200px}
+ .founder-monogram{width:140px;height:140px;font-size:48px}
+ .founder-art-label{right:14px;bottom:14px}
+ .founder-principle{grid-template-columns:1fr;padding:20px;gap:12px}
+}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -161,6 +194,27 @@ footer{border-top:1px solid var(--border);padding:28px 0;background:#e9f3ef;colo
   </div>
 </header>
 <main class="container">
+<section class="founder-section" aria-labelledby="founder-name">
+  <div class="founder-feature">
+    <div class="founder-copy">
+      <span class="founder-kicker">Dental Armenia · Ղեկավարություն</span>
+      <h1 class="founder-title" id="founder-name">Տ. Հունանյան</h1>
+      <p class="founder-role">Հիմնադիր և գլխավոր տնօրեն</p>
+      <p class="founder-description">Dental Armenia-ի հիմնադիրը և գլխավոր տնօրենը։ Հարթակը ստեղծվել է Հայաստանում և Հայաստանից դուրս գտնվող մարդկանց համար ատամնաբուժական մասնագետների ու կլինիկաների ընտրության գործընթացը ավելի հասանելի, պարզ և կազմակերպված դարձնելու նպատակով։</p>
+    </div>
+    <div class="founder-art" aria-label="Տ. Հունանյանի անվան սկզբնատառերի գեղարվեստական պատկերում">
+      <div class="founder-monogram" aria-hidden="true">ՏՀ</div>
+      <span class="founder-art-label">ՀԻՄՆԱԴԻՐ · ՏՆՕՐԵՆ</span>
+    </div>
+  </div>
+  <div class="founder-principle">
+    <div class="founder-principle-mark" aria-hidden="true">✦</div>
+    <div>
+      <h2>Dental Armenia-ի նպատակը</h2>
+      <p>Օգնել պացիենտներին ճիշտ կողմնորոշվել, կապ հաստատել նրանց հետ, հասկանալ դիմումի կարիքները և աջակցել համապատասխան բժշկի կամ կլինիկայի ընտրությանը՝ հստակ ու պատասխանատու գործընթացի միջոցով։</p>
+    </div>
+  </div>
+</section>
 </main>
 <footer><div class="container">© 2026 Dental Armenia · <a href="tel:+37455466266">+374 55 466266</a> · <a href="mailto:dentalarmenia1@gmail.com">dentalarmenia1@gmail.com</a></div></footer>
 </body>
