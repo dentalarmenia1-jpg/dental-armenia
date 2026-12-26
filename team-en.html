@@ -140,9 +140,25 @@ footer{border-top:1px solid var(--border);padding:28px 0;background:#e9f3ef;colo
 /* Page heading sits 8 mm below the elliptical header. */
 .team-title-wrap{padding-top:8mm;padding-bottom:24px}
 .team-title{margin:0;color:#173D2D;font-size:clamp(30px,4.5vw,44px);font-weight:800;line-height:1.2}
-.team-role-title{margin:18px 0 0;color:#27796e;font-size:clamp(20px,3vw,27px);font-weight:700;line-height:1.3}
-.team-person-name{margin:8px 0 0;color:#173D2D;font-size:clamp(18px,2.5vw,22px);font-weight:600;line-height:1.35}
 @media(max-width:760px){.team-title-wrap{padding-top:8mm}}
+
+/* Founder profile */
+.founder-card{max-width:760px;margin:8px 0 38px;padding:clamp(22px,4vw,34px);border:1px solid #d8e4d9;border-radius:22px;background:linear-gradient(135deg,#fff 0%,#f5f1e8 100%);box-shadow:0 12px 32px rgba(23,61,45,.08)}
+.founder-top{display:flex;align-items:center;gap:20px}
+.founder-mark{width:76px;height:76px;flex:0 0 76px;display:grid;place-items:center;border-radius:22px;background:#e4eee6;color:#1b5c53;font-size:23px;font-weight:800;letter-spacing:-1px;border:1px solid #cddfd3}
+.founder-eyebrow{margin:0 0 5px;color:#8a6b3f;font-size:13px;font-weight:800;letter-spacing:.03em}
+.founder-name{margin:0;color:#173D2D;font-size:clamp(23px,3.2vw,30px);font-weight:800;line-height:1.25}
+.founder-profession{margin:6px 0 0;color:#526b5d;font-size:16px;font-weight:600}
+.founder-more{margin-top:22px;border-top:1px solid #d8e4d9;padding-top:17px}
+.founder-more summary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 22px;border-radius:12px;background:#27796e;color:#fff;font-size:14px;font-weight:800;cursor:pointer;list-style:none;transition:background .2s ease}
+.founder-more summary::-webkit-details-marker{display:none}
+.founder-more summary::after{content:'＋';margin-left:10px;font-size:16px}
+.founder-more[open] summary::after{content:'−'}
+.founder-more summary:hover{background:#1b5c53}
+.founder-more-content{padding:14px 2px 0;color:#49635d;line-height:1.75}
+.founder-more-content p{margin:0 0 10px}
+@media(max-width:520px){.founder-top{gap:14px}.founder-mark{width:62px;height:62px;flex-basis:62px;border-radius:18px;font-size:20px}.founder-card{margin-top:4px}}
+
 </style>
   <script src="/consent.js" defer></script>
   <script src="/utility-bar.js" defer></script>
@@ -171,6 +187,24 @@ footer{border-top:1px solid var(--border);padding:28px 0;background:#e9f3ef;colo
 
 <main class="container team-title-wrap">
 <h1 class="team-title">Our Team</h1>
+<section class="founder-card" aria-labelledby="founder-name">
+  <div class="founder-top">
+    <div class="founder-mark" aria-hidden="true">TH</div>
+    <div class="founder-info">
+      <p class="founder-eyebrow">Founder and Director</p>
+      <h2 class="founder-name" id="founder-name">T. Hunanyan</h2>
+      <p class="founder-profession">Dentist</p>
+    </div>
+  </div>
+  <details class="founder-more">
+    <summary>Learn more</summary>
+    <div class="founder-more-content">
+      <p>In healthcare, trust begins with clear information and understanding each person’s needs.</p>
+      <p>This principle guides Dental Armenia: helping patients navigate their options and find a dentist or clinic in Armenia suited to their needs.</p>
+      <p>Our goal is to make choosing dental care clearer, easier and more reassuring, supporting patients from submitting an application through finding a suitable specialist.</p>
+    </div>
+  </details>
+</section>
 </main>
 <footer><div class="container">© 2026 Dental Armenia · <a href="tel:+37455466266">+374 55 466266</a> · <a href="mailto:dentalarmenia1@gmail.com">dentalarmenia1@gmail.com</a></div></footer>
 </body>
