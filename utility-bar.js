@@ -192,4 +192,114 @@
       '@media(max-width:760px){#da-shared-hero-image{height:190px;background-image:url("/dental-armenia-hero-mobile.webp");background-position:center;background-size:cover;}}';
     document.head.appendChild(heroStyle);
   }
+
+  // Shared homepage footer section, contact actions and online assistant on every inner page.
+  if (!isHomepage) {
+    const footerCopy = {
+      hy: {
+        greeting:"Հարգելի այցելու,", notice:"Կայքում ցանկացած խնդիր հայտնաբերելիս խնդրում ենք տեղեկացնել․ մեր մասնագետները կգտնեն պատճառը և կվերացնեն խնդիրը։",
+        main:"Հիմնական", about:"Մեր մասին", doctors:"Մեր բժիշկները", register:"Ինչպես գրանցվել", achievements:"Մեր ձեռքբերումները", facts:"Էական փաստեր", hygiene:"Հիգիենա", ethics:"Էթիկայի կանոններ", team:"Մեր աշխատակազմը", assistant:"Օգնական", top:"Թոփ առաջարկ",
+        other:"Այլ տեղեկատվություն", tourism:"Տուրիզմ", news:"Նորություններ", cooperation:"Համագործակցության առաջարկ", legal:"Իրավական ակտեր", rights:"Հաճախորդների իրավունքները", claim:"Կարծիքի/բողոքի օնլայն հայտ", useful:"Օգտակար հղումներ", finance:"Ֆինանսական անվտանգության խորհուրդներ",
+        work:"Աշխատանք", why:"Ինչու մեզ հետ", vacancies:"Աշխատատեղեր", mothers:"Մայրերի համար", education:"Կրթություն", data:"Տվյալներ", call:"📞 Զանգել", whatsapp:"💬 WhatsApp", telegram:"✈️ Telegram"
+      },
+      ru: {
+        greeting:"Уважаемый пользователь,", notice:"Если вы обнаружите какие-либо проблемы на сайте, пожалуйста, сообщите нам. Наши специалисты выяснят причину и устранят проблему.",
+        main:"Основное", about:"О нас", doctors:"Наши врачи", register:"Как зарегистрироваться", achievements:"Наши достижения", facts:"Важные факты", hygiene:"Гигиена", ethics:"Правила этики", team:"Наша команда", assistant:"Помощник", top:"Топ-предложение",
+        other:"Другая информация", tourism:"Туризм", news:"Новости", cooperation:"Предложение о сотрудничестве", legal:"Правовые акты", rights:"Права клиентов", claim:"Онлайн-заявка для отзыва/жалобы", useful:"Полезные ссылки", finance:"Советы по финансовой безопасности",
+        work:"Работа", why:"Почему с нами", vacancies:"Вакансии", mothers:"Для матерей", education:"Образование", data:"Данные", call:"📞 Позвонить", whatsapp:"💬 WhatsApp", telegram:"✈️ Telegram"
+      },
+      en: {
+        greeting:"Dear user,", notice:"If you notice any issues on the website, please let us know. Our specialists will identify the cause and resolve the problem.",
+        main:"Main", about:"About us", doctors:"Our doctors", register:"How to register", achievements:"Our achievements", facts:"Key facts", hygiene:"Hygiene", ethics:"Code of ethics", team:"Our team", assistant:"Assistant", top:"Top offer",
+        other:"Other information", tourism:"Tourism", news:"News", cooperation:"Cooperation proposal", legal:"Legal acts", rights:"Customer rights", claim:"Online feedback/complaint form", useful:"Useful links", finance:"Financial security tips",
+        work:"Work", why:"Why work with us", vacancies:"Job vacancies", mothers:"For mothers", education:"Education", data:"Data", call:"📞 Call us", whatsapp:"💬 WhatsApp", telegram:"✈️ Telegram"
+      }
+    }[lang];
+    if (!document.getElementById("da-shared-language-notice") && !document.querySelector(".language-notice")) {
+      const notice = document.createElement("section");
+      notice.id = "da-shared-language-notice";
+      notice.className = "language-notice";
+      const list = (items) => items.map(x => "<li>" + x + "</li>").join("");
+      notice.innerHTML =
+        '<span class="da-notice-greeting">' + footerCopy.greeting + '</span>' +
+        '<span class="da-notice-intro">' + footerCopy.notice + '</span>' +
+        '<div class="notice-sections">' +
+          '<div class="notice-main-column"><div>' + footerCopy.main + '</div><ul class="notice-main-links">' + list([footerCopy.about,footerCopy.doctors,footerCopy.register,footerCopy.achievements,footerCopy.facts,footerCopy.hygiene,footerCopy.ethics,footerCopy.team,footerCopy.assistant,footerCopy.top]) + '</ul></div>' +
+          '<div class="notice-other-column"><div>' + footerCopy.other + '</div><ul class="notice-main-links notice-other-links">' + list([footerCopy.tourism,footerCopy.news,footerCopy.cooperation,footerCopy.legal,footerCopy.rights,footerCopy.claim,footerCopy.useful,footerCopy.finance]) + '</ul></div>' +
+          '<div class="notice-work-column"><div>' + footerCopy.work + '</div><ul class="notice-main-links notice-work-links">' + list([footerCopy.why,footerCopy.vacancies,footerCopy.mothers,footerCopy.education]) + '</ul></div>' +
+          '<div class="notice-data-column"><div>' + footerCopy.data + '</div><ul class="notice-main-links notice-data-links">' +
+            '<li><a href="tel:+37455466266">+374 55 466266</a></li><li><a href="tel:+37433499550">+374 33 499550</a></li><li><a href="mailto:dentalarmenia1@gmail.com">dentalarmenia1@gmail.com</a></li>' +
+            '<li><a href="https://www.facebook.com/dentalarmenia24" target="_blank" rel="noopener noreferrer">Facebook</a></li><li><a href="https://www.instagram.com/dentalarmenia" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://t.me/dentalarmenia1" target="_blank" rel="noopener noreferrer">Telegram</a></li><li><a href="https://wa.me/37455466266" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>' +
+          '</ul></div>' +
+        '</div>';
+      const noticeStyle = document.createElement("style");
+      noticeStyle.id = "da-shared-footer-style";
+      noticeStyle.textContent =
+        '#da-shared-language-notice{display:block;box-sizing:border-box;margin:0;padding:30px 24px;background:#1b5c53;color:#fff;text-align:center;font-size:16px;line-height:1.75;font-weight:600}' +
+        '#da-shared-language-notice .da-notice-greeting{display:block;margin-bottom:6px}' +
+        '#da-shared-language-notice .notice-sections{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:0;row-gap:24px;max-width:1160px;margin:24px auto 0;border-top:1px solid rgba(255,255,255,.35);padding-top:18px}' +
+        '#da-shared-language-notice .notice-sections>div{box-sizing:border-box;padding:8px 14px;font-weight:700;text-align:center}' +
+        '#da-shared-language-notice .notice-sections>div+div{border-left:1px solid rgba(255,255,255,.35)}' +
+        '#da-shared-language-notice .notice-sections>div:nth-child(3),#da-shared-language-notice .notice-sections>div:nth-child(4){border-left:0}' +
+        '#da-shared-language-notice .notice-sections>div:nth-child(4){position:relative}' +
+        '#da-shared-language-notice .notice-sections>div:nth-child(4)::before{content:"";position:absolute;top:0;bottom:0;left:23.33mm;border-left:1px solid rgba(255,255,255,.35);pointer-events:none}' +
+        '#da-shared-language-notice .notice-sections::after{content:"";position:absolute;top:18px;bottom:0;left:50%;border-left:1px solid rgba(255,255,255,.35);pointer-events:none}' +
+        '#da-shared-language-notice .notice-main-links{display:grid;gap:7px;margin:12px 0 0;padding:0;list-style:none;font-size:14px;font-weight:500;line-height:1.5;text-align:left}' +
+        '#da-shared-language-notice .notice-main-links li{margin:0;text-align:left}' +
+        '#da-shared-language-notice .notice-main-links a{color:inherit;text-decoration:none;overflow-wrap:anywhere}' +
+        '#da-shared-language-notice .notice-main-links a:hover{text-decoration:underline}' +
+        '@media(min-width:641px){#da-shared-language-notice .notice-sections>div:nth-child(1){transform:translateX(-35mm)}#da-shared-language-notice .notice-sections>div:nth-child(2){transform:translateX(-23.33mm)}#da-shared-language-notice .notice-sections>div:nth-child(3){transform:translateX(-11.67mm)}#da-shared-language-notice .notice-other-column>div:first-child{transform:translateX(11.67mm)}#da-shared-language-notice .notice-other-links{transform:translateX(4.33mm)}#da-shared-language-notice .notice-work-column>div:first-child,#da-shared-language-notice .notice-data-column>div:first-child{transform:translateX(23.33mm)}#da-shared-language-notice .notice-work-links{transform:translateX(14.67mm)}#da-shared-language-notice .notice-data-links{transform:translateX(26.33mm)}}' +
+        '@media(max-width:640px){#da-shared-language-notice .notice-sections{grid-template-columns:repeat(2,minmax(0,1fr))}#da-shared-language-notice .notice-sections::after{display:none}#da-shared-language-notice .notice-sections>div:nth-child(3){border-left:0}#da-shared-language-notice .notice-sections>div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.35)}}';
+      document.head.appendChild(noticeStyle);
+      const footer = document.querySelector("footer");
+      if (footer) footer.parentNode.insertBefore(notice, footer);
+      else document.body.appendChild(notice);
+    }
+
+    if (!document.querySelector(".sticky-contact")) {
+      const contacts = document.createElement("div");
+      contacts.className = "sticky-contact";
+      contacts.innerHTML =
+        '<a class="sticky-call" href="tel:+37455466266">' + footerCopy.call + '</a>' +
+        '<a class="sticky-whatsapp" href="https://wa.me/37455466266" target="_blank" rel="noopener noreferrer">' + footerCopy.whatsapp + '</a>' +
+        '<a class="sticky-telegram" href="https://t.me/dentalarmenia1" target="_blank" rel="noopener noreferrer">' + footerCopy.telegram + '</a>';
+      const contactStyle = document.createElement("style");
+      contactStyle.id = "da-shared-contact-style";
+      contactStyle.textContent =
+        '.sticky-contact{position:fixed;right:16px;bottom:88px;z-index:90;display:flex;flex-direction:column;gap:10px}' +
+        '.sticky-contact a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 18px;border-radius:999px;color:#fff;font-size:14px;font-weight:700;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.22);transition:transform .2s ease}' +
+        '.sticky-contact a:hover{transform:translateY(-2px)}.sticky-call{background:#27796e}.sticky-whatsapp{background:#087a36}.sticky-telegram{background:#0866a6}' +
+        'body.modal-open .sticky-contact,body.chat-open .sticky-contact{display:none}' +
+        '@media(max-width:760px){.sticky-contact{left:12px;right:12px;bottom:78px;flex-direction:row;gap:8px}.sticky-contact a{flex:1;min-height:46px;padding:10px 6px;font-size:12px}}';
+      document.head.appendChild(contactStyle);
+      document.body.appendChild(contacts);
+    }
+
+    if (!document.querySelector(".dac-root")) {
+      if (!document.querySelector('link[href*="chat-widget.css"]')) {
+        const chatCss = document.createElement("link");
+        chatCss.rel = "stylesheet";
+        chatCss.href = "/chat-widget.css";
+        document.head.appendChild(chatCss);
+      }
+      const loadChatWidget = function() {
+        if (document.querySelector('script[src*="chat-widget.js"]')) return;
+        const widgetScript = document.createElement("script");
+        widgetScript.src = "/chat-widget.js";
+        widgetScript.async = false;
+        document.body.appendChild(widgetScript);
+      };
+      if (window.DA_CHAT_CONFIG) loadChatWidget();
+      else if (!document.querySelector('script[src*="chat-config.js"]')) {
+        const configScript = document.createElement("script");
+        configScript.src = "/chat-config.js";
+        configScript.async = false;
+        configScript.onload = loadChatWidget;
+        document.body.appendChild(configScript);
+      } else {
+        const existingConfig = document.querySelector('script[src*="chat-config.js"]');
+        existingConfig.addEventListener("load", loadChatWidget, { once: true });
+      }
+    }
+  }
 })();
