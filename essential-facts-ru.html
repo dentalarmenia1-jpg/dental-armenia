@@ -60,6 +60,27 @@ li:before{content:"✓";position:absolute;left:0;top:0;color:var(--primary);font
 .fact-item p{margin:0;color:var(--muted)}
 .note{padding:16px 18px;border:1px solid var(--border);border-radius:14px;background:#f5f8fc;color:var(--text);font-weight:600;line-height:1.7}
 @media(max-width:600px){.fact-item{grid-template-columns:38px minmax(0,1fr);gap:12px;padding:16px}.fact-number{width:36px;height:36px;border-radius:11px}.fact-item h2{font-size:17px}}
+
+/* Dental Armenia shared service-page design */
+:root{--primary:#27796e;--dark:#1b5c53;--bg:#f3f8f6;--surface:#e9f3ef;--text:#203b37;--muted:#49635d;--border:#cddfd8;--shadow:0 10px 30px rgba(33,78,68,.09)}
+body{background:var(--bg);color:var(--text);font-family:"Noto Sans Armenian",Roboto,Arial,sans-serif;line-height:1.7}
+.site-header{position:sticky;top:42px;z-index:100;background:transparent;border:0;backdrop-filter:none}
+.site-header .container,.header-topbar-inner{width:min(1160px,calc(100% - 40px));margin:0 auto}
+.header-topbar{height:0;background:transparent}
+.header-inner{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px;margin:8px auto;padding:8px 20px;border:1px solid rgba(23,61,45,.22);border-radius:999px;background:#F5F0E6;box-shadow:0 3px 12px rgba(23,61,45,.08)}
+.brand-logo{width:72px;height:72px;flex:0 0 72px;object-fit:contain}
+main{padding:64px 0}
+main>.wrap{width:min(1080px,calc(100% - 36px));margin:0 auto}
+main .panel{width:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.fact-list{display:grid;gap:20px;margin:28px 0}
+.fact-item{padding:26px;border:1px solid var(--border);border-radius:20px;background:#fff;box-shadow:var(--shadow)}
+.fact-item h2{font-size:21px}
+.note{padding:20px 24px;border:1px solid var(--border);border-radius:18px;background:var(--surface);font-weight:600}
+.btn{min-height:48px;padding:12px 22px;border-radius:12px;background:var(--primary);color:#fff;font-weight:800}
+#details-home{background:#fff;color:var(--dark);border:1px solid var(--border)}
+footer{background:#e9f3ef;border-top:1px solid var(--border);padding:28px 0;color:var(--muted)}
+@media(max-width:760px){.header-inner{min-height:72px;gap:10px;padding:6px 12px;background:#F4EAD7}.brand-logo{width:60px;height:60px;flex-basis:60px}main{padding:44px 0}.fact-item{padding:20px}.header-topbar{height:0}}
+
 </style>
 </head>
 <body>
