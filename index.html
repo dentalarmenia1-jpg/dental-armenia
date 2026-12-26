@@ -4455,31 +4455,12 @@ window.openRegistrationDetails = function(type) {
         window.__daRequestReturnUrl = returnUrl;
       }
 
-      const modal = document.getElementById(openDoctor ? "doctorModal" : "patientModal");
-      if (!modal) return;
-
       if (openPatient) {
         const service = params.get("service") || "";
-        const serviceSelect = document.getElementById("patientService");
-        if (serviceSelect && service) {
-          const serviceMap = {
-            therapy: "Թերապիա",
-            orthopedics: "Օրթոպեդիա",
-            surgery: "Վիրաբուժություն",
-            implant: "Իմպլանտացիա",
-            pediatric: "Մանկական ստոմատոլոգիա",
-            orthodontics: "Օրթոդոնտիա",
-            hygiene: "Ատամների մաքրում"
-          };
-          if (serviceMap[service]) serviceSelect.value = serviceMap[service];
-        }
+        openPatientRequest(service || undefined);
+      } else if (openDoctor) {
+        openDoctorRegistration();
       }
-
-      modal.classList.add("open");
-      modal.setAttribute("aria-hidden", "false");
-      document.body.classList.add("modal-open");
-      const firstInput = modal.querySelector("input:not([type='hidden'])");
-      if (firstInput) window.setTimeout(() => firstInput.focus(), 100);
 
       window.history.replaceState({}, document.title,
         window.location.pathname + window.location.hash);
