@@ -38,6 +38,9 @@ li:before{content:"✓";position:absolute;left:0;top:0;color:var(--primary);font
 #details-steps.numbered-steps li{padding-left:5px}
 #details-steps.numbered-steps li:before{content:none}
 .closing{margin:22px 0 0;font-weight:700;color:var(--primary-dark)}
+.section-heading{margin:24px 0 12px;font-size:19px;line-height:1.4;color:var(--text)}
+.extra-copy{margin-top:0}
+[hidden]{display:none!important}
 .note{padding:16px 18px;border:1px solid var(--border);border-radius:14px;background:#f5f8fc;color:var(--text);font-weight:600}
 .actions{margin-top:28px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border:1px solid transparent;border-radius:12px;background:var(--primary-light);color:var(--primary-dark);font-weight:700;transition:background .2s ease,transform .2s ease,box-shadow .2s ease}
@@ -72,7 +75,7 @@ li:before{content:"✓";position:absolute;left:0;top:0;color:var(--primary);font
 const copy={
 hy:{
 patient:{eyebrow:"ՊԱՑԻԵՆՏԻ ՀԱՅՏ",title:"Ինչպե՞ս ուղարկել պացիենտի հայտ",lead:"Ատամնաբույժ փնտրո՞ւմ եք։ Սկսեք մեկ պարզ քայլից։\nՈւղարկեք հայտը Dental Armenia-ին։ Մենք անձամբ կկապվենք Ձեզ հետ, կծանոթանանք Ձեր կարիքներին և կօգնենք գտնել Ձեզ համապատասխան ատամնաբույժ կամ կլինիկա։",steps:[{label:"Ներկայացրեք Ձեր տվյալները։",detail:"Լրացրեք անունը, հեռախոսահամարը և քաղաքը։"},{label:"Նշեք՝ ինչ ծառայություն է Ձեզ անհրաժեշտ։",detail:"Ընտրեք ատամնաբուժական ծառայությունը և ցանկության դեպքում ավելացրեք մեկնաբանություն։"},{label:"Ստացեք մեր աջակցությունը։",detail:"Մենք կկապվենք Ձեզ հետ, կճշտենք մանրամասները և կօգնենք գտնել համապատասխան մասնագետ՝ Ձեզ հարմար վայրում։"},{label:"Կատարեք հաջորդ քայլը։",detail:"Ձեր համաձայնությամբ հայտը կփոխանցվի ընտրված մասնագետին։"}],note:"Մասնագետ գտնելու ծառայությունը լիովին անվճար է։ Բուժման արժեքը որոշում է ընտրված բժիշկը կամ կլինիկան։"},
-doctor:{eyebrow:"ԲԺՇԿԻ ԳՐԱՆՑՈՒՄ",title:"Ինչպե՞ս գրանցվել որպես բժիշկ",lead:"Եթե ատամնաբույժ եք կամ ներկայացնում եք կլինիկա, կարող եք հայտ ուղարկել՝ Dental Armenia-ի հետ համագործակցությունը քննարկելու համար։",steps:["Նշեք ձեր անունը, հեռախոսահամարը և քաղաքը։","Ընտրեք մասնագիտացումը և լրացրեք կլինիկայի հասցեն։","Անհրաժեշտության դեպքում նշեք աշխատավայրի կամ կլինիկայի անվանումը և հավելյալ տեղեկություն։","Մենք կկապվենք ձեզ հետ՝ քննարկելու համագործակցության, մասնագետի ներկայացման և գրանցման հաջորդ քայլերը։"],note:"Հայտի ուղարկումը դեռ չի նշանակում ավտոմատ գրանցում․ մանրամասները կհամաձայնեցվեն Dental Armenia-ի հետ կապից հետո։"},
+doctor:{eyebrow:"ԲԺՇԿԻ ԳՐԱՆՑՈՒՄ",title:"Միացե՛ք Dental Armenia-ի գործընկերների ցանցին։",lead:"Ցանկանո՞ւմ եք, որ ավելի շատ պացիենտներ գտնեն հենց Ձեզ։",steps:[{label:"Ներկայացրեք Ձեր տվյալները։",detail:"Լրացրեք Ձեր անունը և քաղաքը։"},{label:"Նշեք Ձեր մասնագիտացումը։",detail:"Ընտրեք մատուցվող ծառայությունները։"},{label:"Պատմեք Ձեր աշխատանքի մասին։",detail:"Ցանկության դեպքում ավելացրեք լրացուցիչ տեղեկություններ։"},{label:"Սկսեք համագործակցությունը։",detail:"Մենք կկապվենք Ձեզ հետ՝ քննարկելու Ձեր ներկայացումը Dental Armenia-ի հարթակում և համագործակցության հաջորդ քայլերը։"}],note:""},
 back:"Գլխավոր էջ",request:"Ուղարկել հայտ",subtitle:"Ատամնաբույժ գտնելն անվճար է"
 },
 ru:{
@@ -97,12 +100,17 @@ document.title=t.title+" | Dental Armenia";
 document.getElementById("details-eyebrow").textContent=t.eyebrow;
 document.getElementById("details-title").textContent=t.title;
 document.getElementById("details-lead").textContent=t.lead;
+const doctorHy=type==="doctor"&&lang==="hy";
+let intro=document.getElementById("details-intro");if(!intro){intro=document.createElement("p");intro.id="details-intro";intro.className="lead extra-copy";document.getElementById("details-lead").after(intro);}intro.textContent="Dental Armenia-ն օգնում է պացիենտներին գտնել համապատասխան ատամնաբույժների և կլինիկաների։ Ներկայացրեք Ձեր մասնագիտական ծառայությունները մեր հարթակում և հնարավորություն ստացեք կապ հաստատելու նոր պացիենտների հետ։";intro.hidden=!doctorHy;
+let stepsHeading=document.getElementById("details-steps-heading");if(!stepsHeading){stepsHeading=document.createElement("h2");stepsHeading.id="details-steps-heading";stepsHeading.className="section-heading";document.getElementById("details-steps").before(stepsHeading);}stepsHeading.textContent="Ինչպե՞ս միանալ մեր գործընկերների ցանցին։";stepsHeading.hidden=!doctorHy;
 const steps=document.getElementById("details-steps");
 steps.replaceChildren();
 steps.classList.toggle("numbered-steps",type==="doctor"||(type==="patient"&&lang==="hy"));
 t.steps.forEach(function(step){const item=document.createElement("li");if(typeof step==="string"){item.textContent=step;}else{const label=document.createElement("strong");label.textContent=step.label+" ";const detail=document.createTextNode(step.detail);item.append(label,detail);}steps.appendChild(item);});
-document.getElementById("details-note").textContent=t.note;
-let closing=document.getElementById("details-closing");if(!closing){closing=document.createElement("p");closing.id="details-closing";closing.className="closing";document.querySelector(".actions").before(closing);}closing.textContent=type==="patient"&&lang==="hy"?"Մի հետաձգեք Ձեր ժպիտի մասին հոգ տանելը։ Ուղարկեք հայտը, իսկ մնացած հարցերում մենք կօգնենք Ձեզ։":"";
+document.getElementById("details-note").textContent=t.note;document.getElementById("details-note").hidden=doctorHy;
+let benefitsHeading=document.getElementById("details-benefits-heading");if(!benefitsHeading){benefitsHeading=document.createElement("h2");benefitsHeading.id="details-benefits-heading";benefitsHeading.className="section-heading";document.getElementById("details-note").before(benefitsHeading);}benefitsHeading.textContent="Ինչո՞ւ միանալ Dental Armenia-ին։";benefitsHeading.hidden=!doctorHy;
+let benefits=document.getElementById("details-benefits");if(!benefits){benefits=document.createElement("p");benefits.id="details-benefits";benefits.className="lead extra-copy";document.getElementById("details-note").after(benefits);}benefits.textContent="Ձեր մասնագիտական ծառայությունները հասանելի կդառնան այն մարդկանց, ովքեր փնտրում են ատամնաբույժ կամ ատամնաբուժական կլինիկա։";benefits.hidden=!doctorHy;
+let closing=document.getElementById("details-closing");if(!closing){closing=document.createElement("p");closing.id="details-closing";closing.className="closing";document.querySelector(".actions").before(closing);}closing.textContent=doctorHy?"Ներկայացրեք Ձեր հայտը և դարձեք Dental Armenia-ի գործընկեր։":type==="patient"&&lang==="hy"?"Մի հետաձգեք Ձեր ժպիտի մասին հոգ տանելը։ Ուղարկեք հայտը, իսկ մնացած հարցերում մենք կօգնենք Ձեզ։":"";
 const bottomRequest=document.getElementById("details-back");bottomRequest.textContent=copy[lang].request;bottomRequest.href="/?openRequest=1&lang="+lang;document.getElementById("details-home").textContent=copy[lang].back;
 document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
 try{localStorage.setItem("da_language",lang)}catch(e){}
