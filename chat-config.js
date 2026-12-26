@@ -215,7 +215,7 @@
       btn: { req: "Թողնել հայտ", doctor: "Գրանցվել որպես բժիշկ" },
       chip: { how: "Ինչպես է աշխատում", services: "Ծառայություններ", free: "Անվճար է՞", which: "Ո՞ր մասնագետին դիմել", partners: "Գործընկեր բժիշկներ", request: "Թողնել հայտ", contact: "Կապ", price: "Գները", urgent: "Շտապ դեպք", dentistjoin: "Ես բժիշկ եմ", privacy: "Գաղտնիություն", blog: "Խորհուրդներ",
         therapy: "Թերապիա", orthopedics: "Օրթոպեդիա", surgery: "Վիրաբուժություն", implant: "Իմպլանտացիա", pediatric: "Մանկական", orthodontics: "Օրթոդոնտիա", cleaning: "Մաքրում", whitening: "Սպիտակեցում",
-        pain: "Ատամս ցավում է", gums: "Լինդերի խնդիր", missing: "Ատամ է բացակայում" },
+        pain: "Ատամս ցավում է", gums: "Լնդերի խնդիր", missing: "Ատամ է բացակայում" },
       quick: ["how", "services", "free", "which", "partners", "request"]
     },
     ru: {
