@@ -540,6 +540,13 @@
     root.appendChild(panel); root.appendChild(launcher);
     document.body.appendChild(root);
 
+    document.addEventListener("click", function (e) {
+      var assistantLink = e.target.closest("[data-assistant-open]");
+      if (!assistantLink) return;
+      e.preventDefault();
+      toggle(true);
+    });
+
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && opened) toggle(false); });
     window.addEventListener("resize", positionLauncher);
     window.addEventListener("orientationchange", positionLauncher);
