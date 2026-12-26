@@ -17,6 +17,63 @@
     ru: ["Оставить заявку","Войти","Регистрация","Личный кабинет скоро появится","Заявка"],
     en: ["Send a request","Log in","Sign up","Member accounts are coming soon","Request"]
   }[lang];
+  function openRequestInPlace(targetUrl) {
+    let requestUrl;
+    try { requestUrl = new URL(targetUrl, window.location.href); } catch (error) { return false; }
+    if (requestUrl.origin !== window.location.origin) return false;
+
+    const isDoctor = requestUrl.searchParams.get("openDoctor") === "1";
+    const modalId = isDoctor ? "doctorModal" : "patientModal";
+    requestUrl.searchParams.delete("return");
+
+    const overlay = document.createElement("div");
+    overlay.id = "da-request-overlay";
+    overlay.style.cssText = "position:fixed;inset:0;z-index:2147483600;background:rgba(15,35,30,.72);";
+    const frame = document.createElement("iframe");
+    frame.src = requestUrl.href;
+    frame.title = isDoctor ? "Dentist registration form" : "Patient request form";
+    frame.setAttribute("aria-label", frame.title);
+    frame.style.cssText = "display:block;width:100%;height:100%;border:0;background:transparent;";
+    overlay.appendChild(frame);
+    document.body.appendChild(overlay);
+
+    let observer = null;
+    frame.addEventListener("load", function() {
+      try {
+        const doc = frame.contentDocument;
+        const modal = doc && doc.getElementById(modalId);
+        if (!modal) { overlay.remove(); return; }
+
+        const style = doc.createElement("style");
+        style.textContent = "html,body{margin:0!important;padding:0!important;background:transparent!important;overflow:hidden!important}body>*:not(.modal){display:none!important}.modal:not(.open){display:none!important}.modal.open{position:fixed!important;inset:0!important;z-index:2147483601!important;display:flex!important;align-items:center!important;justify-content:center!important;background:rgba(15,35,30,.72)!important;padding:16px!important;overflow:auto!important}.modal.open>.modal-content{width:min(560px,100%)!important;max-height:calc(100dvh - 32px)!important;overflow:auto!important;margin:auto!important}";
+        doc.head.appendChild(style);
+
+        const closeOverlay = function() {
+          if (!modal.classList.contains("open") || modal.getAttribute("aria-hidden") === "true") {
+            if (observer) observer.disconnect();
+            overlay.remove();
+          }
+        };
+        observer = new MutationObserver(closeOverlay);
+        observer.observe(modal, { attributes:true, attributeFilter:["class","aria-hidden"] });
+        closeOverlay();
+      } catch (error) {
+        if (observer) observer.disconnect();
+        overlay.remove();
+        console.error("Could not display the request form.", error);
+      }
+    }, { once:true });
+    return true;
+  }
+
+  if (!isHome) {
+    document.addEventListener("click", function(event) {
+      const link = event.target.closest('a[href*="openRequest=1"],a[href*="openDoctor=1"]');
+      if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (openRequestInPlace(link.href)) event.preventDefault();
+    });
+  }
+
   function languageUrl(target) {
     let path = location.pathname;
     if (path === "/" || path === "/index.html") return "/?lang=" + target;
