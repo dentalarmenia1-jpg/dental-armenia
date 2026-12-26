@@ -544,7 +544,7 @@
       var assistantLink = e.target.closest("[data-assistant-open]");
       if (!assistantLink) return;
       e.preventDefault();
-      toggle(true);
+      toggle(!opened);
     });
 
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && opened) toggle(false); });
