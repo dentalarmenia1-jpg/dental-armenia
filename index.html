@@ -3836,7 +3836,7 @@ function toggleAboutCard(cardId) {
         document.body.classList.remove("modal-open");
       }
 
-      if (modalId === "patientModal" && requestReturnUrl) {
+      if ((modalId === "patientModal" || modalId === "doctorModal") && requestReturnUrl) {
         const destination = requestReturnUrl;
         requestReturnUrl = "";
         window.location.assign(destination);
@@ -3909,6 +3909,10 @@ function toggleAboutCard(cardId) {
       openPatientRequest(requestedService);
       window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
     } else if (requestParams.get("openDoctor") === "1") {
+      const returnParam = requestParams.get("return") || "";
+      if (returnParam.startsWith("/") && !returnParam.startsWith("//")) {
+        requestReturnUrl = returnParam;
+      }
       openDoctorRegistration();
       window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
     }
