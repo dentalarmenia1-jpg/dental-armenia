@@ -47,12 +47,7 @@ li:before{content:"✓";position:absolute;left:0;top:0;color:var(--primary);font
 .btn:hover{background:#cce5dc;transform:translateY(-2px)}
 #details-home{background:#fff;color:#27796e;border-color:var(--border)}
 #details-home:hover{background:#fff}
-.form-overlay[hidden]{display:none!important}
-.form-overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(15,35,31,.68)}
-.form-overlay-panel{position:relative;width:min(720px,100%);height:min(900px,94vh);overflow:hidden;border-radius:18px;background:#fff;box-shadow:0 18px 60px rgba(0,0,0,.25)}
-.form-overlay-panel iframe{display:block;width:100%;height:100%;border:0;background:#fff}
-.form-overlay-close{position:absolute;top:10px;right:12px;z-index:2;width:38px;height:38px;border:1px solid #d8e4df;border-radius:50%;background:#fff;color:#1b5c53;font-size:27px;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.12)}
-@media(max-width:600px){.form-overlay{padding:0}.form-overlay-panel{width:100%;height:100%;max-height:100%;border-radius:0}.container{width:calc(100% - 24px)}.header-inner{min-height:68px;gap:10px;padding:6px 12px;margin:6px auto}.brand{gap:8px}.brand-logo{width:54px;height:54px;flex-basis:48px}.brand-name{font-size:16px}.brand-subtitle{font-size:10px}main{padding:38px 0 52px}.panel{width:calc(100% - 24px)}}
+@media(max-width:600px){.container{width:calc(100% - 24px)}.header-inner{min-height:68px;gap:10px;padding:6px 12px;margin:6px auto}.brand{gap:8px}.brand-logo{width:54px;height:54px;flex-basis:48px}.brand-name{font-size:16px}.brand-subtitle{font-size:10px}main{padding:38px 0 52px}.panel{width:calc(100% - 24px)}}
 @media(max-width:360px){.brand-subtitle{display:none}.brand-logo{width:48px;height:48px;flex-basis:44px}.brand-name{font-size:15px}}
 </style>
 </head>
@@ -75,12 +70,7 @@ li:before{content:"✓";position:absolute;left:0;top:0;color:var(--primary);font
 </ul>
 <div class="note" id="details-note">Մասնագետ գտնելու ծառայությունն անվճար է։ Բուժման արժեքը որոշում է ընտրված բժիշկը կամ կլինիկան։</div>
 <div class="actions"><button class="btn" id="details-back" type="button">Ուղարկել հայտ</button><a class="btn" id="details-home" href="/">Վերադառնալ գլխավոր էջ</a></div>
-<div class="form-overlay" id="details-form-overlay" hidden role="dialog" aria-modal="true" aria-label="Հայտի ձև">
-  <div class="form-overlay-panel">
-    <button class="form-overlay-close" id="details-form-close" type="button" aria-label="Փակել">×</button>
-    <iframe id="details-form-frame" title="Dental Armenia — հայտի ձև"></iframe>
-  </div>
-</div>
+
 </article></div></main>
 <script>
 const copy={
@@ -128,18 +118,13 @@ try{localStorage.setItem("da_language",lang)}catch(e){}
 }
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;params.set("lang",lang);history.replaceState(null,"",location.pathname+"?"+params.toString());render()}));
 render();
-const formOverlay=document.getElementById("details-form-overlay");
-const formFrame=document.getElementById("details-form-frame");
 document.getElementById("details-back").addEventListener("click",function(){
-  const target=type==="doctor"?"openDoctor=1":"openRequest=1";
-  formFrame.src="/?"+target+"&lang="+lang;
-  formOverlay.hidden=false;
-  document.body.style.overflow="hidden";
+  const destination = new URL("/", window.location.origin);
+  destination.searchParams.set(type==="doctor"?"openDoctor":"openRequest","1");
+  destination.searchParams.set("lang",lang);
+  destination.searchParams.set("return",window.location.pathname+"?type="+type+"&lang="+lang);
+  window.location.assign(destination.href);
 });
-function closeDetailsForm(){formOverlay.hidden=true;formFrame.src="about:blank";document.body.style.overflow="";}
-document.getElementById("details-form-close").addEventListener("click",closeDetailsForm);
-formOverlay.addEventListener("click",function(event){if(event.target===formOverlay)closeDetailsForm();});
-document.addEventListener("keydown",function(event){if(event.key==="Escape"&&!formOverlay.hidden)closeDetailsForm();});
 </script>
 </body>
 </html>
