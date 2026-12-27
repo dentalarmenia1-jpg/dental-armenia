@@ -309,13 +309,27 @@
       const contactStyle = document.createElement("style");
       contactStyle.id = "da-shared-contact-style";
       contactStyle.textContent =
-        '.sticky-contact{position:fixed;right:16px;bottom:88px;z-index:90;display:flex;flex-direction:column;gap:10px}' +
+        '.sticky-contact{position:fixed;right:16px;bottom:88px;z-index:90;display:flex;flex-direction:column;gap:10px;transition:transform .24s ease,opacity .24s ease;will-change:transform,opacity}' +
         '.sticky-contact a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 18px;border-radius:999px;color:#fff;font-size:14px;font-weight:700;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.22);transition:transform .2s ease}' +
         '.sticky-contact a:hover{transform:translateY(-2px)}.sticky-call{background:#27796e}.sticky-whatsapp{background:#087a36}.sticky-telegram{background:#0866a6}' +
-        'body.modal-open .sticky-contact,body.chat-open .sticky-contact{display:none}' +
+        'body.modal-open .sticky-contact,body.chat-open .sticky-contact{display:none}.sticky-contact.is-scroll-hidden{transform:translateY(calc(100% + 24px));opacity:0;pointer-events:none}' +
         '@media(max-width:760px){.sticky-contact{left:12px;right:12px;bottom:78px;flex-direction:row;gap:8px}.sticky-contact a{flex:1;min-height:46px;padding:10px 6px;font-size:12px}}';
       document.head.appendChild(contactStyle);
       document.body.appendChild(contacts);
+      let lastContactScrollY = window.scrollY || window.pageYOffset || 0;
+      let contactScrollTicking = false;
+      window.addEventListener("scroll", function() {
+        if (contactScrollTicking) return;
+        contactScrollTicking = true;
+        window.requestAnimationFrame(function() {
+          const currentY = window.scrollY || window.pageYOffset || 0;
+          const delta = currentY - lastContactScrollY;
+          if (currentY <= 40 || delta < -6) contacts.classList.remove("is-scroll-hidden");
+          else if (delta > 6) contacts.classList.add("is-scroll-hidden");
+          if (Math.abs(delta) > 6) lastContactScrollY = currentY;
+          contactScrollTicking = false;
+        });
+      }, { passive: true });
     }
 
     if (!document.querySelector(".dac-root")) {
