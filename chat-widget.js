@@ -495,10 +495,8 @@
         started = true;
         addBot({ t: T().welcome, b: [] }, siteLang(), "welcome");
       }
-      positionLauncher();
       setTimeout(function () { try { input.focus({ preventScroll: true }); } catch (e) {} }, 50);
     } else if (!silent) {
-      positionLauncher();
       try { launcher.focus({ preventScroll: true }); } catch (e) {}
     }
   }
