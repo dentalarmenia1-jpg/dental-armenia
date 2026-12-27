@@ -316,20 +316,6 @@
         '@media(max-width:760px){.sticky-contact{left:12px;right:12px;bottom:78px;flex-direction:row;gap:8px}.sticky-contact a{flex:1;min-height:46px;padding:10px 6px;font-size:12px}}';
       document.head.appendChild(contactStyle);
       document.body.appendChild(contacts);
-      let lastContactScrollY = window.scrollY || window.pageYOffset || 0;
-      let contactScrollTicking = false;
-      window.addEventListener("scroll", function() {
-        if (contactScrollTicking) return;
-        contactScrollTicking = true;
-        window.requestAnimationFrame(function() {
-          const currentY = window.scrollY || window.pageYOffset || 0;
-          const delta = currentY - lastContactScrollY;
-          if (currentY <= 40 || delta < -6) contacts.classList.remove("is-scroll-hidden");
-          else if (delta > 6) contacts.classList.add("is-scroll-hidden");
-          if (Math.abs(delta) > 6) lastContactScrollY = currentY;
-          contactScrollTicking = false;
-        });
-      }, { passive: true });
     }
 
     if (!document.querySelector(".dac-root")) {
@@ -358,5 +344,37 @@
         existingConfig.addEventListener("load", loadChatWidget, { once: true });
       }
     }
+  }
+
+  // Apply scroll-direction behavior to the contact buttons on every page,
+  // including the homepage where the buttons are already present in the HTML.
+  const sharedContactButtons = document.querySelector(".sticky-contact");
+  if (sharedContactButtons && !sharedContactButtons.dataset.scrollDirectionReady) {
+    sharedContactButtons.dataset.scrollDirectionReady = "true";
+    const contactScrollStyle = document.createElement("style");
+    contactScrollStyle.id = "da-contact-scroll-direction-style";
+    contactScrollStyle.textContent =
+      ".sticky-contact{transition:transform .24s ease,opacity .24s ease!important;will-change:transform,opacity}" +
+      ".sticky-contact.is-scroll-hidden{transform:translateY(calc(100% + 36px))!important;opacity:0!important;pointer-events:none!important}";
+    document.head.appendChild(contactScrollStyle);
+
+    let previousContactScrollY = window.scrollY || window.pageYOffset || 0;
+    let contactScrollFramePending = false;
+    const updateContactButtonsByScroll = function() {
+      const currentContactScrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+      const directionDelta = currentContactScrollY - previousContactScrollY;
+      if (currentContactScrollY <= 40 || directionDelta < -3) {
+        sharedContactButtons.classList.remove("is-scroll-hidden");
+      } else if (directionDelta > 3) {
+        sharedContactButtons.classList.add("is-scroll-hidden");
+      }
+      previousContactScrollY = currentContactScrollY;
+      contactScrollFramePending = false;
+    };
+    window.addEventListener("scroll", function() {
+      if (contactScrollFramePending) return;
+      contactScrollFramePending = true;
+      window.requestAnimationFrame(updateContactButtonsByScroll);
+    }, { passive: true });
   }
 })();
