@@ -280,7 +280,7 @@
       "#da-consent-panel .da-consent-accept{background:#27796e;color:#fff;}",
       "#da-consent-panel .da-consent-reject{background:#fff;color:#203b37;border-color:#9db9b0;}",
       "#da-consent-panel a{color:#1b5c53;text-decoration:underline;margin-left:auto;}",
-      "#da-consent-settings{position:fixed;z-index:2147482999;left:12px;bottom:12px;background:#fff;color:#1b5c53;box-shadow:0 3px 14px rgba(20,50,44,.12);font-size:12px;padding:7px 10px;}",
+      "#da-consent-settings{display:none!important;}",
       "@media(max-width:600px){#da-consent-panel{left:8px;right:8px;bottom:8px;padding:15px;border-radius:13px;}#da-consent-panel .da-consent-actions{display:grid;grid-template-columns:1fr 1fr;}#da-consent-panel a{grid-column:1/-1;margin:4px 0 0;}}"
     ].join("");
     document.head.appendChild(style);
