@@ -556,9 +556,19 @@
     });
 
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && opened) toggle(false); });
-    window.addEventListener("resize", positionLauncher);
-    window.addEventListener("orientationchange", positionLauncher);
-    window.addEventListener("load", positionLauncher);
+    /* Reposition only when the viewport width changes (for example, device rotation).
+       Mobile browser chrome can change viewport height while scrolling; that must not move the launcher. */
+    var launcherViewportWidth = window.innerWidth;
+    window.addEventListener("resize", function () {
+      if (window.innerWidth !== launcherViewportWidth) {
+        launcherViewportWidth = window.innerWidth;
+        positionLauncher();
+      }
+    });
+    window.addEventListener("orientationchange", function () {
+      launcherViewportWidth = window.innerWidth;
+      positionLauncher();
+    });
 
     /* follow the site's language switch without touching it */
     if (window.MutationObserver) {
