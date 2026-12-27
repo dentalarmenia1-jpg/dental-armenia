@@ -315,6 +315,7 @@
     settings.textContent = words.settings;
     settings.hidden = !panel.hidden;
     document.body.append(panel, settings);
+    settings.remove();
 
     function refreshLanguage() {
       var nextLang = language();
