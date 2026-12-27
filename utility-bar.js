@@ -328,7 +328,7 @@
       const loadChatWidget = function() {
         if (document.querySelector('script[src*="chat-widget.js"]')) return;
         const widgetScript = document.createElement("script");
-        widgetScript.src = "/chat-widget.js";
+        widgetScript.src = "/chat-widget.js?v=20261227-fixed-launcher-v2";
         widgetScript.async = false;
         document.body.appendChild(widgetScript);
       };
