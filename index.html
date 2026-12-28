@@ -1885,6 +1885,7 @@ body.modal-open .sticky-contact { display: none; }
     <link rel="stylesheet" href="chat-widget.css?v=277c608e130438d9596ac98ff71a3bd6552592a0" media="print" onload="this.media='all'">
   <script src="/consent.js?v=20261227-2" defer></script>
   <script src="/utility-bar.js?v=20261227-scroll-direction" defer></script>
+<script>window.DA_PAGE_ROUTES={"registration":{"hy":"/registration.html","ru":"/registration-ru.html","en":"/registration-en.html"},"services":{"hy":"/services.html","ru":"/services-ru.html","en":"/services-en.html"},"top":{"hy":"/top-offers.html","ru":"/top-offers-ru.html","en":"/top-offers-en.html"},"doctors":{"hy":"/doctors","ru":"/doctors-ru","en":"/doctors-en"},"tourism":{"hy":"/turizm","ru":"/turizm-ru","en":"/turizm-en"},"cooperation":{"hy":"/cooperation","ru":"/cooperation-ru","en":"/cooperation-en"},"about":{"hy":"/about.html","ru":"/about-ru.html","en":"/about-en.html"},"other":{"hy":"/information.html","ru":"/information-ru.html","en":"/information-en.html"}};</script>
 </head>
 
 <body>
@@ -1913,14 +1914,14 @@ body.modal-open .sticky-contact { display: none; }
       <div class="header-right">
 
      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-  <a href="#registration" data-i18n="navRegistration">Գրանցում</a>
-  <a href="#services" data-i18n="navServices">Ծառայություններ</a>
-  <a href="/turizm" data-i18n="navTourism">Տուրիզմ</a>
-  <a href="#top" data-i18n="navTop">Թոփ</a>
-  <a href="/doctors" id="navPartners" data-i18n="navPartners">Բժիշկներ</a>
-  <a href="/cooperation" data-i18n="navCooperation">Համագործակցություն</a>
-  <a href="#about" data-i18n="navAbout">Մեր մասին</a>
-  <a href="#siteFooter" data-i18n="navOther">Այլ</a>
+  <a href="/registration.html" data-page-link="registration" data-i18n="navRegistration">Գրանցում</a>
+  <a href="/services.html" data-page-link="services" data-i18n="navServices">Ծառայություններ</a>
+  <a href="/top-offers.html" data-page-link="top" data-i18n="navTop">Թոփ</a>
+  <a href="/doctors" data-page-link="doctors" id="navPartners" data-i18n="navPartners">Բժիշկներ</a>
+  <a href="/turizm" data-page-link="tourism" data-i18n="navTourism">Տուրիզմ</a>
+  <a href="/cooperation" data-page-link="cooperation" data-i18n="navCooperation">Համագործակցություն</a>
+  <a href="/about.html" data-page-link="about" data-i18n="navAbout">Մեր մասին</a>
+  <a href="/information.html" data-page-link="other" data-i18n="navOther">Այլ</a>
 </nav>
 
       <div class="language-switcher" aria-label="Choose language">
@@ -3623,8 +3624,13 @@ dentistMoreFreeTitle: "Free registration",
       } catch (e) {}
       if (language !== "hy") window.__heroTouched = true;
       document.documentElement.lang = language;
-      document.title = translations[language].pageTitle;
+      document.title = (window.DA_PAGE_TITLES && window.DA_PAGE_TITLES[language]) || translations[language].pageTitle;
       const registerMoreLabels = { hy: "Իմանալ ավելին", ru: "Подробнее", en: "Learn more" };
+      document.querySelectorAll("[data-page-link]").forEach((link) => {
+        const pageKey = link.getAttribute("data-page-link");
+        const pageRoutes = window.DA_PAGE_ROUTES || {};
+        if (pageRoutes[pageKey] && pageRoutes[pageKey][language]) link.href = pageRoutes[pageKey][language];
+      });
       document.querySelectorAll("[data-register-more]").forEach(button => {
         button.textContent = registerMoreLabels[language] || registerMoreLabels.hy;
       });
@@ -3759,6 +3765,10 @@ document.querySelectorAll(".service-more").forEach((link) => {
 
     document.querySelectorAll("[data-lang]").forEach((button) => {
       button.addEventListener("click", () => {
+        const pageKey = document.body.getAttribute("data-page");
+        const pageRoutes = window.DA_PAGE_ROUTES || {};
+        const destination = pageKey && pageRoutes[pageKey] && pageRoutes[pageKey][button.dataset.lang];
+        if (destination) { window.location.href = destination; return; }
         setLanguage(button.dataset.lang);
       });
     });
@@ -3788,7 +3798,7 @@ document.querySelectorAll(".service-more").forEach((link) => {
           if (match) savedLanguage = decodeURIComponent(match[1]);
         } catch (e) {}
       }
-      return ["hy", "ru", "en"].includes(savedLanguage) ? savedLanguage : "hy";
+      return ["hy", "ru", "en"].includes(savedLanguage) ? savedLanguage : (["hy","ru","en"].includes(document.documentElement.lang) ? document.documentElement.lang : "hy");
     }
 
     // Վերականգնում ենք վերջին ընտրված լեզուն էջը բացելիս։
