@@ -5,7 +5,8 @@ var cityList=document.getElementById("cityList"),cityGrid=document.getElementByI
 function pick(v){if(!v)return"";return typeof v==="string"?v.trim():String(v[lang]||v.hy||"").trim();}
 function cityLabel(v){return pick(v).split(/[·|]/)[0].trim().replace(/^Քաղաք\s*|^Город\s*|^City of\s*/i,"").replace(/\s+(?:քաղաք|город|city)$/i,"").trim();}
 function initials(n){return n.split(/\s+/).filter(Boolean).slice(0,2).map(function(x){return x.charAt(0)}).join("").toUpperCase();}
-function make(tag,cls,content){var e=document.createElement(tag);if(cls)e.className=cls;if(content!==undefined)e.textContent=content;return e;}\nfunction countLabel(n){if(lang==="en")return n===1?"dentist":"dentists";if(lang==="ru"){var m=n%10,h=n%100;if(m===1&&h!==11)return"врач";if(m>=2&&m<=4&&(h<12||h>14))return"врача";return"врачей";}return"բժիշկ";}
+function make(tag,cls,content){var e=document.createElement(tag);if(cls)e.className=cls;if(content!==undefined)e.textContent=content;return e;}
+function countLabel(n){if(lang==="en")return n===1?"dentist":"dentists";if(lang==="ru"){var m=n%10,h=n%100;if(m===1&&h!==11)return"врач";if(m>=2&&m<=4&&(h<12||h>14))return"врача";return"врачей";}return"բժիշկ";}
 var cities=[];partners.forEach(function(p){var key=cityLabel(p.city);if(!key)return;var c=cities.find(function(x){return x.key.toLowerCase()===key.toLowerCase();});if(!c)cities.push({key:key,raw:p.city,items:[]});});
 cities.forEach(function(c){c.items=partners.filter(function(p){return cityLabel(p.city).toLowerCase()===c.key.toLowerCase();});});
 function drawCities(){cityGrid.textContent="";cities.forEach(function(c){var b=make("button","city-card");b.type="button";b.appendChild(make("span","city-icon","📍"));b.appendChild(make("span","city-name",cityLabel(c.raw)));b.appendChild(make("span","city-count",c.items.length+" "+countLabel(c.items.length)));b.addEventListener("click",function(){openCity(c.key);});cityGrid.appendChild(b);});}
