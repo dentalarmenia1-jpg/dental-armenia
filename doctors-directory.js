@@ -3,7 +3,7 @@
 var lang=window.DA_DOCTORS_LANG||"hy",txt=window.DA_DOCTORS_TEXT||{},partners=Array.isArray(window.PARTNERS)?window.PARTNERS:[];
 var cityList=document.getElementById("cityList"),cityGrid=document.getElementById("cityGrid"),results=document.getElementById("results"),doctorGrid=document.getElementById("doctorGrid"),selectedCity=document.getElementById("selectedCity"),filter=document.getElementById("specialtyFilter"),empty=document.getElementById("emptyState");
 function pick(v){if(!v)return"";return typeof v==="string"?v.trim():String(v[lang]||v.hy||"").trim();}
-function cityLabel(v){return pick(v).split(/[·|]/)[0].replace(/^Քաղաք\s*|^Город\s*|^City of\s*/i,"").trim();}
+function cityLabel(v){return pick(v).split(/[·|]/)[0].replace(/^Քաղաք\s*|^Город\s*|^City of\s*/i,"").replace(/\s+(?:քաղաք|город|city)$/i,"").trim();}
 function initials(n){return n.split(/\s+/).filter(Boolean).slice(0,2).map(function(x){return x.charAt(0)}).join("").toUpperCase();}
 function make(tag,cls,content){var e=document.createElement(tag);if(cls)e.className=cls;if(content!==undefined)e.textContent=content;return e;}
 var cities=[];partners.forEach(function(p){var key=cityLabel(p.city);if(!key)return;var c=cities.find(function(x){return x.key.toLowerCase()===key.toLowerCase();});if(!c)cities.push({key:key,raw:p.city,items:[]});});
