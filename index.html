@@ -1917,7 +1917,7 @@ body.modal-open .sticky-contact { display: none; }
   <a href="#services" data-i18n="navServices">Ծառայություններ</a>
   <a href="/turizm" data-i18n="navTourism">Տուրիզմ</a>
   <a href="#top" data-i18n="navTop">Թոփ</a>
-  <a href="#partners" id="navPartners" data-i18n="navPartners">Բժիշկներ</a>
+  <a href="/doctors" id="navPartners" data-i18n="navPartners">Բժիշկներ</a>
   <a href="/cooperation" data-i18n="navCooperation">Համագործակցություն</a>
   <a href="#about" data-i18n="navAbout">Մեր մասին</a>
   <a href="#siteFooter" data-i18n="navOther">Այլ</a>
@@ -3639,6 +3639,10 @@ const blogLink = document.getElementById("navBlog");
 if (blogLink) {
   blogLink.href = blogLinks[language];
 }
+
+const doctorsPages = { hy: "/doctors", ru: "/doctors-ru", en: "/doctors-en" };
+const doctorsNavLink = document.getElementById("navPartners");
+if (doctorsNavLink) doctorsNavLink.href = doctorsPages[language] || doctorsPages.hy;
 
 const tourismPages = { hy: "/turizm", ru: "/turizm-ru", en: "/turizm-en" };
 const newsPages = { hy: "/news", ru: "/news-ru", en: "/news-en" };
