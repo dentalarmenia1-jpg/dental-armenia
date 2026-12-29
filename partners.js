@@ -2,7 +2,7 @@
 window.PARTNERS = [
   {
     name: { hy: "Տիգրան Հունանյան", ru: "Тигран Унанян", en: "Tigran Hunanyan" },
-    specialty: { hy: "Օրթոպեդիա", ru: "Ортопедия", en: "Orthopedics" },
+    specialty: { hy: "Թերապիա", ru: "Терапия", en: "Therapy" },
     city: { hy: "Քաղաք Երևան · 25.10.2026", ru: "Город Ереван · 25.10.2026", en: "City of Yerevan · 25.10.2026" },
     bio: { hy: "", ru: "", en: "" },
     photo: "doctors/tigran-hunanyan.webp"
@@ -23,7 +23,7 @@ window.PARTNERS = [
   },
   {
     name: { hy: "Յուլիանա Կարապետյան", ru: "Юлиана Карапетян", en: "Yuliana Karapetyan" },
-    specialty: { hy: "Թերապիա", ru: "Терапия", en: "Therapy" },
+    specialty: { hy: "Ընդհանուր ստոմատոլոգիա", ru: "Общая стоматология", en: "General Dentistry" },
     city: { hy: "Քաղաք Երևան · 26.10.2026", ru: "Город Ереван · 26.10.2026", en: "City of Yerevan · 26.10.2026" },
     bio: { hy: "", ru: "", en: "" },
     photo: "doctors/Yuliana_Karapetyan.webp"
