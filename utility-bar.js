@@ -167,6 +167,16 @@
     "html body .site-header .da-languages img{display:block!important;width:21px!important;height:15px!important;object-fit:cover!important;border-radius:2px!important}",
     "html body .site-header .header-inner{width:min(1160px,calc(100% - 40px))!important;min-height:102px!important;margin:0 auto!important;padding:8px 24px!important;border:1px solid rgba(23,61,45,.22)!important;border-radius:999px!important;background:#fff!important;box-shadow:0 3px 12px rgba(23,61,45,.08)!important}",
     "html body header.site-header .bar{width:min(1160px,calc(100% - 40px))!important;min-height:102px!important;margin:0 auto!important;padding:8px 24px!important;border:1px solid rgba(23,61,45,.22)!important;border-radius:999px!important;background:#fff!important;box-shadow:0 3px 12px rgba(23,61,45,.08)!important;box-sizing:border-box}",
+    "html body .site-header .header-inner{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:20px!important}",
+    "html body .site-header .brand{display:flex!important;align-items:center!important;gap:12px!important;min-width:0!important;color:#173d2d!important;text-decoration:none!important}",
+    "html body .site-header .brand-logo{width:58px!important;height:58px!important;object-fit:contain!important;flex:0 0 58px!important}",
+    "html body .site-header .brand-text{display:flex!important;flex-direction:column!important;line-height:1.25!important}",
+    "html body .site-header .brand-name{font-size:19px!important;font-weight:800!important;color:#173d2d!important}",
+    "html body .site-header .header-right{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:12px!important;min-width:0!important}",
+    "html body .site-header .main-nav{display:flex;align-items:center;gap:clamp(7px,1.1vw,16px)}html body .site-header .main-nav a{font-size:13px;font-weight:600;color:#173d2d;white-space:nowrap;text-decoration:none}",
+    "html body .site-header .menu-toggle{display:none;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid rgba(23,61,45,.22);border-radius:12px;background:rgba(23,61,45,.06);color:#173d2d;font-size:23px}",
+    "@media(max-width:980px){html body .site-header .header-inner{flex-wrap:wrap}html body .site-header .menu-toggle{display:flex}html body .site-header .main-nav{display:none;order:3;width:100%;flex-direction:column;align-items:stretch;gap:2px;padding:8px 4px}html body .site-header .main-nav.open{display:flex}html body .site-header .main-nav a{padding:9px 12px;border-radius:9px;font-size:14px}html body .site-header .main-nav a:hover{background:#dcefe9}}
+    "@media(max-width:560px){html body .site-header .brand-logo{width:50px!important;height:50px!important;flex-basis:50px!important}html body .site-header .brand-name{font-size:16px!important}html body .site-header .brand-subtitle{font-size:10px!important}}",
     "#da-shared-language-notice .notice-sections{grid-template-columns:repeat(4,minmax(0,1fr))!important}",
     "#da-shared-language-notice .notice-sections::after{display:none!important}",
     "#da-shared-language-notice .notice-sections>div,#da-shared-language-notice .notice-main-links{transform:none!important}",
@@ -190,11 +200,34 @@
   }
   document.body.insertBefore(bar, document.body.firstChild);
   // Bring article/legal pages with a legacy header into the same rounded white header frame.
-  const genericPageHeader = document.querySelector("body > header:not(#da-utility-bar)");
+  let genericPageHeader = document.querySelector("body > header:not(#da-utility-bar)");
   if (genericPageHeader && !genericPageHeader.classList.contains("site-header")) {
     genericPageHeader.classList.add("site-header");
     const genericInner = genericPageHeader.querySelector(".bar") || genericPageHeader.firstElementChild;
     if (genericInner) genericInner.classList.add("header-inner");
+  }
+  if (!genericPageHeader) {
+    const navItems = {
+      hy:[["Գրանցում","/registration.html"],["Ծառայություններ","/services.html"],["Թոփ","/top-offers.html"],["Բժիշկներ","/doctors.html"],["Տուրիզմ","/turizm"],["Համագործակցություն","/cooperation"],["Մեր մասին","/about.html"],["Այլ","/information.html"]],
+      ru:[["Регистрация","/registration-ru.html"],["Услуги","/services-ru.html"],["Топ","/top-offers-ru.html"],["Врачи","/doctors-ru.html"],["Туризм","/turizm-ru"],["Сотрудничество","/cooperation-ru"],["О нас","/about-ru.html"],["Другое","/information-ru.html"]],
+      en:[["Registration","/registration-en.html"],["Services","/services-en.html"],["Top offers","/top-offers-en.html"],["Doctors","/doctors-en.html"],["Tourism","/turizm-en"],["Cooperation","/cooperation-en"],["About us","/about-en.html"],["Other","/information-en.html"]]
+    }[lang];
+    genericPageHeader = document.createElement("header");
+    genericPageHeader.className = "site-header";
+    genericPageHeader.innerHTML =
+      '<div class="container header-inner"><a class="brand" href="/" aria-label="Dental Armenia"><img class="brand-logo" src="/logo.webp" alt="Dental Armenia" width="58" height="58"><span class="brand-text"><span class="brand-name">Dental Armenia</span><span class="brand-subtitle">' +
+      (lang==="hy"?"Ատամնաբույժ գտնելն անվճար է":lang==="ru"?"Найти стоматолога — бесплатно":"Finding a dentist is free") +
+      '</span></span></a><div class="header-right"><nav class="main-nav" id="mainNav" aria-label="Main navigation">' +
+      navItems.map(function(item){return '<a href="'+item[1]+'">'+item[0]+'</a>';}).join("") +
+      '</nav><button class="menu-toggle" id="menuToggle" type="button" aria-label="Menu" aria-expanded="false">☰</button></div></div>';
+    document.body.insertBefore(genericPageHeader, bar.nextSibling);
+    const generatedToggle=genericPageHeader.querySelector(".menu-toggle");
+    const generatedNav=genericPageHeader.querySelector(".main-nav");
+    if(generatedToggle&&generatedNav) generatedToggle.addEventListener("click",function(){
+      const opened=generatedNav.classList.toggle("open");
+      generatedToggle.setAttribute("aria-expanded",String(opened));
+      generatedToggle.textContent=opened?"×":"☰";
+    });
   }
   // Keep the green utility strip limited to the request button; move language flags into the white header.
   const headerRightForLanguages = document.querySelector(".site-header .header-right");
