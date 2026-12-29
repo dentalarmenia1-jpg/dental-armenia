@@ -80,7 +80,7 @@
       .trim();
   }
 
-  function getPageText(doc) {
+  function getPageText(doc, baseUrl) {
     const titleText = doc.querySelector("title")?.textContent || "";
     const description = doc.querySelector('meta[name="description"]')?.content || "";
     const headings = Array.from(doc.querySelectorAll("h1,h2,h3,h4,h5,h6"))
@@ -92,7 +92,7 @@
     const altText = Array.from(doc.querySelectorAll("img[alt]")).map(img => img.alt).join(" ");
     const links = Array.from(doc.querySelectorAll("a[href]")).map(anchor => {
       try {
-        const link = new URL(anchor.getAttribute("href"), doc.baseURI || window.location.origin);
+        const link = new URL(anchor.getAttribute("href"), baseUrl);
         if (link.origin !== window.location.origin) return null;
         link.search = "";
         link.hash = "";
@@ -113,7 +113,7 @@
       if (!response.ok) return null;
       const html = await response.text();
       const doc = new DOMParser().parseFromString(html, "text/html");
-      const extracted = getPageText(doc);
+      const extracted = getPageText(doc, response.url || url);
       if (!extracted.text) return null;
       return {
         url: response.url || url,
