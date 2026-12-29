@@ -53,6 +53,8 @@
   const input = document.getElementById("da-full-search-input");
   const status = document.getElementById("da-search-status");
   const results = document.getElementById("da-search-results");
+  const homeLabel = document.getElementById("da-search-home-label");
+  if (homeLabel) homeLabel.textContent = t.home;
   const title = document.getElementById("da-search-title");
   const intro = document.getElementById("da-search-intro");
   const submit = document.getElementById("da-full-search-submit");
@@ -88,7 +90,21 @@
     clone.querySelectorAll('[hidden],[aria-hidden="true"]').forEach(node => node.remove());
     const bodyText = clone.textContent || "";
     const altText = Array.from(doc.querySelectorAll("img[alt]")).map(img => img.alt).join(" ");
-    return [titleText, description, headings, bodyText, altText].join(" ").replace(/\s+/g, " ").trim();
+    const links = Array.from(doc.querySelectorAll("a[href]")).map(anchor => {
+      try {
+        const link = new URL(anchor.getAttribute("href"), doc.baseURI || window.location.origin);
+        if (link.origin !== window.location.origin) return null;
+        link.search = "";
+        link.hash = "";
+        if (link.pathname === "/search.html" || link.pathname === "/sitemap.xml") return null;
+        if (/\\.(?!html?$)[a-z0-9]{1,8}$/i.test(link.pathname)) return null;
+        return link.href;
+      } catch (_) { return null; }
+    }).filter(Boolean);
+    return {
+      text: [titleText, description, headings, bodyText, altText].join(" ").replace(/\\s+/g, " ").trim(),
+      links
+    };
   }
 
   async function fetchPage(url) {
@@ -97,13 +113,14 @@
       if (!response.ok) return null;
       const html = await response.text();
       const doc = new DOMParser().parseFromString(html, "text/html");
-      const text = getPageText(doc);
-      if (!text) return null;
+      const extracted = getPageText(doc);
+      if (!extracted.text) return null;
       return {
         url: response.url || url,
         title: (doc.querySelector("h1")?.textContent || doc.querySelector("title")?.textContent || url).trim(),
-        text,
-        normalized: normalize(text)
+        text: extracted.text,
+        links: extracted.links,
+        normalized: normalize(extracted.text)
       };
     } catch (_) {
       return null;
@@ -123,16 +140,26 @@
     }).filter(Boolean))];
     if (!urls.length) throw new Error("no sitemap URLs");
 
+    const queue = urls.slice();
+    const seen = new Set(queue);
     const pages = [];
+    let cursor = 0;
     let done = 0;
     const workers = Array.from({ length: 6 }, async () => {
-      while (true) {
-        const url = urls.shift();
-        if (!url) break;
+      while (cursor < queue.length && seen.size <= 400) {
+        const url = queue[cursor++];
         const page = await fetchPage(url);
-        if (page) pages.push(page);
+        if (page) {
+          pages.push(page);
+          for (const linkedUrl of page.links) {
+            if (!seen.has(linkedUrl) && seen.size < 400) {
+              seen.add(linkedUrl);
+              queue.push(linkedUrl);
+            }
+          }
+        }
         done++;
-        status.textContent = t.indexing.replace("{done}", String(done)).replace("{total}", String(matches.length));
+        status.textContent = t.indexing.replace("{done}", String(done)).replace("{total}", String(queue.length));
       }
     });
     await Promise.all(workers);
