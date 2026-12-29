@@ -109,8 +109,18 @@
 
   async function fetchPage(url) {
     try {
-      const response = await fetch(url, { credentials: "same-origin" });
-      if (!response.ok) return null;
+      let response = await fetch(url, { credentials: "same-origin" });
+      if (!response.ok) {
+        const parsedUrl = new URL(url);
+        const path = parsedUrl.pathname;
+        const fallbackPath = path.endsWith("/")
+          ? path + "index.html"
+          : (!/\\.[a-z0-9]{1,8}$/i.test(path) ? path + ".html" : "");
+        if (!fallbackPath) return null;
+        parsedUrl.pathname = fallbackPath;
+        response = await fetch(parsedUrl.href, { credentials: "same-origin" });
+        if (!response.ok) return null;
+      }
       const html = await response.text();
       const doc = new DOMParser().parseFromString(html, "text/html");
       const extracted = getPageText(doc, response.url || url);
