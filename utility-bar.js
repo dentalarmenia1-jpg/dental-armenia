@@ -82,9 +82,6 @@
       return "/registration-details.html?type=" + type + "&lang=" + target;
     }
     const basePath = path.replace(/\.html$/, "");
-    if (basePath === "/hygiene" || basePath === "/ethics") {
-      return basePath + ".html";
-    }
     const blog = path.match(/^\/blog\/(ru\/|en\/)?(.*)$/);
     if (blog) return target === "hy" ? "/blog/" + blog[2] : "/blog/" + target + "/" + blog[2];
     path = path.replace(/-(ru|en)(\.html)?$/, "$2");
