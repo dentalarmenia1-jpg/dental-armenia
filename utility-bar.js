@@ -166,6 +166,7 @@
     "html body .site-header .da-languages a{display:grid!important;place-items:center!important;width:27px!important;height:27px!important;padding:2px!important;border-radius:5px!important}",
     "html body .site-header .da-languages img{display:block!important;width:21px!important;height:15px!important;object-fit:cover!important;border-radius:2px!important}",
     "html body .site-header .header-inner{width:min(1160px,calc(100% - 40px))!important;min-height:102px!important;margin:0 auto!important;padding:8px 24px!important;border:1px solid rgba(23,61,45,.22)!important;border-radius:999px!important;background:#fff!important;box-shadow:0 3px 12px rgba(23,61,45,.08)!important}",
+    "html body header.site-header .bar{width:min(1160px,calc(100% - 40px))!important;min-height:102px!important;margin:0 auto!important;padding:8px 24px!important;border:1px solid rgba(23,61,45,.22)!important;border-radius:999px!important;background:#fff!important;box-shadow:0 3px 12px rgba(23,61,45,.08)!important;box-sizing:border-box}",
     "#da-shared-language-notice .notice-sections{grid-template-columns:repeat(4,minmax(0,1fr))!important}",
     "#da-shared-language-notice .notice-sections::after{display:none!important}",
     "#da-shared-language-notice .notice-sections>div,#da-shared-language-notice .notice-main-links{transform:none!important}",
@@ -188,6 +189,13 @@
     });
   }
   document.body.insertBefore(bar, document.body.firstChild);
+  // Bring article/legal pages with a legacy header into the same rounded white header frame.
+  const genericPageHeader = document.querySelector("body > header:not(#da-utility-bar)");
+  if (genericPageHeader && !genericPageHeader.classList.contains("site-header")) {
+    genericPageHeader.classList.add("site-header");
+    const genericInner = genericPageHeader.querySelector(".bar") || genericPageHeader.firstElementChild;
+    if (genericInner) genericInner.classList.add("header-inner");
+  }
   // Keep the green utility strip limited to the request button; move language flags into the white header.
   const headerRightForLanguages = document.querySelector(".site-header .header-right");
   const languageControl = bar.querySelector(".da-languages");
