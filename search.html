@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <meta name="description" content="Որոնեք Dental Armenia կայքի էջերում, վերնագրերում և բովանդակության մեջ։">
+  <title>Որոնում | Dental Armenia</title>
+  <link rel="icon" type="image/webp" href="/logo.webp">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=optional">
+  <style>
+    :root{--da-green:#1b5c53;--da-text:#203b37;--da-muted:#60736d;--da-bg:#f5f8fc;--da-border:#cddfd8}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--da-bg);color:var(--da-text);font-family:"Noto Sans Armenian",Roboto,Arial,sans-serif;line-height:1.65}
+    .da-search-shell{width:min(980px,calc(100% - 32px));margin:54px auto 90px}
+    .da-search-home{display:inline-block;margin-bottom:24px;color:var(--da-green);font-weight:700;text-decoration:none}
+    .da-search-panel{padding:clamp(22px,4vw,42px);background:#fff;border:1px solid var(--da-border);border-radius:22px;box-shadow:0 12px 34px rgba(33,78,68,.08)}
+    h1{margin:0 0 8px;font-size:clamp(28px,4vw,40px);line-height:1.25}
+    .da-search-intro{margin:0 0 24px;color:var(--da-muted)}
+    .da-full-search-form{display:flex;gap:10px}
+    .da-full-search-input{flex:1;min-width:0;height:52px;padding:0 16px;border:1px solid #b9cec5;border-radius:12px;background:#fff;color:var(--da-text);font:inherit}
+    .da-full-search-submit{min-width:112px;padding:0 20px;border:0;border-radius:12px;background:var(--da-green);color:#fff;font:700 15px inherit;cursor:pointer}
+    .da-search-status{margin:24px 0 12px;color:var(--da-muted);font-weight:600}
+    .da-search-result{padding:18px 0;border-top:1px solid #e0e9e5}
+    .da-search-result>a{color:var(--da-green);font-size:19px;font-weight:800;text-decoration:none}
+    .da-search-result>a:hover{text-decoration:underline}
+    .da-search-result p{margin:8px 0;color:#40564f;font-size:14px}
+    .da-search-result small{color:#82918b;font-size:12px}
+    mark{padding:0 2px;border-radius:3px;background:#fff0b8;color:#273b32}
+    @media(max-width:560px){.da-search-shell{margin:28px auto 60px}.da-full-search-form{flex-direction:column}.da-full-search-submit{height:48px}.da-search-panel{border-radius:16px}}
+  </style>
+</head>
+<body>
+  <main class="da-search-shell">
+    <a class="da-search-home" href="/">← <span id="da-search-home-label">Գլխավոր էջ</span></a>
+    <section class="da-search-panel" aria-labelledby="da-search-title">
+      <h1 id="da-search-title">Որոնում կայքում</h1>
+      <p class="da-search-intro" id="da-search-intro">Գտեք ցանկացած էջ, վերնագիր կամ բառ Dental Armenia կայքում։</p>
+      <form class="da-full-search-form" id="da-full-search-form" role="search">
+        <input class="da-full-search-input" id="da-full-search-input" type="search" autocomplete="off" required>
+        <button class="da-full-search-submit" id="da-full-search-submit" type="submit">Որոնել</button>
+      </form>
+      <p class="da-search-status" id="da-search-status" role="status" aria-live="polite"></p>
+      <div id="da-search-results"></div>
+    </section>
+  </main>
+  <script src="/search.js" defer></script>
+</body>
+</html>
