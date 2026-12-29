@@ -4391,8 +4391,19 @@ function toggleAboutCard(cardId) {
     const grid = document.getElementById("reviewsGrid");
     const empty = document.getElementById("reviewsEmpty");
     const errorMessage = document.getElementById("reviewsError");
-    if (grid) grid.textContent = "";
-    if (empty) empty.hidden = false;
+    if (!grid) return;
+
+    // Հաստատված կարծիք՝ 20.12.2026։
+    const approvedReviews = [{
+      name: "Արմեն",
+      rating: 5,
+      text: "Շատ լավ սպասարկում են և ցուցաբերում պրոֆեսիոնալ մոտեցում ամեն հաճախորդին",
+      date: "20.12.2026"
+    }];
+
+    grid.textContent = "";
+    approvedReviews.forEach((review) => grid.appendChild(buildReviewCard(review)));
+    if (empty) empty.hidden = approvedReviews.length > 0;
     if (errorMessage) errorMessage.hidden = true;
   }
 
