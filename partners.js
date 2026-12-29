@@ -23,7 +23,7 @@ window.PARTNERS = [
   },
   {
     name: { hy: "Յուլիանա Կարապետյան", ru: "Юлиана Карапетян", en: "Yuliana Karapetyan" },
-    specialty: { hy: "Ընդհանուր ստոմատոլոգիա", ru: "Общая стоматология", en: "General Dentistry" },
+    specialty: { hy: "Թերապիա", ru: "Терапия", en: "Therapy" },
     city: { hy: "Քաղաք Երևան · 26.10.2026", ru: "Город Ереван · 26.10.2026", en: "City of Yerevan · 26.10.2026" },
     bio: { hy: "", ru: "", en: "" },
     photo: "doctors/Yuliana_Karapetyan.webp"
