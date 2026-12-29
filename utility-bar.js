@@ -90,22 +90,7 @@
   bar.id = "da-utility-bar";
   bar.setAttribute("role", "navigation");
   bar.setAttribute("aria-label", "Dental Armenia quick links");
-  bar.innerHTML =
-    '<div class="da-bar-inner">' +
-      '<a class="da-request" href="/?openRequest=1&lang=' + lang + '"><span class="da-request-full">' + labels[0] + '</span><span class="da-request-short">' + labels[4] + '</span></a>' +
-      '<div class="da-social" aria-label="Social media">' +
-        '<a href="https://www.facebook.com/100625098190787/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8h3.4z"/></svg></a>' +
-        '<a href="https://www.instagram.com/dentalarmenia/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.7" r="1.2" fill="currentColor"/></svg></a>' +
-        '<a href="https://t.me/dentalarmenia_am" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg viewBox="0 0 24 24"><path fill="currentColor" d="m21.6 4.2-3.3 15.4c-.2 1.1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.7 13.1.8 11.6c-1.1-.3-1.1-1 .2-1.5L20.1 2.8c.9-.3 1.7.2 1.5 1.4z"/></svg></a>' +
-      '</div>' +
-      '<div class="da-languages" aria-label="Choose language">' +
-        '<a href="' + languageUrl("hy") + '" title="Հայերեն" aria-label="Հայերեն"><img src="/armenia.webp" alt="Հայաստան"></a>' +
-        '<a href="' + languageUrl("ru") + '" title="Русский" aria-label="Русский"><img src="/russia.jpg" alt="Россия"></a>' +
-        '<a href="' + languageUrl("en") + '" title="English" aria-label="English"><img src="/usa.webp" alt="United States"></a>' +
-      '</div>' +
-      '<div class="da-account"><button type="button" disabled title="' + labels[3] + '"><span class="da-account-full">' + labels[1] + '</span><span class="da-account-short">' + (lang === "hy" ? "Մուտք" : lang === "ru" ? "Вход" : "Login") + '</span></button><button type="button" disabled title="' + labels[3] + '"><span class="da-account-full">' + labels[2] + '</span><span class="da-account-short">' + (lang === "hy" ? "Գրանցվել" : lang === "ru" ? "Регистрация" : "Sign up") + '</span></button></div>' +
-    '</div>';
-  // Fixed vertical social links for mobile screens.
+  bar.innerHTML = "";  // Fixed vertical social links for mobile screens.
   const socialRail = document.createElement("nav");
   socialRail.id = "da-mobile-social-rail";
   socialRail.setAttribute("aria-label", "Social media links");
