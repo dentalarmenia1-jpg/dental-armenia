@@ -10,7 +10,7 @@ function makeCard(item){
  var quote=document.createElement("p");quote.className="review-text";quote.textContent=String(item.text||"");
  var author=document.createElement("div");author.className="review-author";
  var name=document.createElement("strong");name.textContent=String(item.name||"").trim();author.appendChild(name);
- var date=String(item.date||"").trim();if(date){var small=document.createElement("small");small.textContent=date;author.appendChild(small);} if(/[\\u0530-\\u058F]/.test(String(item.text||""))&&pageLang!=="hy"){var language=document.createElement("small");language.textContent=pageLang==="ru"?"Отзыв на армянском языке":"Review in Armenian";author.appendChild(language);}
+ var date=String(item.date||"").trim();if(date){var small=document.createElement("small");small.textContent=date;author.appendChild(small);} if(/[\u0530-\u058F]/.test(String(item.text||""))&&pageLang!=="hy"){var language=document.createElement("small");language.textContent=pageLang==="ru"?"Отзыв на армянском языке":"Review in Armenian";author.appendChild(language);}
  card.append(stars,quote,author);return card;
 }
 fetch(endpoint+"?action=reviews").then(function(response){if(!response.ok)throw new Error("HTTP "+response.status);return response.json();}).then(function(list){
