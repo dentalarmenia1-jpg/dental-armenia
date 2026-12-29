@@ -55,6 +55,14 @@
   const results = document.getElementById("da-search-results");
   const homeLabel = document.getElementById("da-search-home-label");
   if (homeLabel) homeLabel.textContent = t.home;
+  document.querySelectorAll("[data-search-lang]").forEach(link => {
+    const target = link.getAttribute("data-search-lang");
+    const next = new URLSearchParams(window.location.search);
+    next.set("lang", target);
+    link.href = window.location.pathname + "?" + next.toString();
+    if (target === lang) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
   const title = document.getElementById("da-search-title");
   const intro = document.getElementById("da-search-intro");
   const submit = document.getElementById("da-full-search-submit");
