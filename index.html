@@ -4372,37 +4372,13 @@ function toggleAboutCard(cardId) {
     return card;
   }
 
-  async function loadReviews() {
+  function loadReviews() {
     const grid = document.getElementById("reviewsGrid");
     const empty = document.getElementById("reviewsEmpty");
     const errorMessage = document.getElementById("reviewsError");
-
-    try {
-      const response = await fetch(SCRIPT_URL + "?action=reviews");
-      if (!response.ok) {
-        throw new Error("Reviews request failed: HTTP " + response.status);
-      }
-
-      const list = await response.json();
-      if (!Array.isArray(list)) {
-        throw new Error("Reviews response is not a valid list");
-      }
-
-      grid.textContent = "";
-
-      list.forEach((item) => {
-        grid.appendChild(buildReviewCard(item));
-      });
-
-      empty.hidden = list.length > 0;
-      errorMessage.hidden = true;
-
-    } catch (error) {
-      console.error("Could not load reviews:", error);
-      grid.textContent = "";
-      empty.hidden = true;
-      errorMessage.hidden = false;
-    }
+    if (grid) grid.textContent = "";
+    if (empty) empty.hidden = false;
+    if (errorMessage) errorMessage.hidden = true;
   }
 
   loadReviews();
