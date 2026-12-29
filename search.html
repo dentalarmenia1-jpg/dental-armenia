@@ -13,6 +13,10 @@
     *{box-sizing:border-box}
     body{margin:0;background:var(--da-bg);color:var(--da-text);font-family:"Noto Sans Armenian",Roboto,Arial,sans-serif;line-height:1.65}
     .da-search-shell{width:min(980px,calc(100% - 32px));margin:54px auto 90px}
+    .da-search-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .da-search-languages{display:flex;gap:8px;align-items:center}
+    .da-search-languages a{padding:6px 10px;border:1px solid var(--da-border);border-radius:9px;color:var(--da-green);font-size:13px;text-decoration:none}
+    .da-search-languages a[aria-current="page"]{background:var(--da-green);color:#fff;border-color:var(--da-green)}
     .da-search-home{display:inline-block;margin-bottom:24px;color:var(--da-green);font-weight:700;text-decoration:none}
     .da-search-panel{padding:clamp(22px,4vw,42px);background:#fff;border:1px solid var(--da-border);border-radius:22px;box-shadow:0 12px 34px rgba(33,78,68,.08)}
     h1{margin:0 0 8px;font-size:clamp(28px,4vw,40px);line-height:1.25}
@@ -32,7 +36,14 @@
 </head>
 <body>
   <main class="da-search-shell">
-    <a class="da-search-home" href="/">← <span id="da-search-home-label">Գլխավոր էջ</span></a>
+    <div class="da-search-top">
+      <a class="da-search-home" href="/">← <span id="da-search-home-label">Գլխավոր էջ</span></a>
+      <nav class="da-search-languages" aria-label="Choose language">
+        <a href="?lang=hy" data-search-lang="hy">Հայերեն</a>
+        <a href="?lang=ru" data-search-lang="ru">Русский</a>
+        <a href="?lang=en" data-search-lang="en">English</a>
+      </nav>
+    </div>
     <section class="da-search-panel" aria-labelledby="da-search-title">
       <h1 id="da-search-title">Որոնում կայքում</h1>
       <p class="da-search-intro" id="da-search-intro">Գտեք ցանկացած էջ, վերնագիր կամ բառ Dental Armenia կայքում։</p>
