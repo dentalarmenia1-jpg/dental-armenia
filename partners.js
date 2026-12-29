@@ -2,7 +2,7 @@
 window.PARTNERS = [
   {
     name: { hy: "Տիգրան Հունանյան", ru: "Тигран Унанян", en: "Tigran Hunanyan" },
-    specialty: { hy: "Թերապիա", ru: "Терапия", en: "Therapy" },
+    specialty: { hy: "Օրթոպեդիա", ru: "Ортопедия", en: "Orthopedics" },
     city: { hy: "Քաղաք Երևան · 25.10.2026", ru: "Город Ереван · 25.10.2026", en: "City of Yerevan · 25.10.2026" },
     bio: { hy: "", ru: "", en: "" },
     photo: "doctors/tigran-hunanyan.webp"
