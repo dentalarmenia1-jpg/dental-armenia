@@ -2438,6 +2438,8 @@ document.addEventListener("DOMContentLoaded", function () {
       <div class="footer-brand">Dental Armenia</div>
       <div class="footer-note">
         <a class="privacy-link" id="footerPrivacyLink" href="/privacy-policy.html" data-i18n="privacyLink">Գաղտնիության քաղաքականություն</a>
+        <span aria-hidden="true"> · </span>
+        <a class="privacy-link" id="footerDataOversightLink" href="/data-database.html" data-i18n="dataOversightLink">Տվյալների բազա և վերահսկողություն</a>
       </div>
     </div>
   </footer>
@@ -3022,6 +3024,7 @@ dentistMoreFreeTitle: "Անվճար գրանցում",
         requiredNote: "* Խնդրում ենք լրացնել պարտադիր դաշտերը։",
                   consentText: "Համաձայն եմ, որ Dental Armenia-ն կապ հաստատի ինձ հետ և անհրաժեշտության դեպքում իմ տվյալները փոխանցի համապատասխան ատամնաբույժին կամ կլինիկային։",
         privacyLink: "Գաղտնիության քաղաքականություն",
+        dataOversightLink: "Տվյալների բազա և վերահսկողություն",
         languageNoticeGreeting: "Հարգելի այցելու,",
         languageNoticeText: "Կայքում ցանկացած խնդիր հայտնաբերելիս խնդրում ենք տեղեկացնել․ մեր մասնագետները կգտնեն պատճառը և կվերացնեն խնդիրը։",
         privacyTitle: "Գաղտնիության քաղաքականություն",
@@ -3270,6 +3273,7 @@ dentistMoreFreeTitle: "Бесплатная регистрация",
         requiredNote: "* Пожалуйста, заполните обязательные поля.",
                   consentText: "Я согласен(на), чтобы Dental Armenia связалась со мной и при необходимости передала мои данные подходящему стоматологу или клинике.",
         privacyLink: "Политика конфиденциальности",
+        dataOversightLink: "База данных и контроль",
         languageNoticeGreeting: "Уважаемый пользователь,",
         languageNoticeText: "Если вы обнаружите какие-либо проблемы на сайте, пожалуйста, сообщите нам. Наши специалисты выяснят причину и устранят проблему.",
         privacyTitle: "Политика конфиденциальности",
@@ -3523,6 +3527,7 @@ dentistMoreFreeTitle: "Free registration",
         requiredNote: "* Please complete all required fields.",
                   consentText: "I agree that Dental Armenia may contact me and, if needed, share my details with a suitable dentist or clinic.",
         privacyLink: "Privacy policy",
+        dataOversightLink: "Database and oversight",
         languageNoticeGreeting: "Dear user,",
         languageNoticeText: "If you notice any issues on the website, please let us know. Our specialists will identify the cause and resolve the problem.",
         privacyTitle: "Privacy policy",
@@ -3753,6 +3758,15 @@ document.querySelectorAll(".service-more").forEach((link) => {
         ru: "https://dentalarmenia.com/privacy-policy-ru.html",
         en: "https://dentalarmenia.com/privacy-policy-en.html"
       };
+      const dataOversightPages = {
+        hy: "https://dentalarmenia.com/data-database.html",
+        ru: "https://dentalarmenia.com/data-database-ru.html",
+        en: "https://dentalarmenia.com/data-database-en.html"
+      };
+      const dataOversightLink = document.getElementById("footerDataOversightLink");
+      if (dataOversightLink) {
+        dataOversightLink.href = dataOversightPages[language];
+      }
 
       const privacyLink = document.getElementById("privacyPolicyLink");
       if (privacyLink) {
