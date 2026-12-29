@@ -205,8 +205,9 @@
       event.preventDefault();
       const term = searchInput.value.trim();
       if (!term) { searchInput.focus(); return; }
-      const url = "https://www.google.com/search?q=" + encodeURIComponent("site:dentalarmenia.com " + term);
-      window.open(url, "_blank", "noopener,noreferrer");
+      const currentLang = ["hy", "ru", "en"].includes(lang) ? lang : "hy";
+      const url = "/search.html?q=" + encodeURIComponent(term) + "&lang=" + currentLang;
+      window.location.href = url;
     });
     searchToggle.addEventListener("click", function() {
       const isOpen = searchForm.classList.toggle("is-open");
