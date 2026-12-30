@@ -81,6 +81,11 @@
       const type = params.get("type") === "doctor" ? "doctor" : "patient";
       return "/registration-details.html?type=" + type + "&lang=" + target;
     }
+    if (path === "/search.html" || path === "/search") {
+      const next = new URLSearchParams(location.search);
+      next.set("lang", target);
+      return path + "?" + next.toString();
+    }
     const basePath = path.replace(/\.html$/, "");
     const blog = path.match(/^\/blog\/(ru\/|en\/)?(.*)$/);
     if (blog) return target === "hy" ? "/blog/" + blog[2] : "/blog/" + target + "/" + blog[2];
